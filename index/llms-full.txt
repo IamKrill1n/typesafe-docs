@@ -1381,11 +1381,11 @@ The whole pipeline is two API requests per document, run in sequence:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/autoformat/autoformat.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoformat/autoformat.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/autoformat/autoformat.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoformat/autoformat.py)
 >
 > This page as one .py file, to run locally.
 
@@ -1437,7 +1437,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/autoformat"
 )
 
@@ -2158,7 +2158,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/autoresearch_feature_discovery"
 )
 
@@ -2286,7 +2286,7 @@ class Split(NamedTuple):
 
 DATA = Path("wikipedia_politeness.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/autoresearch_feature_discovery/wikipedia_politeness.json"
 )
 
@@ -3163,11 +3163,11 @@ def steps_chart(
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
 >
 > This page as one .py file, to run locally.
 
@@ -3801,11 +3801,11 @@ response, you can swap one for the other without changing any other code.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/basic_memory/basic_memory.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/basic_memory/basic_memory.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/basic_memory/basic_memory.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/basic_memory/basic_memory.py)
 >
 > This page as one .py file, to run locally.
 
@@ -3862,7 +3862,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/basic_memory"
 )
 
@@ -4477,11 +4477,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/cart_from_primitives/cart_from_primitives.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.py)
 >
 > This page as one .py file, to run locally.
 
@@ -4537,7 +4537,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/cart_from_primitives"
 )
 
@@ -4847,11 +4847,11 @@ and returns one of four verdicts: `verified`, `unsupported`, `contradicted`, or
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/citation_check/citation_check.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/citation_check/citation_check.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/citation_check/citation_check.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/citation_check/citation_check.py)
 >
 > This page as one .py file, to run locally.
 
@@ -4908,7 +4908,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/citation_check"
 )
 
@@ -5244,11 +5244,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5307,7 +5307,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -5741,11 +5741,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5825,7 +5825,7 @@ embedder = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/classifying_rag_passages"
 )
 
@@ -6524,11 +6524,11 @@ condition less than once in a thousand runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -6938,7 +6938,7 @@ def _query_typesafe(sample_index, post_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/consistency_choice_cookbook"
 )
 
@@ -7621,11 +7621,11 @@ than once in a hundred runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -7930,7 +7930,7 @@ def _query_typesafe(sample_index, claim_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/consistency_noul_cookbook"
 )
 
@@ -8538,11 +8538,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -8604,7 +8604,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -9015,11 +9015,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/entity_alignment.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/entity_alignment.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.py)
 >
 > This page as one .py file, to run locally.
 
@@ -9039,9 +9039,9 @@ The code downloads the published answers into `entity_alignment_cache.json`, so 
 published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
-[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/candidate_pairs.json
+[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/candidate_pairs.json
 
-[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/DATA_LICENSE.md
+[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/DATA_LICENSE.md
 
 Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -9084,7 +9084,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment"
 )
 
@@ -9130,7 +9130,7 @@ candidate pairs, not the size of either catalog.
 ```python theme={null}
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():
@@ -9545,11 +9545,11 @@ sightings.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/feeder_watch.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/feeder_watch.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/feeder_watch.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/feeder_watch.py)
 >
 > This page as one .py file, to run locally.
 
@@ -9629,15 +9629,15 @@ changes made are in
 
 [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
 
-[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/DATA_LICENSE.md
+[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/DATA_LICENSE.md
 
-[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/usfws_frames.zip
+[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_frames.zip
 
-[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/usfws_labels.json
+[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_labels.json
 
 ```python theme={null}
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/feeder_watch"
 )
 FRAMES = Path("usfws_frames")
@@ -10370,11 +10370,11 @@ you add is a spec that says in plain words what each argument means. By the end 
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/function_calling/function_calling.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/function_calling/function_calling.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.py)
 >
 > This page as one .py file, to run locally.
 
@@ -10394,7 +10394,7 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 from
-[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/main/cookbooks/function_calling)
+[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
 unless they are already on disk. The code that reads a signature and a spec and makes the
 call is all on this page.
 
@@ -10417,7 +10417,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -11035,7 +11035,7 @@ Asking one question per node also helps you observe and test the classifier:
   MeSH data.
 
 Attribution and licences for the three are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/hierarchical_classification/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/DATA_LICENSE.md).
 
 ### Methods
 
@@ -11061,11 +11061,11 @@ Attribution and licences for the three are in
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/hierarchical_classification/taxonomy_beam_search.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/taxonomy_beam_search.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/hierarchical_classification/taxonomy_beam_search.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/taxonomy_beam_search.py)
 >
 > This page as one .py file, to run locally.
 
@@ -11137,7 +11137,7 @@ class Hierarchy(NamedTuple):
 
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/hierarchical_classification"
 )
 CPC_URL = (
@@ -11932,11 +11932,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12004,7 +12004,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -12547,11 +12547,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/intelliprompter/intelliprompter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/intelliprompter/intelliprompter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12608,7 +12608,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/intelliprompter"
 )
 
@@ -12920,11 +12920,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12972,7 +12972,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "integrations/langchain/quickstart"
 )
 
@@ -14438,11 +14438,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/llm_guardrails/llm_guardrails.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/llm_guardrails/llm_guardrails.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.py)
 >
 > This page as one .py file, to run locally.
 
@@ -14497,7 +14497,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/llm_guardrails"
 )
 
@@ -14984,11 +14984,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15053,7 +15053,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -15464,11 +15464,11 @@ The case here is a regulatory briefing. The document is the Wikipedia article on
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/parallel_questions/parallel_questions.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/parallel_questions/parallel_questions.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15525,7 +15525,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/parallel_questions"
 )
 
@@ -15874,11 +15874,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15938,7 +15938,7 @@ ts = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/pre_parsed_value_extraction_cookbook"
 )
 
@@ -16287,11 +16287,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -16354,7 +16354,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -17028,11 +17028,11 @@ This example uses 3,565 court opinion passages and 40 queries.
 
 ### Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/rerank_typesafe/rerank_typesafe.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.py)
 >
 > This page as one .py file, to run locally.
 
@@ -17095,7 +17095,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/rerank_typesafe"
 )
 
@@ -17478,11 +17478,11 @@ Extracts structured data with a cheap model, checks each field with Jev, and esc
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/sde_cascade/cascade_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/sde_cascade/cascade_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -17557,7 +17557,7 @@ ts = TypeSafeClient(
 ```python theme={null}
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
@@ -17613,7 +17613,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/sde_cascade"
 )
 
@@ -17812,7 +17812,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
     the task's valid times. Some tasks admit more than one valid time, which we added to
     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
     scores answers and plays no part in the cascade
-* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/sde_cascade/calendar_sweep.py)
+* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/calendar_sweep.py)
   made these calls and wrote one row per task to `calendar_results.csv`. The code below
   draws the chart from that file and calls nothing
 * Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -17820,7 +17820,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
 ```python expandable theme={null}
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():
@@ -17960,11 +17960,11 @@ The search has three parts:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/semantic_find/semantic_find.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/semantic_find/semantic_find.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.py)
 >
 > This page as one .py file, to run locally.
 
@@ -18017,7 +18017,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/semantic_find"
 )
 
@@ -18357,11 +18357,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/skill_suggestion/skill_suggestion.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/skill_suggestion.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/skill_suggestion/skill_suggestion.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/skill_suggestion.py)
 >
 > This page as one .py file, to run locally.
 
@@ -18453,7 +18453,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/skill_suggestion"
 )
 
@@ -18482,7 +18482,7 @@ json_cache = JsonCache(CACHE)
 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 commit. Each record holds a skill's name and category, the description as the index shows
 it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/skill_suggestion/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/DATA_LICENSE.md).
 
 The index below, and the instructions above it in the prompt, are copied from Hermes.
 
@@ -19366,11 +19366,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -19425,7 +19425,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -19872,11 +19872,11 @@ returns the three probabilities, the risk, and `pass` or `review`.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
 >
 > This page as one .py file, to run locally.
 
@@ -19944,7 +19944,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/verify_llm_outputs"
 )
 

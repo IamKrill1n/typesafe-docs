@@ -60,11 +60,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -127,7 +127,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/reading_scanned_documents"
 )
 

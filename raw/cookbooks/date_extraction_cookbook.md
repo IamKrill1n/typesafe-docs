@@ -39,11 +39,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -105,7 +105,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/date_extraction_cookbook"
 )
 

@@ -29,11 +29,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -88,7 +88,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"

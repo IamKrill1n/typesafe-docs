@@ -42,11 +42,11 @@ condition less than once in a thousand runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -447,7 +447,7 @@ def _query_typesafe(sample_index, post_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/consistency_choice_cookbook"
 )
 

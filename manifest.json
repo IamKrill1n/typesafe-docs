@@ -114,154 +114,154 @@
       "url": "https://docs.typesafe.ai/cookbooks/autoformat.md",
       "title": "Structure recovery",
       "description": "Reconstructs Markdown from plain text that lost its formatting in two requests: one stitches hard-wrapped lines back together, one classifies every block (heading, list, code, callout).",
-      "raw_sha256": "556b32deda6f2bacf337bcca56673190bd087927cf50a4ce9edf82458da08834",
-      "clean_sha256": "1091bfced22fad1fb50fe06cedf5c74619cdf9e2fe36d4e2f6a8a3ff42299fc3",
-      "bytes": 41784,
-      "changed_at": "2026-11-27T16:45:03.987Z"
+      "raw_sha256": "e82e00df8b9a47abc7c1df8a651c9caba94a0724e291fe02b548b4875624b04e",
+      "clean_sha256": "05a2950d213f70224273dd26a0c20c93a638cdc0661d603eb0279f37592f3c00",
+      "bytes": 41829,
+      "changed_at": "2026-11-30T19:23:50.823Z"
     },
     "cookbooks/autoresearch_feature_discovery.md": {
       "url": "https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery.md",
       "title": "Autoresearch feature discovery",
       "description": "Let an LLM propose questions about labelled text, have Jev answer them for every row, and train CatBoost on the answers, feeding its misses back to the next step. The worked example predicts how polite Wikipedia editors' requests read.",
-      "raw_sha256": "e81dd190a268545d13207ef0a3d86f7d2e713a778f7485dd52d3d4f10d66c416",
-      "clean_sha256": "9304c2baf3e50513b22480714d1b5897232c3bc7ffbbc4c1f6b465853904d150",
-      "bytes": 83243,
-      "changed_at": "2026-11-26T16:59:23.745Z"
+      "raw_sha256": "ce769455ba28bfca1cd05338a768601fd628cd6acec52eb8cca0bd13a29b2ac8",
+      "clean_sha256": "035019e3bdc9861e733cccb7490d8809923599140888d80cf0097ddb6a4c4350",
+      "bytes": 83303,
+      "changed_at": "2026-11-30T19:23:50.851Z"
     },
     "cookbooks/basic_memory.md": {
       "url": "https://docs.typesafe.ai/cookbooks/basic_memory.md",
       "title": "Simple memory system",
       "description": "Let Jev decide which requests and answers are worth remembering, then wrap the Jev call in a small function that adds memories to later calls.",
-      "raw_sha256": "b9a4893ea8355513516e9e4f9025f0c66f2b9e2be90ac52be866b3396f6eb1d4",
-      "clean_sha256": "9bf8f304d447267c3cf372ce60c8a446dfeb8e017e4998fb714633c89c95c933",
-      "bytes": 30940,
-      "changed_at": "2026-11-26T16:59:23.716Z"
+      "raw_sha256": "e404b78c0859305f3f655b593c0d123a88f8ecc5518c8e62829a153c72c882c0",
+      "clean_sha256": "1958cd1018cdb1ae80d0000b9628fac8b0a183f404744b27bcb97df070b9a421",
+      "bytes": 30985,
+      "changed_at": "2026-11-30T19:23:50.809Z"
     },
     "cookbooks/cart_from_primitives.md": {
       "url": "https://docs.typesafe.ai/cookbooks/cart_from_primitives.md",
       "title": "Shopping cart",
       "description": "Turns a natural-language cafe order into a structured cart: a shrinking-options loop of Choice questions finds every item, then one batched request per item fills its known fields.",
-      "raw_sha256": "0eac105fefc8d1fc2971c5af30c7dd4e1431c05a68447ea27e3263cc25c13d41",
-      "clean_sha256": "0868e7d1c565d1a007588edde1bbad28212579e28f15c310b7d758f99cca389f",
-      "bytes": 17961,
-      "changed_at": "2026-11-26T16:59:23.725Z"
+      "raw_sha256": "5eed0f57260d9fe1a03b50dae2a7ae65dd62b962a4c1f0569f9174a7fcf15cf4",
+      "clean_sha256": "7aae07c260fdffb64cde386aa418ec1c3f8a771abe092022144f662a5f834a0b",
+      "bytes": 18006,
+      "changed_at": "2026-11-30T19:23:50.825Z"
     },
     "cookbooks/citation_check.md": {
       "url": "https://docs.typesafe.ai/cookbooks/citation_check.md",
       "title": "Double-checking citations",
       "description": "Catch wrong or hallucinated citations by checking against the source document. One Choice question decides whether the quote's context supports the claim.",
-      "raw_sha256": "b1c87e6c44b421177c2a1f7f25d31ba08179a99140e7c287eb354a60b2d62dc4",
-      "clean_sha256": "560a12dbddf8dfd19ad57882f61e8b7fa623d55b36a5d75fc217d5f5995804dc",
-      "bytes": 18187,
-      "changed_at": "2026-11-26T16:59:23.713Z"
+      "raw_sha256": "d6930477187fe3ebaa3f86ba238ab146cfaa3e7d93055c800067bf6fdb7e6b61",
+      "clean_sha256": "4876b264083e7c034a8c7f1c4e18cab9bc0425bf1c4dbb2ff3b8855724f4a846",
+      "bytes": 18232,
+      "changed_at": "2026-11-30T19:23:50.804Z"
     },
     "cookbooks/classification_using_confidence.md": {
       "url": "https://docs.typesafe.ai/cookbooks/classification_using_confidence.md",
       "title": "Classification using confidence",
       "description": "Classify SEC annual reports into 75 industry groups with one Choice each, then read the answer's own confidence to decide whether to report that group or the broader division above it.",
-      "raw_sha256": "c30b14473ba2167e5fadde64f151ee82465a4804b88c052687360d9058d55497",
-      "clean_sha256": "6254454247ecfeb8e57c11dd522143cd627e26b60dd0eb715b788d13e7e78fe3",
-      "bytes": 32830,
-      "changed_at": "2026-11-26T16:59:23.719Z"
+      "raw_sha256": "595f2324211d4989c35e28d3fe3fa164fa1ef28360d3192e92ef87ade16dc769",
+      "clean_sha256": "ed51672439f8a6b5728e41a0a9924cb6e81b90e3ffde212fc3713a87e4aab4a2",
+      "bytes": 32875,
+      "changed_at": "2026-11-30T19:23:50.813Z"
     },
     "cookbooks/classifying_rag_passages.md": {
       "url": "https://docs.typesafe.ai/cookbooks/classifying_rag_passages.md",
       "title": "Classifying RAG passages",
       "description": "Score each retrieved passage with one TypeSafe request, then decide in code which ones reach the answering model.",
-      "raw_sha256": "e4802e06926cb987d6b56a46bf1266a32ea18fe40849de1a9a9edb6ba4146a7b",
-      "clean_sha256": "a785678208d6a1ea080cfcdf07370f90088e63669b45b304fd42a743330108cd",
-      "bytes": 36698,
-      "changed_at": "2026-11-26T16:59:23.715Z"
+      "raw_sha256": "1eecf602c001feb2ffd4f450598e367176697caf6607da197792824c3cf573a6",
+      "clean_sha256": "f46aa542c6a5a35c70de4aa26c7df57f448b80aeee3cb9efbf6bd6f89f1f60cb",
+      "bytes": 36743,
+      "changed_at": "2026-11-30T19:23:50.808Z"
     },
     "cookbooks/consistency_choice_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook.md",
       "title": "Self-consistency: choices",
       "description": "Ask a model the same moderation question twice: how often does the decision change? A test of reliability that needs no answer key, comparing LLMs and Jev on borderline posts.",
-      "raw_sha256": "5740e861e3689db0144a3e2c981149f8a4cd71f5ee1636df08a2b0ea15c9fc31",
-      "clean_sha256": "8826bd5716efb76f111f2f79b4e42b388c91a04ae2a8aff5a14da92a44094976",
-      "bytes": 54605,
-      "changed_at": "2026-11-26T16:59:23.738Z"
+      "raw_sha256": "7aaeb97038ae31f4062f7ca5ea86e77719f06bb724cec55415490f79b08460f7",
+      "clean_sha256": "00a218e146ec8aa207fd9e9b405bb6160f5a028c90802b87cdb4de4975e1f743",
+      "bytes": 54650,
+      "changed_at": "2026-11-30T19:23:50.841Z"
     },
     "cookbooks/consistency_noul_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/consistency_noul_cookbook.md",
       "title": "Self-consistency: nouls",
       "description": "Ask a model about the same insurance claim twice: how often does the decision change? A test of reliability that needs no answer key, comparing LLMs and Jev on borderline claims.",
-      "raw_sha256": "153714bc80e6f6bdf4704a249d2644ea99413d9a742f08713557f36366c45c35",
-      "clean_sha256": "3755c7e351381b7dbab6395522571249ade177ba467271cbd467d55ac9f82624",
-      "bytes": 46302,
-      "changed_at": "2026-11-26T16:59:23.740Z"
+      "raw_sha256": "a0897db9217f0d6c372a573fea41f9d1b0dbeac867d59443c9e7f39324869308",
+      "clean_sha256": "47878d9f4e37b7f7e990cf8c9ec60ebb1e3b5c9580e85b3f60396e8f93e76fbf",
+      "bytes": 46347,
+      "changed_at": "2026-11-30T19:23:50.843Z"
     },
     "cookbooks/date_extraction_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/date_extraction_cookbook.md",
       "title": "Date extraction",
       "description": "Extracts absolute and relative dates by asking Jev for the parts named in a document, then resolving and validating them in code with confidence-based review.",
-      "raw_sha256": "cfc511207bd122b2c200f4302564fba89d10e185852eb751a2f9bcb1a60db44d",
-      "clean_sha256": "f55906082952a53d4b571cac470d4e9c5362b754c877f489deb71f61e8d55a1e",
-      "bytes": 23982,
-      "changed_at": "2026-11-26T16:59:23.722Z"
+      "raw_sha256": "af33539cc8d550f101dfd34e8deb156d87de95054dddba5b663672705dc8d9ee",
+      "clean_sha256": "70c653472039cc39f55895ddbce7072b18ea1381f20f6c072b7dfedbceaba8bd",
+      "bytes": 24027,
+      "changed_at": "2026-11-30T19:23:50.818Z"
     },
     "cookbooks/entity_alignment.md": {
       "url": "https://docs.typesafe.ai/cookbooks/entity_alignment.md",
       "title": "Knowledge graph entity alignment",
       "description": "Route candidate record pairs from two sources to a merge recommendation, manual review, or no link, using one Score question. Three Noul questions check individual fields. The worked example uses 450 album pairs from Wikidata and MusicBrainz.",
-      "raw_sha256": "c4f4ddcbe4449ab31131f6e722975fd3ee146a1baa5bd78511f9e5d23f296e42",
-      "clean_sha256": "75ef68d10179419db3bf08da7292e2a3acbd783b8f45418a4a3c0ec97ecac8c4",
-      "bytes": 25184,
-      "changed_at": "2026-11-26T16:59:23.735Z"
+      "raw_sha256": "944fe387ffce7efcc509cb209dce68cc05172fc720c082a1e877c8ba4480700f",
+      "clean_sha256": "c1d2bf18ad36727d10dbfa1e93f6d3180c669a03157c262c56fe0ffbeb163d3a",
+      "bytes": 25274,
+      "changed_at": "2026-11-30T19:23:50.837Z"
     },
     "cookbooks/feeder_watch.md": {
       "url": "https://docs.typesafe.ai/cookbooks/feeder_watch.md",
       "title": "Feeder-cam visit log",
       "description": "Send frames from bird feeder camera footage to Jev with five questions, one of them a Box that finds the bird, then use plain code to turn the answers into a visit log per species.",
-      "raw_sha256": "709323470ca2f7c86910ee00240706dba60c4138ca078c3761170d51d4d8ed75",
-      "clean_sha256": "64d399e31bd6907083a61cb9dd3ffa362b51487a8520f077ed26311ecc474473",
-      "bytes": 35896,
-      "changed_at": "2026-11-26T16:59:23.729Z"
+      "raw_sha256": "dae76e566058d6fc63ab1397ddb4c27ac39af5923e892e470ebb7ae963e2bf37",
+      "clean_sha256": "24ca3c100e54d0953accd814acb71fce61a8f3b75ed5f2b7a6bf818cd8885ac2",
+      "bytes": 35986,
+      "changed_at": "2026-11-30T19:23:50.830Z"
     },
     "cookbooks/function_calling.md": {
       "url": "https://docs.typesafe.ai/cookbooks/function_calling.md",
       "title": "Function calling",
       "description": "Turns natural-language trading requests into calls to ordinary typed functions by mapping function names and closed-set arguments to confidence-aware System One questions.",
-      "raw_sha256": "23e77379ded5ae45acb049e06d75de0bd83faa29d584f11865f5431993aa58ad",
-      "clean_sha256": "7b3b8d10d8f26e1b471a16d37c39410b094741d8ffd71021937d9fe8fd03b64a",
-      "bytes": 32250,
-      "changed_at": "2026-11-26T16:59:23.709Z"
+      "raw_sha256": "b22c2c30869ad6771fb140c379131086c7d7bd4e88d02f4365e845b48b02fcc3",
+      "clean_sha256": "32cb370d13d60ab4ba6d0e29d57e83223e175c92fd6a5f658f555ca6292ddb84",
+      "bytes": 32310,
+      "changed_at": "2026-11-30T19:23:50.799Z"
     },
     "cookbooks/hierarchical_classification.md": {
       "url": "https://docs.typesafe.ai/cookbooks/hierarchical_classification.md",
       "title": "Hierarchical classification",
       "description": "Uses parallel beam search over Jev's Choice probabilities to classify documents in deep patent, retail product, and biomedical hierarchies.",
-      "raw_sha256": "3da75f3dacdfb817ef5f194d3468682303be70bfb5d45b3a44d128ee370a39e0",
-      "clean_sha256": "dd4bc5a69c467e3fccaa832b0ff6d9375da8e0d1988a8cba13559f4d82525d5e",
-      "bytes": 34611,
-      "changed_at": "2026-11-27T16:45:03.982Z"
+      "raw_sha256": "4cddffcac16bd5f7e6f30c9c2ed7d188af6c784f3426bcd8e0a993fcbcf70614",
+      "clean_sha256": "632d8b1f1797ee407820a3423b4d9574630787214c2d38dc0ce98a11b846de0d",
+      "bytes": 34671,
+      "changed_at": "2026-11-30T19:23:50.811Z"
     },
     "cookbooks/infinite_cardinality_choice.md": {
       "url": "https://docs.typesafe.ai/cookbooks/infinite_cardinality_choice.md",
       "title": "Infinite cardinality choice",
       "description": "From someone's own description, find the film they half-remember among 5,000: one Noul per film on a short plot, again on a long plot for the top eighty, and one Choice over the top twenty. The right film comes first 78% of the time, against 33% when embedding search builds the shortlist.",
-      "raw_sha256": "bbbc9e130a5e13f2920c77bb9a3668aaf7d4e29c8a80398f8cdabcbc04ef1757",
-      "clean_sha256": "b74ac4e6adeac181513148739ab53e8ce5826bc5ee516142b47fd8ece8542c7b",
-      "bytes": 65967,
-      "changed_at": "2026-11-26T16:59:23.732Z"
+      "raw_sha256": "64d42544f1a81a575ee777c736de48bc06e62bdbf6a65ec7064152e484210146",
+      "clean_sha256": "d85303d6c73f39478b5acc0d2159b1b41fcc7980e53a4a789119c7cd56e55317",
+      "bytes": 66012,
+      "changed_at": "2026-11-30T19:23:50.834Z"
     },
     "cookbooks/intelliprompter.md": {
       "url": "https://docs.typesafe.ai/cookbooks/intelliprompter.md",
       "title": "Intelliprompter",
       "description": "Tick off a presenter's notes as they speak: Jev scores the live transcript against each note not yet covered, and a note stays ticked once its score passes the threshold.",
-      "raw_sha256": "13741e37e963b6e865bce8e63d270199402b84e639c41cc5c86d5f5742aead91",
-      "clean_sha256": "995a79e241705727ddc15c455669056f2c97ed4d58e66571524b1416a0fe339c",
-      "bytes": 17533,
-      "changed_at": "2026-11-26T16:59:23.736Z"
+      "raw_sha256": "df15d8ad3fc2a09e5bd0c5fbfdf7204af6b6c1fec596c10ebbb1a879182e2090",
+      "clean_sha256": "a924d13124a496a675014fceeedf738c1cd87d5ee77666e69ddb9678143e123b",
+      "bytes": 17578,
+      "changed_at": "2026-11-30T19:23:50.839Z"
     },
     "cookbooks/langchain_quickstart.md": {
       "url": "https://docs.typesafe.ai/cookbooks/langchain_quickstart.md",
       "title": "LangChain quickstart",
       "description": "Ask Jev a question from LangChain with TypeSafeClassifier, read the answer's probabilities and confidence, and act on it in code.",
-      "raw_sha256": "52df41c32deaddaf0494de126e23d9afe6fe72f55760998d1b4575f6c4cc84d2",
-      "clean_sha256": "5281bc4a04e27ca7b6228f10d8ed4bf29dfd1ef505cc438b52681b670a608dcb",
-      "bytes": 18436,
-      "changed_at": "2026-11-25T17:19:21.056Z"
+      "raw_sha256": "801c7d6076448376a53dceec422ca01c74a9c028756685aadaec736c7c08145a",
+      "clean_sha256": "555fb19976467a3679bbb3f413e217efbf853b6b9ffb0bf3ddb0481eca797d9a",
+      "bytes": 18481,
+      "changed_at": "2026-11-30T19:23:50.852Z"
     },
     "cookbooks/langchain_safety_gate.md": {
       "url": "https://docs.typesafe.ai/cookbooks/langchain_safety_gate.md",
@@ -276,100 +276,100 @@
       "url": "https://docs.typesafe.ai/cookbooks/llm_guardrails.md",
       "title": "Guardrails for LLMs",
       "description": "Screens every message into and out of an LLM app with one TypeSafe request, then passes, reviews, blocks, or sends it to support by thresholds you set.",
-      "raw_sha256": "7c84f8cd90d1815476654d13cfca98d6d77929bea0fab7eb3f76f472c7cd970b",
-      "clean_sha256": "939a2933e979b9666c41e52759382b7a369e974ebe56159286ffb9668a0c4289",
-      "bytes": 27363,
-      "changed_at": "2026-11-26T16:59:23.712Z"
+      "raw_sha256": "e5fc21a8f05368b809c358faea4a9cc384529c632dc49b0ea62f0166e065ccf9",
+      "clean_sha256": "8d646f5c1763b71c2ba1d4bd029967e90674afa4fec5def0a6a31fbaa6bd279f",
+      "bytes": 27408,
+      "changed_at": "2026-11-30T19:23:50.802Z"
     },
     "cookbooks/ocr_confidence_bounding_boxes.md": {
       "url": "https://docs.typesafe.ai/cookbooks/ocr_confidence_bounding_boxes.md",
       "title": "OCR confidence and bounding boxes",
       "description": "Check the values an OCR extractor read from invoice photos: Jev boxes each value, scores it against the page and against a crop of its box, and flags low scores for review.",
-      "raw_sha256": "7da57321caf7fb4ce88b8de91c93bf243e6f8b96e641e51b9574a37a91928b9f",
-      "clean_sha256": "7a8bae6576f9fdda09b958173b685e1b4f4326a23e3fcd0ba5cf99d1234014e9",
-      "bytes": 23591,
-      "changed_at": "2026-11-26T16:59:23.727Z"
+      "raw_sha256": "797ff94155c5d24075546d22a336d1869a8d6edb5348ea40c44455f0da8ba394",
+      "clean_sha256": "ddd2640059af13cd2a686ab6341bf5f54057bc006f2df51c387a49e6c8f63af3",
+      "bytes": 23636,
+      "changed_at": "2026-11-30T19:23:50.828Z"
     },
     "cookbooks/parallel_questions.md": {
       "url": "https://docs.typesafe.ai/cookbooks/parallel_questions.md",
       "title": "Parallel questions",
       "description": "Runs a 13-question regulatory briefing over the GDPR Wikipedia article, showing that batching every question into one TypeSafe call is 12.2x cheaper and 11.8x faster with no change in answers.",
-      "raw_sha256": "ef304cd731f4fc1e3e06896f8ad31c3d91675c861187b0e618b54852a2de3359",
-      "clean_sha256": "46b11a70159c151d3782a14aadd9913cfd1e95cd00c396c5c60a94f1f8b2617e",
-      "bytes": 50300,
-      "changed_at": "2026-11-26T16:59:23.742Z"
+      "raw_sha256": "84a2a35fd0aeb6311ac7f8089cbaffbaea31e96aac564d955652343392a5c123",
+      "clean_sha256": "97b3399aa68825424d0406a88acece5b7cd91e1500bbdb8ac6955acd773b9512",
+      "bytes": 50345,
+      "changed_at": "2026-11-30T19:23:50.846Z"
     },
     "cookbooks/pre_parsed_value_extraction_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/pre_parsed_value_extraction_cookbook.md",
       "title": "Pre-parsed value extraction",
       "description": "Finds candidate emails, phone numbers, and amounts with a regex, has Jev pick the one you ask for, and normalizes that exact span in code.",
-      "raw_sha256": "3594e6a3bae021734d2dadcd62f59a56fe797f827758951878fc5a9bf97aa40a",
-      "clean_sha256": "3f4d23c5696d4c17a81078f4ea949d91932d8da2176102fa65285fafbb2ee119",
-      "bytes": 15911,
-      "changed_at": "2026-11-26T16:59:23.723Z"
+      "raw_sha256": "66cf021a52502e01472dbb97f35066e7b6ceef9c901b84d6e32e17821df29df6",
+      "clean_sha256": "47e5dd0e3794b4ddb96c67fb6f33225f971df0990586cad609f2d20a30e29ecb",
+      "bytes": 15956,
+      "changed_at": "2026-11-30T19:23:50.820Z"
     },
     "cookbooks/reading_scanned_documents.md": {
       "url": "https://docs.typesafe.ai/cookbooks/reading_scanned_documents.md",
       "title": "Reading a scanned vaccination record",
       "description": "Find each vaccine on a scanned travel record with a Noul and a Box, read the year of each dose with a Choice that can answer unreadable, and check each dose still covers the trip in a text-only request.",
-      "raw_sha256": "33511b1334d1877ff326bf558369929e847f43053227f1575701b87e8cdbf656",
-      "clean_sha256": "7d55c89361dcf73c4bc6b31da45888ddcef82a835282da6d1654c6bb6b7d20a0",
-      "bytes": 27378,
-      "changed_at": "2026-11-26T16:59:23.726Z"
+      "raw_sha256": "4b96b8ad4978178362a169cf8ff6d5466375c95ba6191373ccc098234280db3a",
+      "clean_sha256": "92aaac0b11cd3571de47e5193fe25223de76fad2559ba5939856143d0bc00602",
+      "bytes": 27423,
+      "changed_at": "2026-11-30T19:23:50.827Z"
     },
     "cookbooks/rerank_typesafe.md": {
       "url": "https://docs.typesafe.ai/cookbooks/rerank_typesafe.md",
       "title": "Re-ranking",
       "description": "Builds 30-passage BM25 shortlists for 40 CLERC legal queries, then uses one System One question per query-candidate pair to raise top-1 accuracy from 5% to 30% and top-10 accuracy from 38% to 65%.",
-      "raw_sha256": "0dcd10a5d8606f23d0a231ea50e1d6f65db3e72b6ecb066ba86e50eb18003e89",
-      "clean_sha256": "ae98b693d161ce95e640cdb7e304526ad703a1185c868010d00475747905c4ce",
-      "bytes": 28643,
-      "changed_at": "2026-11-26T16:59:23.730Z"
+      "raw_sha256": "447126de767663311f27fb6cbd654b4b00add9e2ad6a4a70faa7b048397e3721",
+      "clean_sha256": "b0c1915808f02ca87dae4c8815421c3c5c464c3f420b9ea08fd74d1de1b2955c",
+      "bytes": 28688,
+      "changed_at": "2026-11-30T19:23:50.832Z"
     },
     "cookbooks/sde_cascade.md": {
       "url": "https://docs.typesafe.ai/cookbooks/sde_cascade.md",
       "title": "SDE cascade",
       "description": "Extracts structured data with a cheap model, checks each field with Jev, and escalates to a reasoning model only when a check fires.",
-      "raw_sha256": "82427620fbd67f19e056c3b4ee57cb47648ad23c6ee998f20818cc97cd2ce77f",
-      "clean_sha256": "2cdf0992576ebcd35daec58ccbc44385cb36342b0257b1dae4b8d757e31dad6d",
-      "bytes": 25208,
-      "changed_at": "2026-11-26T16:59:23.721Z"
+      "raw_sha256": "6829934bd833ac57de2285433a58765ef3297aa108f9d4e61ad53dd2076ee187",
+      "clean_sha256": "c899bea6447cd23781e3177404f0f25dacb019194f3268709495589c75642169",
+      "bytes": 25298,
+      "changed_at": "2026-11-30T19:23:50.816Z"
     },
     "cookbooks/semantic_find.md": {
       "url": "https://docs.typesafe.ai/cookbooks/semantic_find.md",
       "title": "Line-by-line search",
       "description": "Build semantic search for GitHub's Terms of Service. In one request, score 218 line ids against a plain-language query with a Choice question, and use a Noul question to check whether the document contains an answer.",
-      "raw_sha256": "079ad29748c9bd27cb9a00481901b0c820707f3a0859309d1dc7098f89fa588e",
-      "clean_sha256": "b81afbc11356eb904769ec55bfadebf463072480498b21f2253511aa55c1bce9",
-      "bytes": 39227,
-      "changed_at": "2026-11-27T16:45:03.994Z"
+      "raw_sha256": "64d51c46e6d9d645448f9f712a33dd7370df1c867b0200eace13b4abb8bd0eef",
+      "clean_sha256": "e15dc0fe50cf0176abe7d447a72e9a07b91861609c312ccb2ae360d4dbcef2b9",
+      "bytes": 39272,
+      "changed_at": "2026-11-30T19:23:50.836Z"
     },
     "cookbooks/skill_suggestion.md": {
       "url": "https://docs.typesafe.ai/cookbooks/skill_suggestion.md",
       "title": "Skill suggestion",
       "description": "Picks at most one skill for an agent turn out of the 194 in Nous Research's Hermes catalog, using two TypeSafe requests to rank and re-check the top candidates.",
-      "raw_sha256": "6846e5cf3d746fe175a98a92918c21db8f6b6abe5df395fce5e50b737759047f",
-      "clean_sha256": "83c64866d7a10de3167a8ac450311ae64e8c1f2e1ea53e62e9b91fdaf4240fdc",
-      "bytes": 47543,
-      "changed_at": "2026-11-26T16:59:23.711Z"
+      "raw_sha256": "73c586921e0c800deb61f65199a9556466ac05d1ce26c6ab3a895ea97324b91f",
+      "clean_sha256": "e2a24a01ac76a22322ad9b632e022c44daa7b43196b0e8fc67adc79e98e0fb33",
+      "bytes": 47603,
+      "changed_at": "2026-11-30T19:23:50.801Z"
     },
     "cookbooks/twitch_chat_filter.md": {
       "url": "https://docs.typesafe.ai/cookbooks/twitch_chat_filter.md",
       "title": "Twitch chat filter",
       "description": "Hides insults, spam, and unasked-for gameplay tips in Twitch chat, blurs spoilers, and highlights questions. Each message gets one TypeSafe request with three questions, requests run concurrently, and plain rules in code turn the answers into what the viewer sees.",
-      "raw_sha256": "c4aa5239507e397605bfe6accc46f67bb5b8db69379be57ed93e5e67715b4ad5",
-      "clean_sha256": "80aa8b3ee701ad02ff8d0b2edd0258fc6bd49ac124856a046d74a83b04a91471",
-      "bytes": 25310,
-      "changed_at": "2026-11-26T16:59:23.720Z"
+      "raw_sha256": "88f552274535592e3b8a4c6449ff093f0fc13d1ed713d054d341e7cb5a97ec41",
+      "clean_sha256": "2c8f8e7265f9488a69563f99a2b02ffac0516a9b663966696dd9afbd2b2cec98",
+      "bytes": 25355,
+      "changed_at": "2026-11-30T19:23:50.815Z"
     },
     "cookbooks/verify_llm_outputs.md": {
       "url": "https://docs.typesafe.ai/cookbooks/verify_llm_outputs.md",
       "title": "Verifying LLM answers against their source",
       "description": "Check whether an LLM's answer follows from the paragraphs it was given, using three Noul questions in one request, and send the doubtful answers to review.",
-      "raw_sha256": "a5a1725eb74270213d847f754477e1934ef4123d8980d1d63739836fd71170ba",
-      "clean_sha256": "9de8a8f166eb659aad160e3ab88fd58b4129060555fa4f7f18faf56855b73ef4",
-      "bytes": 33248,
-      "changed_at": "2026-11-26T16:59:23.714Z"
+      "raw_sha256": "da642dce78eb1f48c2348d703151268a51a5852a06a5e1236f27e4096709773c",
+      "clean_sha256": "c3537d9589011e9ffb1767db08dc8e8cd91b41b0d768a291731fb1119456f22e",
+      "bytes": 33293,
+      "changed_at": "2026-11-30T19:23:50.806Z"
     },
     "demos.md": {
       "url": "https://docs.typesafe.ai/demos.md",

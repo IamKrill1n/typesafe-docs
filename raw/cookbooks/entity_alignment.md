@@ -53,11 +53,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/entity_alignment.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/entity_alignment.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.py)
 >
 > This page as one .py file, to run locally.
 
@@ -77,9 +77,9 @@ The code downloads the published answers into `entity_alignment_cache.json`, so 
 published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
-[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/candidate_pairs.json
+[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/candidate_pairs.json
 
-[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/DATA_LICENSE.md
+[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/DATA_LICENSE.md
 
 Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -122,7 +122,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment"
 )
 
@@ -168,7 +168,7 @@ candidate pairs, not the size of either catalog.
 ```python theme={null}
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():

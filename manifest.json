@@ -213,10 +213,10 @@
       "url": "https://docs.typesafe.ai/cookbooks/feeder_watch.md",
       "title": "Feeder-cam visit log",
       "description": "Send frames from bird feeder camera footage to Jev with five questions, one of them a Box that finds the bird, then use plain code to turn the answers into a visit log per species.",
-      "raw_sha256": "dae76e566058d6fc63ab1397ddb4c27ac39af5923e892e470ebb7ae963e2bf37",
-      "clean_sha256": "24ca3c100e54d0953accd814acb71fce61a8f3b75ed5f2b7a6bf818cd8885ac2",
-      "bytes": 35986,
-      "changed_at": "2026-11-30T19:23:50.830Z"
+      "raw_sha256": "b758b0e8fd911dbc52a5b7d6c3cd6f51e31e4afd4dc6a738de3c75f5ec555b86",
+      "clean_sha256": "6d1d609dcc1d28beea78aa56038eed3167247185b82fe39237f58d64237d2278",
+      "bytes": 35907,
+      "changed_at": "2026-12-02T02:48:26.717Z"
     },
     "cookbooks/function_calling.md": {
       "url": "https://docs.typesafe.ai/cookbooks/function_calling.md",

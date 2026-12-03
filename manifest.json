@@ -492,10 +492,10 @@
       "url": "https://docs.typesafe.ai/models.md",
       "title": "Models",
       "description": "",
-      "raw_sha256": "09ff62cff4c56b2d4d1827541e2af06f1d15c21f0ef8879dd488e72a373b34ca",
-      "clean_sha256": "6309e4a285a62cd78d80ff8d2fc83befc72fa6bac42f76cd85fa5ae69d9e0dce",
-      "bytes": 8177,
-      "changed_at": "2026-11-06T14:21:50.597Z"
+      "raw_sha256": "fc7d72bc5dd2572db3d3eef7e3684f03ccae210c935def80df909f5de10a07bd",
+      "clean_sha256": "cdbb655d80725f616582bcac25f669c0f4e70dd1be03c5739377398e67816132",
+      "bytes": 8242,
+      "changed_at": "2026-12-03T07:36:40.280Z"
     },
     "patterns.md": {
       "url": "https://docs.typesafe.ai/patterns.md",

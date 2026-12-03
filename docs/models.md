@@ -51,7 +51,7 @@ curl https://api.typesafe.ai/v1/systemone \
   }'
 ```
 
-Long context costs the same per token as any other request. It is slower and less accurate than staying within the default limits, so turn it on only for requests that need it.
+Long context costs the same per token as any other request. The header only raises the limits: a request that fits the default limits behaves the same with or without it. Jev gets slower and may become less accurate as a request gets longer.
 
 ## Rate limits
 

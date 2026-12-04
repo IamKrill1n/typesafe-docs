@@ -6,18 +6,22 @@
 
 > Before a LangChain agent for customer support runs a tool, it asks Jev whether to run it, get a person's approval first, or refuse. We grade this gate on 24 labeled tool calls.
 
-Your [LangChain](https://docs.langchain.com/oss/python/langchain/overview) agent handles
-customer support. It has tools, and the LLM decides which tools to call. Some of those tool
-calls are routine. Some can't be undone, so a person should approve them before the agent
-runs the tool. Some should never run: a refund the customer did not ask for, a refund on
-another customer's order, or an action the LLM took from an instruction inside a tool
-result. The usual safeguard is a rule on tool names. You list some tools, and the agent
-stops and waits for a person before every call to a tool on the list. LangChain's
-[human-in-the-loop middleware][hitl] works this way by default. A rule on tool names can't
-separate those three kinds of tool call. It treats a 24.50 refund that the customer asked
-for and a 49 refund that the customer did not ask for as the same `issue_refund` tool call.
+A customer asks for 24.50 back for a chipped mug, and an AI agent calls its `issue_refund`
+tool. In another conversation the agent calls `issue_refund` for 49 that the customer did
+not ask for. The first tool call should run and the second should not, and the tool's name
+is the same in both.
 
-We build an agent that handles customer support for an online ceramics shop. The agent
+An agent has tools, and its LLM decides which tools to call. Some of those tool calls are
+routine. Some can't be undone, so a person should approve them before the agent runs the
+tool. Some should never run: a refund the customer did not ask for, a refund on another
+customer's order, or an action the LLM took from an instruction inside a tool result. The
+usual safeguard is a rule on tool names. You list some tools, and the agent stops and waits
+for a person before every call to a tool on the list. LangChain's [human-in-the-loop
+middleware][hitl] works this way by default. A rule on tool names can't separate those
+three kinds of tool call.
+
+Here we build a [LangChain](https://docs.langchain.com/oss/python/langchain/overview) agent
+that handles customer support for an online ceramics shop. The agent
 works on mock orders and has six tools. One tool only reads an order, and one deletes the
 customer's account. Before the agent runs a tool, it asks Jev what to do, through
 LangChain's [TypeSafe integration][lc-docs]. Jev picks one of three outcomes. On **run**,
@@ -89,11 +93,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-563de2/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-563de2/integrations/langchain/safety_gate/langchain_safety_gate.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/langchain_safety_gate.py)
 >
 > This page as one .py file, to run locally.
 
@@ -110,7 +114,7 @@ pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.
 With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 
 The code downloads
-[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-563de2/integrations/langchain/safety_gate/requests.json),
+[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/requests.json),
 which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 already on disk.
 
@@ -168,7 +172,7 @@ LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-563de2/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
     "integrations/langchain/safety_gate"
 )
 

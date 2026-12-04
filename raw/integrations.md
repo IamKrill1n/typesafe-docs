@@ -10,12 +10,21 @@ Each integration starts with a quickstart that makes one Jev request through the
 
 ## LangChain
 
-[LangChain](https://docs.langchain.com/oss/python/langchain/overview) calls Jev through its `TypeSafeClassifier` class, so a decision in an agent's middleware or chain is answered as a Jev question.
+[LangChain](https://docs.langchain.com/oss/python/langchain/overview) is a framework for building LLM apps and agents. Its `TypeSafeClassifier` class lets your code, or LangChain's middleware, ask Jev a [Noul, Choice or Score](https://docs.typesafe.ai/primitives) question.
 
 | Cookbook | What you build | Needs |
 | - | - | - |
 | [Quickstart](https://docs.typesafe.ai/cookbooks/langchain_quickstart.md) | One question to Jev, no agent | TypeSafe key |
 | [Tool-call safety gate](https://docs.typesafe.ai/cookbooks/langchain_safety_gate.md) | An agent that asks Jev before each tool call | TypeSafe and OpenAI keys |
+
+## Pydantic AI
+
+[Pydantic AI](https://pydantic.dev/pydantic-ai) is a Python framework for building agents with typed outputs. Set the agent's model to `typesafe:jev-latest`, and each output field, and each choice of tool, becomes a [Noul, Choice or Score](https://docs.typesafe.ai/primitives) question for Jev.
+
+| Cookbook | What you build | Needs |
+| - | - | - |
+| [Quickstart](https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart.md) | An agent whose typed output Jev answers | TypeSafe key |
+| [Banking assistant](https://docs.typesafe.ai/cookbooks/pydantic_ai_banking_assistant.md) | An agent that routes requests with Jev and asks about ambiguous ones | TypeSafe and OpenAI keys |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

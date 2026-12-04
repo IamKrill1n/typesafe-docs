@@ -4,13 +4,15 @@
 
 # LangChain quickstart
 
-> Ask Jev a question from LangChain with TypeSafeClassifier, read the answer's probabilities and confidence, and act on it in code.
+> Ask Jev what to do with a tool call that a LangChain agent proposes: run it, have a person review it, or refuse it. Then act on Jev's confidence in code.
 
-You have a LangChain agent that calls tools, and some of those tool calls should not run
-without a check: a large refund, an account deletion. You can ask an LLM whether a tool
-call should run, but it answers in text and doesn't say how sure it is.
+Here we use Jev to check a tool call that a
+[LangChain](https://docs.langchain.com/oss/python/langchain/overview) agent proposes. Some
+tool calls should not run without a check: a large refund, an account deletion. You can ask
+an LLM whether a tool call should run, but it answers in text and doesn't say how sure it
+is.
 
-[LangChain](https://docs.langchain.com/oss/python/langchain/overview) has a [TypeSafe
+LangChain has a [TypeSafe
 integration][lc-integration]. Its `TypeSafeClassifier` class sends your questions to Jev,
 and Jev returns each answer with its probabilities and a confidence. This page uses the
 Python library; the integration is also in the [TypeScript LangChain library][ts-docs].
@@ -28,11 +30,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -80,7 +82,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
     "integrations/langchain/quickstart"
 )
 

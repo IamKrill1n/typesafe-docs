@@ -70,18 +70,18 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
 >
 > This page as one .py file, to run locally.
 
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython pillow 'typesafe-sdk[pil]>=0.7.5' 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython pillow 'typesafe-sdk[pil]>=0.7.5' 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run ocr_confidence_bounding_boxes.py` installs the dependencies for you.
@@ -139,7 +139,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -275,15 +275,12 @@ def page_questions(values: dict) -> dict:
     return questions
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 
 @json_cache
-def find_fields(photo: str, questions_json: str, model: str) -> dict:
-    questions = json.loads(questions_json)
+def find_fields(photo: str, questions: dict, model: str) -> dict:
     fields = sorted(key.removeprefix("box_") for key in questions if key.startswith("box_"))
     with PILImage.open(INPUTS / photo) as page:
         image, _ = as_image(page)  # a whole page fills the size range, so no canvas
@@ -296,7 +293,7 @@ def find_fields(photo: str, questions_json: str, model: str) -> dict:
     }
 
 
-found = {photo: find_fields(photo, as_json(page_questions(values)), model=TYPESAFE_MODEL)
+found = {photo: find_fields(photo, as_dicts(page_questions(values)), model=TYPESAFE_MODEL)
          for photo, values in sorted(EXTRACTIONS.items())}
 for photo, result in found.items():
     print(photo)
@@ -371,12 +368,12 @@ def ask_with_images(task: str, questions: dict, images: dict, model: str) -> Sys
 
 @json_cache
 def zoom_fields(
-    photo: str, regions_json: str, task: str, questions_json: str, grow: tuple, model: str
+    photo: str, regions: dict, task: str, questions: dict, grow: tuple, model: str
 ) -> dict:
-    regions, images, frames = json.loads(regions_json), {}, {}
+    images, frames = {}, {}
     for field, region in regions.items():
         images[field], frames[field] = as_image(crop(photo, region), upscale_to=1200)
-    response = ask_with_images(task, json.loads(questions_json), images, model)
+    response = ask_with_images(task, questions, images, model)
     tight = {}
     for field, region in regions.items():
         b, (fx, fy, fw, fh) = response.boxes[field].box, frames[field]
@@ -417,13 +414,13 @@ def crop_questions(values: dict) -> dict:
 
 @json_cache
 def check_crops(
-    photo: str, boxes_json: str, task: str, questions_json: str, model: str
+    photo: str, boxes: dict, task: str, questions: dict, model: str
 ) -> dict:
     images = {
         field: as_image(crop(photo, box, pad=0.01), upscale_to=800)[0]
-        for field, box in json.loads(boxes_json).items()
+        for field, box in boxes.items()
     }
-    response = ask_with_images(task, json.loads(questions_json), images, model)
+    response = ask_with_images(task, questions, images, model)
     return {
         "shows": {f: response.nouls[f].noul for f in sorted(images)},
     }
@@ -435,12 +432,12 @@ A field goes to review when either check scores below `BAR` (0.25).
 
 ```python theme={null}
 def check_invoice(photo: str, values: dict) -> dict:
-    first = find_fields(photo, as_json(page_questions(values)), model=TYPESAFE_MODEL)
-    regions = {field: region_around(box) for field, box in first["boxes"].items()}
-    tight = zoom_fields(photo, json.dumps(regions, sort_keys=True), ZOOM_TASK,
-                        as_json(zoom_questions(values)), GROW, model=TYPESAFE_MODEL)
-    shown = check_crops(photo, json.dumps(tight["boxes"], sort_keys=True), CROP_TASK,
-                        as_json(crop_questions(values)), model=TYPESAFE_MODEL)
+    first = find_fields(photo, as_dicts(page_questions(values)), model=TYPESAFE_MODEL)
+    regions = {f: region_around(b) for f, b in first["boxes"].items()}
+    tight = zoom_fields(photo, regions, ZOOM_TASK,
+                        as_dicts(zoom_questions(values)), GROW, model=TYPESAFE_MODEL)
+    shown = check_crops(photo, tight["boxes"], CROP_TASK,
+                        as_dicts(crop_questions(values)), model=TYPESAFE_MODEL)
     return {
         field: {
             "value": values[field],

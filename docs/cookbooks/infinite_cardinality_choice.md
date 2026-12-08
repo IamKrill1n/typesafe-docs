@@ -54,11 +54,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
 >
 > This page as one .py file, to run locally.
 
@@ -69,7 +69,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash
-pip install openai ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install openai ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run infinite_cardinality_choice.py` installs the dependencies for you.
@@ -125,7 +125,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -198,23 +198,21 @@ def proposition(film_id: str, plot: str = "plot") -> str:
         f"Its plot: {FILMS[film_id][plot]}"
     )
 
-def as_json(questions: dict) -> str:
+def as_dicts(questions: dict) -> dict:
     """The questions as API JSON, so the cache key changes when their wording does."""
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 IDS = sorted(FILMS)
 CHUNKS = [
-    as_json({i: Noul(instructions=proposition(i)) for i in IDS[start : start + CHUNK]})
+    as_dicts({i: Noul(instructions=proposition(i)) for i in IDS[start : start + CHUNK]})
     for start in range(0, len(IDS), CHUNK)
 ]
 
 @json_cache
-def filter_chunk(text: str, questions_json: str, model: str) -> dict:
+def filter_chunk(text: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=text, questions=json.loads(questions_json), model=model
+        state=text, questions=questions, model=model
     )
     return {
         "p": {key: answer.noul for key, answer in response.answers.items()},
@@ -280,8 +278,8 @@ def reread(request: dict) -> dict:
     """The filter's top films, asked again with the long plot; one probability per film."""
     first = by_probability(request)[:FIRST_CUT]
     chunks = [
-        as_json({i: Noul(instructions=proposition(i, "long_plot"))
-                 for i in first[start : start + LONG_CHUNK]})
+        as_dicts({i: Noul(instructions=proposition(i, "long_plot"))
+                  for i in first[start : start + LONG_CHUNK]})
         for start in range(0, FIRST_CUT, LONG_CHUNK)
     ]
     with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
@@ -340,9 +338,9 @@ def decision_question(options: tuple[str, ...]) -> dict:
     }
 
 @json_cache
-def rank(text: str, questions_json: str, model: str) -> dict:
+def rank(text: str, questions: dict, model: str) -> dict:
     response = client.system_one(
-        state=text, questions=json.loads(questions_json), model=model
+        state=text, questions=questions, model=model
     )
     answer = response.answers["film"]
     return {"film": answer.choice, "confidence": answer.confidence,
@@ -351,7 +349,7 @@ def rank(text: str, questions_json: str, model: str) -> dict:
 def find(request: dict, options: tuple[str, ...] | None = None) -> dict:
     """Rank a shortlist with one Choice; by default, the top twenty on the long plots."""
     options = candidates(request) if options is None else options
-    ranked = rank(request["text"], as_json(decision_question(options)), model=TYPESAFE_MODEL)
+    ranked = rank(request["text"], as_dicts(decision_question(options)), model=TYPESAFE_MODEL)
     p = ranked["probabilities"]
     return {"film": ranked["film"], "order": sorted(p, key=lambda key: (-p[key], key)),
             "confidence": ranked["confidence"], "probabilities": p}

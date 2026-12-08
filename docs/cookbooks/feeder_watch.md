@@ -35,18 +35,18 @@ sightings.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/feeder_watch.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/feeder_watch.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.py)
 >
 > This page as one .py file, to run locally.
 
 To run it on your own machine instead:
 
 ```bash
-pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run feeder_watch.py` installs the dependencies for you.
@@ -120,15 +120,15 @@ on disk, and reads the frames from the zip into memory.
 
 [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
 
-[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/DATA_LICENSE.md
+[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/DATA_LICENSE.md
 
-[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_frames.zip
+[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_frames.zip
 
-[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_labels.json
+[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_labels.json
 
 ```python
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261130-b221dd/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -237,11 +237,11 @@ header set above. The three frames below have two birds, one bird, and no bird.
 
 ```python expandable
 @json_cache
-def ask_cached(frame: str, questions_json: str, model: str) -> dict:
+def ask_cached(frame: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
         state={"frame": Image(FRAMES[frame])},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGE_HEADERS,
     )
@@ -249,11 +249,7 @@ def ask_cached(frame: str, questions_json: str, model: str) -> dict:
     return {"response": response.model_dump(mode="json", exclude={"model"}), "seconds": seconds}
 
 def ask(name: str, questions: dict):
-    as_json = json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
-        sort_keys=True,
-    )
-    cached = ask_cached(name, as_json, model=TYPESAFE_MODEL)
+    cached = ask_cached(name, questions, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     response = SystemOneResponse.model_validate({**cached["response"], "model": TYPESAFE_MODEL})
     return response, cached["seconds"]

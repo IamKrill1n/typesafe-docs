@@ -6,8 +6,8 @@
 
 > Check whether an LLM's answer follows from the paragraphs it was given, using three Noul questions in one request, and send the doubtful answers to review.
 
-You have an LLM answering questions from paragraphs you retrieved for it, and most of its
-answers are right.
+An LLM answers questions from paragraphs retrieved for it, and most of its answers are
+right.
 
 Two kinds of mistake are common. The LLM gives an answer the paragraphs never state,
 filling a missing step with a guess. Or it says the paragraphs don't answer the question
@@ -60,11 +60,11 @@ returns the three probabilities, the risk, and `pass` or `review`.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
 >
 > This page as one .py file, to run locally.
 
@@ -75,7 +75,7 @@ returns the three probabilities, the risk, and `pass` or `review`.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install openai ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install openai ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run verify_llm_outputs.py` installs the dependencies for you.
@@ -132,7 +132,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -276,11 +276,8 @@ CHECK_QUESTIONS = {
 }
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()},
-        sort_keys=True,
-    )
+def as_dicts(questions: dict) -> dict:
+    return {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
 
 
 def check_state(question: str, paragraphs: str, answer: str) -> dict:
@@ -294,10 +291,10 @@ def check_state(question: str, paragraphs: str, answer: str) -> dict:
 
 @json_cache
 def ask_jev(
-    question: str, paragraphs: str, answer: str, questions_json: str, model: str
+    question: str, paragraphs: str, answer: str, questions: dict, model: str
 ) -> dict:
     response = client.system_one(
-        check_state(question, paragraphs, answer), json.loads(questions_json), model=model
+        check_state(question, paragraphs, answer), questions, model=model
     )
     return {
         "nouls": {k: response.answers[k].noul for k in sorted(response.answers)},
@@ -307,7 +304,7 @@ def ask_jev(
 
 def check_answer(question: str, paragraphs: str, answer: str) -> dict:
     nouls = ask_jev(
-        question, paragraphs, answer, as_json(CHECK_QUESTIONS), model=TYPESAFE_MODEL
+        question, paragraphs, answer, as_dicts(CHECK_QUESTIONS), model=TYPESAFE_MODEL
     )["nouls"]
     if nouls["declines"] >= 0.5:
         risk = nouls["answerable"]  # it declined: risky if the paragraphs do answer
@@ -420,9 +417,9 @@ def reference_state(q: dict, answer: str) -> dict:
 
 
 @json_cache
-def matches_reference(question_id: str, answer: str, questions_json: str, model: str) -> float:
+def matches_reference(question_id: str, answer: str, questions: dict, model: str) -> float:
     state = reference_state(BY_ID[question_id], answer)
-    response = client.system_one(state, json.loads(questions_json), model=model)
+    response = client.system_one(state, questions, model=model)
     return response.answers["matches_reference"].noul
 
 
@@ -466,7 +463,7 @@ def recheck(question_id: str, answer: str, recheck_model: str) -> dict:
 def label(question_id: str) -> dict:
     answer = LLM_ANSWERS[question_id]
     if matches_reference(
-        question_id, answer, as_json(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
+        question_id, answer, as_dicts(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
     ) >= 0.5:
         return {"label": "right", "by": "reference"}
     return {**recheck(question_id, answer, recheck_model=RECHECK_MODEL), "by": RECHECK_MODEL}

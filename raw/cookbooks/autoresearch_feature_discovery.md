@@ -131,7 +131,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoresearch_feature_discovery"
 )
 
@@ -259,7 +259,7 @@ class Split(NamedTuple):
 
 DATA = Path("wikipedia_politeness.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoresearch_feature_discovery/wikipedia_politeness.json"
 )
 
@@ -325,7 +325,6 @@ def example_block(
 
 
 def load_split(n_dev: int, n_test: int, n_check: int, seed: int = 0) -> Split:
-    # keyword, because the cache key is the function name plus how each argument was spelled
     data = load_slice(n_dev, n_test, seed=seed)
     return Split(
         messages=data["messages"],
@@ -463,9 +462,8 @@ def feature_questions(features: list[dict]) -> dict:
 
 
 @json_cache
-def answer(message: str, questions_json: str, model: str) -> dict:
+def answer(message: str, questions: dict, model: str) -> dict:
     """One request per message, with every new question of the try. Keeps every probability."""
-    questions = json.loads(questions_json)
     started = perf_counter()
     # the text goes under a named key that matches how the questions refer to it
     response = client.system_one(
@@ -491,9 +489,9 @@ def answer(message: str, questions_json: str, model: str) -> dict:
 def featurize(messages: list[str], features: list[dict]) -> dict:
     """Answer one question set for many messages: one request each, four in flight."""
     questions = feature_questions(features)
-    payload = json.dumps(
-        {name: q.model_dump(mode="json", exclude_none=True) for name, q in questions.items()}
-    )
+    payload = {
+        name: q.model_dump(mode="json", exclude_none=True) for name, q in questions.items()
+    }
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(
             pool.map(lambda message: answer(message, payload, model=TYPESAFE_MODEL), messages)
@@ -1136,11 +1134,11 @@ def steps_chart(
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
 >
 > This page as one .py file, to run locally.
 
@@ -1151,7 +1149,7 @@ def steps_chart(
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai catboost numpy matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai catboost numpy matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run autoresearch_feature_discovery.py` installs the dependencies for you.

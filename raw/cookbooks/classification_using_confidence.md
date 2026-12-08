@@ -49,11 +49,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -64,7 +64,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run classification_using_confidence.py` installs the dependencies for you.
@@ -112,7 +112,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/classification_using_confidence"
 )
 

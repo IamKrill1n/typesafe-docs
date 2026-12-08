@@ -6,10 +6,10 @@
 
 > Build semantic search for GitHub's Terms of Service. In one request, score 218 line ids against a plain-language query with a Choice question, and use a Noul question to check whether the document contains an answer.
 
-You have GitHub's Terms of Service and a plain-language question about it. You need the
-lines that answer the question and a way to detect when the document has no answer. You
-end up with `find()`, which returns the `exists` probability and one relevance score per
-line.
+Here we search GitHub's Terms of Service with a plain-language question. The search
+returns the lines that answer the question, and detects when the document has no answer.
+You end up with `find()`, which returns the `exists` probability and one relevance score
+per line.
 
 ![A query scans a document and reveals an answer attached to the matching
 line](https://mintcdn.com/ts-docs/oDyLjm6qxw13db62/cookbooks/semantic_find/semantic-find-hero.gif?s=60d3456a354bc159ac408e4c1aa8c2d2)
@@ -23,11 +23,11 @@ The search has three parts:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.py)
 >
 > This page as one .py file, to run locally.
 
@@ -38,7 +38,7 @@ The search has three parts:
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run semantic_find.py` installs the dependencies for you.
@@ -80,7 +80,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/semantic_find"
 )
 

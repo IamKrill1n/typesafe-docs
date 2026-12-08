@@ -71,11 +71,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
 >
 > This page as one .py file, to run locally.
 
@@ -86,7 +86,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run classifying_rag_passages.py` installs the dependencies for you.
@@ -155,7 +155,7 @@ embedder = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/classifying_rag_passages"
 )
 
@@ -238,7 +238,7 @@ vectors travel inside `classifying_rag_passages_cache.json`.
 ```python expandable theme={null}
 @json_cache
 def embed(texts: tuple[str, ...], embed_model: str) -> list[list[float]]:
-    """One call for many texts; the tuple argument keeps the cache key small and hashable."""
+    """One call for many texts."""
     response = embedder.embeddings.create(
         model=embed_model, input=list(texts), dimensions=EMBED_DIMS
     )
@@ -367,11 +367,10 @@ def passage_state(query: str, passage: dict) -> dict:
 
 
 @json_cache
-def gate(state_json: str, questions_json: str, model: str) -> dict:
+def gate(state: dict, questions: dict, model: str) -> dict:
     started = perf_counter()
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state=json.loads(state_json),
+        state=state,
         questions=questions,
         model=model,
     )
@@ -386,10 +385,10 @@ def gate(state_json: str, questions_json: str, model: str) -> dict:
 def answer_passages(query: str, passages: list[dict]) -> list[dict]:
     """One request per passage, four at a time. Keep the pool small: the public endpoint
     rate-limits, and JsonCache writes after every call so a retry only pays for the misses."""
-    questions = json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in PASSAGE_QUESTIONS.items()}
-    )
-    states = [json.dumps(passage_state(query, passage)) for passage in passages]
+    questions = {
+        key: q.model_dump(mode="json", exclude_none=True) for key, q in PASSAGE_QUESTIONS.items()
+    }
+    states = [passage_state(query, passage) for passage in passages]
     with ThreadPoolExecutor(max_workers=4) as pool:
         return list(
             pool.map(lambda state: gate(state, questions, model=TYPESAFE_MODEL), states)

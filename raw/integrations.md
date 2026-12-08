@@ -23,8 +23,17 @@ Each integration starts with a quickstart that makes one Jev request through the
 
 | Cookbook | What you build | Needs |
 | - | - | - |
-| [Quickstart](https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart.md) | An agent whose typed output Jev answers | TypeSafe key |
+| [Quickstart](https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart.md) | An agent that uses Jev as its model | TypeSafe key |
 | [Banking assistant](https://docs.typesafe.ai/cookbooks/pydantic_ai_banking_assistant.md) | An agent that routes requests with Jev and asks about ambiguous ones | TypeSafe and OpenAI keys |
+
+## DSPy
+
+[DSPy](https://dspy.ai) is a Python framework for building programs that call AI models, with optimizers that tune them on labeled examples. Set the model to `typesafe:jev-latest`, and each `Noul`, `Choice` or `Score` output field of a signature becomes a [Noul, Choice or Score](https://docs.typesafe.ai/primitives) question for Jev.
+
+| Cookbook | What you build | Needs |
+| - | - | - |
+| [Quickstart](https://docs.typesafe.ai/cookbooks/dspy_quickstart.md) | A DSPy program that uses Jev as its model | TypeSafe key |
+| [Question tuning](https://docs.typesafe.ai/cookbooks/question_tuning.md) | Two ways to tune a Jev question against your labels | TypeSafe and OpenAI keys |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

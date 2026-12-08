@@ -39,11 +39,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -54,7 +54,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run date_extraction_cookbook.py` installs the dependencies for you.
@@ -63,7 +63,6 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 ```python expandable theme={null}
-import json
 import os
 import urllib.request
 from datetime import date, timedelta
@@ -105,7 +104,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -242,10 +241,10 @@ and `current` means this week.
 
 ```python expandable theme={null}
 @json_cache
-def read_parts(document: str, questions_json: str, model: str) -> dict:
+def read_parts(document: str, questions: dict, model: str) -> dict:
     """One TypeSafe call -> {part: {choice, confidence}} for the seven questions."""
     answers = client.system_one(
-        state=document, questions=json.loads(questions_json), model=model
+        state=document, questions=questions, model=model
     ).answers
     return {
         part: {"choice": ans.choice, "confidence": ans.confidence}
@@ -349,7 +348,7 @@ def extract_date(document: str, role: str) -> dict:
         part: question.model_dump(mode="json", exclude_none=True)
         for part, question in date_questions(role).items()
     }
-    return assemble(read_parts(document, json.dumps(questions), model=TYPESAFE_MODEL))
+    return assemble(read_parts(document, questions, model=TYPESAFE_MODEL))
 ```
 
 ## Run it

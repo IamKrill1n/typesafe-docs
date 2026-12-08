@@ -69,11 +69,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/intelliprompter/intelliprompter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/intelliprompter/intelliprompter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -84,7 +84,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run intelliprompter.py` installs the dependencies for you.
@@ -96,7 +96,6 @@ request, [create a TypeSafe API key](https://console.typesafe.ai/keys) and set
 Numbers below came from `jev-1.14.0` on 2026-11-04.
 
 ```python theme={null}
-import json
 import os
 import urllib.request
 from pathlib import Path
@@ -130,7 +129,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/intelliprompter"
 )
 
@@ -257,10 +256,10 @@ def score_question(description: str) -> Score:
 
 
 @json_cache
-def score_tick(transcript: str, questions_json: str, model: str) -> dict:
+def score_tick(transcript: str, questions: dict, model: str) -> dict:
     response = client.system_one(
         state={"transcript": transcript},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     return {
@@ -327,7 +326,7 @@ def run_loop(chunks: list[str]) -> tuple[set[str], dict[str, dict], list[dict]]:
             key: score_question(description).model_dump(mode="json", exclude_none=True)
             for key, description in pending
         }
-        result = score_tick(transcript, json.dumps(questions), model=TYPESAFE_MODEL)
+        result = score_tick(transcript, questions, model=TYPESAFE_MODEL)
 
         new_checks = 0
         for key, answer in result["answers"].items():

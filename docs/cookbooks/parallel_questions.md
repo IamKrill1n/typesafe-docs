@@ -2,10 +2,10 @@
 
 > Runs a 13-question regulatory briefing over the GDPR Wikipedia article, showing that batching every question into one TypeSafe call is 12.2x cheaper and 11.8x faster with no change in answers.
 
-You have one document and N questions about it. You can send one request with all N
-questions, or N requests with one question each. With Jev the answers come out the
-same either way: each question is scored on its own against the document, so its answer
-doesn't depend on what else is in the request.
+There are two ways to ask Jev N questions about one document: one request with all N
+questions, or N requests with one question each. The answers come out the same either
+way: each question is scored on its own against the document, so its answer doesn't
+depend on what else is in the request.
 
 To check that, we ask each question several times both ways (all N in one request, and
 one question per request) and compare the run-to-run std dev: how far an answer moves
@@ -23,11 +23,11 @@ The case here is a regulatory briefing. The document is the Wikipedia article on
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/parallel_questions/parallel_questions.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/parallel_questions/parallel_questions.py)
 >
 > This page as one .py file, to run locally.
 
@@ -38,7 +38,7 @@ The case here is a regulatory briefing. The document is the Wikipedia article on
 To run it on your own machine instead:
 
 ```bash
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run parallel_questions.py` installs the dependencies for you.
@@ -84,7 +84,7 @@ client = TypeSafeClient(
 
 ```python
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/parallel_questions"
 )
 
@@ -240,13 +240,12 @@ agree?) and the std dev (does batching add noise?). Calls are cached to
 
 ```python expandable
 @json_cache
-def ask(document_json: str, questions_json: str, run: int, model: str):
+def ask(document: dict, questions: dict, run: int, model: str):
     """One TypeSafe call -> ({key: tracked metric}, input_tokens, output_tokens, latency_s);
     ``run`` only forces a distinct live call per repeat."""
     started = perf_counter()
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state={"article": json.loads(document_json)},
+        state={"article": document},
         questions=questions,
         model=model,
     )
@@ -269,7 +268,7 @@ def ask(document_json: str, questions_json: str, run: int, model: str):
 def ask_keys(keys: tuple[str, ...], run: int):
     """Ask the questions named by ``keys``, sending their full text."""
     questions = {key: QUESTIONS[key].model_dump(mode="json", exclude_none=True) for key in keys}
-    return ask(json.dumps(DOCUMENT), json.dumps(questions), run, model=TYPESAFE_MODEL)
+    return ask(DOCUMENT, questions, run, model=TYPESAFE_MODEL)
 
 def priced(result):
     """({key: metric}, in_tokens, out_tokens, latency) -> ({key: metric}, cost_usd, latency)."""

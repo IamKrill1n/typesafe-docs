@@ -15,7 +15,7 @@ evaluated enums, each with a confidence.
     compare_returns(symbols=['NVDA', 'AMD', 'MSFT'], window='3mo')      confidence 0.93
 
 "show me apple daily with volume"
-    plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.69
+    plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.71
 
 "what tickers do you have"
     list_symbols()                                                     confidence 1.00
@@ -44,11 +44,11 @@ you add is a spec that says in plain words what each argument means. By the end 
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.py)
 >
 > This page as one .py file, to run locally.
 
@@ -59,7 +59,7 @@ you add is a spec that says in plain words what each argument means. By the end 
 To run it on your own machine instead:
 
 ```bash
-pip install ipython polars matplotlib numpy 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython polars matplotlib numpy 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run function_calling.py` installs the dependencies for you.
@@ -68,7 +68,7 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 from
-[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
+[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-7893ae/cookbooks/function_calling)
 unless they are already on disk. The code that reads a signature and a spec and makes the
 call is all on this page.
 
@@ -91,7 +91,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-7893ae/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -146,8 +146,8 @@ if DOWNLOAD_CACHE and not CACHE.exists():
 json_cache = JsonCache(CACHE)
 
 @json_cache
-def _system_one(state: str, questions: str, model: str) -> dict:
-    response = typesafe.system_one(state=state, questions=json.loads(questions), model=model)
+def _system_one(state: str, questions: dict, model: str) -> dict:
+    response = typesafe.system_one(state=state, questions=questions, model=model)
     return {
         "answers": {k: a.model_dump(mode="json") for k, a in response.answers.items()},
         "usage": response.usage.model_dump(mode="json"),
@@ -157,7 +157,7 @@ class Client:
     """The `system_one` the dispatcher calls, with every answer cached in CACHE."""
 
     def system_one(self, state, questions: dict, model: str) -> SystemOneResponse:
-        raw = _system_one(str(state), json.dumps(questions, sort_keys=True), model=model)
+        raw = _system_one(str(state), questions, model=model)
         return SystemOneResponse.model_validate({**raw, "model": model})
 
 client = Client()
@@ -505,13 +505,13 @@ for command, call in CALLS.items():
 
 ```
   "show nvda 1h"
-      plot_price(symbol='NVDA', resolution='1h')                        confidence 0.59   tool 0.99
+      plot_price(symbol='NVDA', resolution='1h')                        confidence 0.60   tool 0.98
   "plot rolling correlation between nvda and spy for the past month"
       rolling_correlation(symbol='NVDA', benchmark='SPY', window='1mo') confidence 0.93   tool 1.00
   "when during the day does nvda trade the most"
-      intraday_pattern(symbol='NVDA')                                   confidence 0.53   tool 1.00
+      intraday_pattern(symbol='NVDA')                                   confidence 0.55   tool 1.00
   "what moved today"
-      top_movers(window='1d', direction='gainers')                      confidence 0.90   tool 0.94
+      top_movers(window='1d', direction='gainers')                      confidence 0.92   tool 0.94
   "what tickers do you have"
       list_symbols()                                                    confidence 1.00   tool 1.00
   "how did the market do this week"
@@ -523,15 +523,15 @@ for command, call in CALLS.items():
   "how volatile is tsla"
       volatility(symbol='TSLA')                                         confidence 0.97   tool 1.00
   "biggest losers today"
-      top_movers(window='1d', direction='losers')                       confidence 0.94   tool 1.00
+      top_movers(window='1d', direction='losers')                       confidence 0.95   tool 1.00
   "worst drawdown for nvda this quarter, and chart it please"
-      drawdown(symbol='NVDA', window='3mo', plot=True)                  confidence 0.92   tool 0.98
+      drawdown(symbol='NVDA', window='3mo', plot=True)                  confidence 0.92   tool 0.97
   "spy stats for the last month"
-      summary_stats(symbol='SPY', window='1mo')                         confidence 0.97   tool 0.98
+      summary_stats(symbol='SPY', window='1mo')                         confidence 0.96   tool 0.96
   "show me apple daily with volume"
-      plot_price(symbol='AAPL', resolution='1d', include_volume=True)   confidence 0.69   tool 0.98
+      plot_price(symbol='AAPL', resolution='1d', include_volume=True)   confidence 0.71   tool 0.97
   "is amd tracking nvidia lately"
-      rolling_correlation(symbol='AMD', benchmark='NVDA')               confidence 0.69   tool 0.85
+      rolling_correlation(symbol='AMD', benchmark='NVDA')               confidence 0.75   tool 0.75
 ```
 
 Both long commands came out as asked. "plot rolling correlation between nvda and spy for
@@ -614,11 +614,11 @@ print(f"  weakest argument: {call.weakest().name}")
 ```
 
 ```
-"is amd tracking nvidia lately"  ->  rolling_correlation(symbol='AMD', benchmark='NVDA')   confidence 0.69
-  symbol      'AMD'                     p 0.93   AMD 0.93  NVDA 0.07  AAPL 0.00
-  benchmark   'NVDA'                    p 0.69   NVDA 1.00  AAPL 0.00  AMD 0.00
+"is amd tracking nvidia lately"  ->  rolling_correlation(symbol='AMD', benchmark='NVDA')   confidence 0.75
+  symbol      'AMD'                     p 0.95   AMD 0.95  NVDA 0.05  SPY 0.00
+  benchmark   'NVDA'                    p 0.76   NVDA 1.00  SPY 0.00  AMD 0.00
   window      omitted, default stands   p 0.88   
-  resolution  omitted, default stands   p 0.95   
+  resolution  omitted, default stands   p 0.96   
   weakest argument: benchmark
 ```
 

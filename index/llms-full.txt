@@ -1381,11 +1381,11 @@ The whole pipeline is two API requests per document, run in sequence:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoformat/autoformat.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoformat/autoformat.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.py)
 >
 > This page as one .py file, to run locally.
 
@@ -1396,7 +1396,7 @@ The whole pipeline is two API requests per document, run in sequence:
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run autoformat.py` installs the dependencies for you.
@@ -1405,7 +1405,6 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 ```python theme={null}
-import json
 import os
 import re
 import urllib.request
@@ -1437,7 +1436,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoformat"
 )
 
@@ -1561,10 +1560,8 @@ def join_question(i: int) -> Noul:
     )
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
 
 
 def stitch_questions(make) -> dict:
@@ -1572,10 +1569,10 @@ def stitch_questions(make) -> dict:
 
 
 @json_cache
-def stitch(state: str, questions_json: str, model: str) -> dict:
+def stitch(state: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=state, questions=json.loads(questions_json), model=model
+        state=state, questions=questions, model=model
     )
     return {
         "joins": [
@@ -1588,7 +1585,7 @@ def stitch(state: str, questions_json: str, model: str) -> dict:
 
 
 result = stitch(
-    tag(LINES, "L"), as_json(stitch_questions(join_question)), model=TYPESAFE_MODEL
+    tag(LINES, "L"), as_dicts(stitch_questions(join_question)), model=TYPESAFE_MODEL
 )
 print(f"{sum(1 for l in LINES if not l['gap']) - 1} pair questions, one request, "
       f"{result['seconds']}s")
@@ -1721,9 +1718,8 @@ def classify_questions(texts: list[str]) -> dict:
 
 
 @json_cache
-def classify(texts: list[str], gaps: list[bool], questions_json: str, model: str) -> dict:
+def classify(texts: list[str], gaps: list[bool], questions: dict, model: str) -> dict:
     tagged = tag([{"text": t, "gap": g} for t, g in zip(texts, gaps)], "B")
-    questions = json.loads(questions_json)
     started = perf_counter()
     response = client.system_one(state=tagged, questions=questions, model=model)
     judgments = []
@@ -1751,7 +1747,7 @@ def classify(texts: list[str], gaps: list[bool], questions_json: str, model: str
 
 texts = [b["text"] for b in blocks]
 classified = classify(
-    texts, [b["gap"] for b in blocks], as_json(classify_questions(texts)), model=TYPESAFE_MODEL
+    texts, [b["gap"] for b in blocks], as_dicts(classify_questions(texts)), model=TYPESAFE_MODEL
 )
 for block, judgment in zip(blocks, classified["judgments"]):
     block.update(judgment)
@@ -1977,7 +1973,7 @@ def naive_join_question(i: int) -> Noul:
 
 
 naive = stitch(
-    tag(LINES, "L"), as_json(stitch_questions(naive_join_question)), model=TYPESAFE_MODEL
+    tag(LINES, "L"), as_dicts(stitch_questions(naive_join_question)), model=TYPESAFE_MODEL
 )
 print(f"{'':14}{'mid-sentence':>13}{'same paragraph':>16}")
 for i in (15, 16, 17, 20, 21):
@@ -2158,7 +2154,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoresearch_feature_discovery"
 )
 
@@ -2286,7 +2282,7 @@ class Split(NamedTuple):
 
 DATA = Path("wikipedia_politeness.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoresearch_feature_discovery/wikipedia_politeness.json"
 )
 
@@ -2352,7 +2348,6 @@ def example_block(
 
 
 def load_split(n_dev: int, n_test: int, n_check: int, seed: int = 0) -> Split:
-    # keyword, because the cache key is the function name plus how each argument was spelled
     data = load_slice(n_dev, n_test, seed=seed)
     return Split(
         messages=data["messages"],
@@ -2490,9 +2485,8 @@ def feature_questions(features: list[dict]) -> dict:
 
 
 @json_cache
-def answer(message: str, questions_json: str, model: str) -> dict:
+def answer(message: str, questions: dict, model: str) -> dict:
     """One request per message, with every new question of the try. Keeps every probability."""
-    questions = json.loads(questions_json)
     started = perf_counter()
     # the text goes under a named key that matches how the questions refer to it
     response = client.system_one(
@@ -2518,9 +2512,9 @@ def answer(message: str, questions_json: str, model: str) -> dict:
 def featurize(messages: list[str], features: list[dict]) -> dict:
     """Answer one question set for many messages: one request each, four in flight."""
     questions = feature_questions(features)
-    payload = json.dumps(
-        {name: q.model_dump(mode="json", exclude_none=True) for name, q in questions.items()}
-    )
+    payload = {
+        name: q.model_dump(mode="json", exclude_none=True) for name, q in questions.items()
+    }
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(
             pool.map(lambda message: answer(message, payload, model=TYPESAFE_MODEL), messages)
@@ -3163,11 +3157,11 @@ def steps_chart(
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoresearch_feature_discovery/autoresearch_feature_discovery.py)
 >
 > This page as one .py file, to run locally.
 
@@ -3178,7 +3172,7 @@ def steps_chart(
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai catboost numpy matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai catboost numpy matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run autoresearch_feature_discovery.py` installs the dependencies for you.
@@ -3801,11 +3795,11 @@ response, you can swap one for the other without changing any other code.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/basic_memory/basic_memory.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/basic_memory/basic_memory.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/basic_memory/basic_memory.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/basic_memory/basic_memory.py)
 >
 > This page as one .py file, to run locally.
 
@@ -3816,7 +3810,7 @@ response, you can swap one for the other without changing any other code.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run basic_memory.py` installs the dependencies for you.
@@ -3862,7 +3856,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/basic_memory"
 )
 
@@ -4020,17 +4014,17 @@ ROUTE = {
 
 
 @json_cache
-def _system_one(state: str, questions: str, model: str) -> dict:
-    response = client.system_one(
-        state=json.loads(state), questions=json.loads(questions), model=model
-    )
+def _system_one(state: dict, questions: dict, model: str) -> dict:
+    response = client.system_one(state=state, questions=questions, model=model)
     return response.model_dump(mode="json", exclude={"model"})
 
 
 def ask(state: dict, questions: dict) -> SystemOneResponse:
     """client.system_one, with the model pinned and the call cached."""
-    as_json = {qid: q.model_dump(mode="json", exclude_none=True) for qid, q in questions.items()}
-    raw = _system_one(json.dumps(state), json.dumps(as_json), model=TYPESAFE_MODEL)
+    question_dicts = {
+        qid: q.model_dump(mode="json", exclude_none=True) for qid, q in questions.items()
+    }
+    raw = _system_one(state, question_dicts, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     return SystemOneResponse.model_validate({**raw, "model": TYPESAFE_MODEL})
 
@@ -4477,11 +4471,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/cart_from_primitives/cart_from_primitives.py)
 >
 > This page as one .py file, to run locally.
 
@@ -4492,7 +4486,7 @@ flowchart TB
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run cart_from_primitives.py` installs the dependencies for you.
@@ -4537,7 +4531,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/cart_from_primitives"
 )
 
@@ -4847,11 +4841,11 @@ and returns one of four verdicts: `verified`, `unsupported`, `contradicted`, or
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/citation_check/citation_check.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/citation_check/citation_check.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.py)
 >
 > This page as one .py file, to run locally.
 
@@ -4862,7 +4856,7 @@ and returns one of four verdicts: `verified`, `unsupported`, `contradicted`, or
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run citation_check.py` installs the dependencies for you.
@@ -4908,7 +4902,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/citation_check"
 )
 
@@ -5244,11 +5238,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5259,7 +5253,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run classification_using_confidence.py` installs the dependencies for you.
@@ -5307,7 +5301,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -5741,11 +5735,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5756,7 +5750,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run classifying_rag_passages.py` installs the dependencies for you.
@@ -5825,7 +5819,7 @@ embedder = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/classifying_rag_passages"
 )
 
@@ -5908,7 +5902,7 @@ vectors travel inside `classifying_rag_passages_cache.json`.
 ```python expandable theme={null}
 @json_cache
 def embed(texts: tuple[str, ...], embed_model: str) -> list[list[float]]:
-    """One call for many texts; the tuple argument keeps the cache key small and hashable."""
+    """One call for many texts."""
     response = embedder.embeddings.create(
         model=embed_model, input=list(texts), dimensions=EMBED_DIMS
     )
@@ -6037,11 +6031,10 @@ def passage_state(query: str, passage: dict) -> dict:
 
 
 @json_cache
-def gate(state_json: str, questions_json: str, model: str) -> dict:
+def gate(state: dict, questions: dict, model: str) -> dict:
     started = perf_counter()
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state=json.loads(state_json),
+        state=state,
         questions=questions,
         model=model,
     )
@@ -6056,10 +6049,10 @@ def gate(state_json: str, questions_json: str, model: str) -> dict:
 def answer_passages(query: str, passages: list[dict]) -> list[dict]:
     """One request per passage, four at a time. Keep the pool small: the public endpoint
     rate-limits, and JsonCache writes after every call so a retry only pays for the misses."""
-    questions = json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in PASSAGE_QUESTIONS.items()}
-    )
-    states = [json.dumps(passage_state(query, passage)) for passage in passages]
+    questions = {
+        key: q.model_dump(mode="json", exclude_none=True) for key, q in PASSAGE_QUESTIONS.items()
+    }
+    states = [passage_state(query, passage) for passage in passages]
     with ThreadPoolExecutor(max_workers=4) as pool:
         return list(
             pool.map(lambda state: gate(state, questions, model=TYPESAFE_MODEL), states)
@@ -6524,11 +6517,11 @@ condition less than once in a thousand runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -6539,7 +6532,7 @@ condition less than once in a thousand runs.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run consistency_choice_cookbook.py` installs the dependencies for you.
@@ -6754,7 +6747,6 @@ QUESTIONS = {
         },
     ),
 }
-QUESTIONS_JSON = json.dumps(QUESTIONS)
 ```
 
 ## How we ask
@@ -6888,11 +6880,10 @@ def _call_llm(model: str, prompt: str, schema: dict, reasoning: str,
     return text, _cost(LLM_PRICES[model], *usage), perf_counter() - started
 
 
-def _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json):
+def _query_llm(model, reasoning, temperature, sample_index, post, questions):
     """One LLM rubric query -> (label distributions keyed by question key, cost_usd,
     latency_s); NaNs where the reply doesn't parse."""
-    questions = json.loads(questions_json)
-    prompt = rubric_prompt(sample_index, json.loads(post_json), questions)
+    prompt = rubric_prompt(sample_index, post, questions)
     text, cost, latency = _call_llm(model, prompt, _answer_schema(questions), reasoning,
                                     temperature)
     try:
@@ -6908,14 +6899,13 @@ def _query_llm(model, reasoning, temperature, sample_index, post_json, questions
     return distributions, cost, latency
 
 
-def _query_typesafe(sample_index, post_json, questions_json, model):
+def _query_typesafe(sample_index, post, questions, model):
     """One TypeSafe call -> (label distributions keyed by question key, input tokens,
     output tokens, latency_s)."""
-    questions = json.loads(questions_json)
     started = perf_counter()
     response = typesafe_client.system_one(
         model=model,
-        state={"uid": f"{sample_index}:{token_hex(4)}", "post": json.loads(post_json)},
+        state={"uid": f"{sample_index}:{token_hex(4)}", "post": post},
         questions={
             key: Choice(instructions=instructions, criteria=choices)
             for key, (instructions, choices) in questions.items()
@@ -6938,7 +6928,7 @@ def _query_typesafe(sample_index, post_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/consistency_choice_cookbook"
 )
 
@@ -6962,28 +6952,28 @@ json_cache = JsonCache(CACHE)
 
 @json_cache
 def ask_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-            post_json: str, questions_json: str):
+            post: dict, questions: dict):
     """The example post's LLM answers, with cost and latency."""
-    return _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json)
+    return _query_llm(model, reasoning, temperature, sample_index, post, questions)
 
 
 @json_cache
-def ask_typesafe(sample_index: int, post_json: str, questions_json: str, model: str):
+def ask_typesafe(sample_index: int, post: dict, questions: dict, model: str):
     """The example post's Jev answers, with token usage and latency."""
-    return _query_typesafe(sample_index, post_json, questions_json, model)
+    return _query_typesafe(sample_index, post, questions, model)
 
 
 @json_cache
 def sweep_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-              post_json: str, questions_json: str):
+              post: dict, questions: dict):
     """One LLM answer set for one version of the post."""
-    return _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json)[0]
+    return _query_llm(model, reasoning, temperature, sample_index, post, questions)[0]
 
 
 @json_cache
-def sweep_typesafe(sample_index: int, post_json: str, questions_json: str, model: str):
+def sweep_typesafe(sample_index: int, post: dict, questions: dict, model: str):
     """One Jev answer set for one version of the post."""
-    return _query_typesafe(sample_index, post_json, questions_json, model)[0]
+    return _query_typesafe(sample_index, post, questions, model)[0]
 ```
 
 ## The conditions
@@ -7034,15 +7024,13 @@ PLOT_ORDER = [
 STRIP_ORDER = [TYPESAFE_LABEL, *LABELS]  # rows of the final plot: every condition
 
 
-POST_JSON = json.dumps(POST)
-
 runs: dict[str, list] = {}  # label -> NUM_SAMPLES samples of {question key: distribution}
 stats: dict[str, list] = {}  # label -> NUM_SAMPLES (cost_usd, latency_s) pairs
 with ThreadPoolExecutor(max_workers=16) as pool:
     futures = {
         condition["label"]: [
             pool.submit(ask_llm, condition["model"], condition["reasoning"],
-                        condition["temp"], sample_index, POST_JSON, QUESTIONS_JSON)
+                        condition["temp"], sample_index, POST, QUESTIONS)
             for sample_index in range(NUM_SAMPLES)
         ]
         for condition in CONDITIONS
@@ -7055,7 +7043,7 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 # Jev samples are drawn sequentially after the LLM calls, so each latency is a clean
 # round trip rather than one measured under the 16-way LLM thread contention.
 typesafe_usage_results = [
-    ask_typesafe(sample_index, POST_JSON, QUESTIONS_JSON, model=TYPESAFE_MODEL)
+    ask_typesafe(sample_index, POST, QUESTIONS, model=TYPESAFE_MODEL)
     for sample_index in range(NUM_SAMPLES)
 ]
 # Apply pricing after cache retrieval so price changes do not require new samples.
@@ -7341,14 +7329,14 @@ with ThreadPoolExecutor(max_workers=16) as pool:
             **{
                 condition["label"]: [
                     pool.submit(sweep_llm, condition["model"], condition["reasoning"],
-                                condition["temp"], index, json.dumps(post), QUESTIONS_JSON)
+                                condition["temp"], index, post, QUESTIONS)
                     for index in range(NUM_SAMPLES)
                 ]
                 for condition in CONDITIONS
             },
             TYPESAFE_LABEL: [
                 pool.submit(
-                    sweep_typesafe, index, json.dumps(post), QUESTIONS_JSON, model=TYPESAFE_MODEL
+                    sweep_typesafe, index, post, QUESTIONS, model=TYPESAFE_MODEL
                 )
                 for index in range(NUM_SAMPLES)
             ],
@@ -7621,11 +7609,11 @@ than once in a hundred runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_noul_cookbook/consistency_noul_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -7636,7 +7624,7 @@ than once in a hundred runs.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run consistency_noul_cookbook.py` installs the dependencies for you.
@@ -7801,7 +7789,6 @@ QUESTIONS = {
     "line_items_sum": "Do the claimed line-item costs add up to the total amount claimed?",
     "subrogation": "Is there a potentially at-fault third party the insurer could pursue for subrogation recovery?",
 }
-QUESTIONS_JSON = json.dumps(QUESTIONS)
 ```
 
 ## How we ask
@@ -7893,10 +7880,9 @@ def _parse_answer(answer: object) -> float:
         return float("nan")
 
 
-def _query_llm(model, reasoning, temperature, sample_index, claim_json, questions_json):
+def _query_llm(model, reasoning, temperature, sample_index, claim, questions):
     """One LLM rubric query -> (probabilities keyed by question key, cost_usd, latency_s)."""
-    questions = json.loads(questions_json)
-    prompt = rubric_prompt(sample_index, json.loads(claim_json), questions)
+    prompt = rubric_prompt(sample_index, claim, questions)
     text, cost, latency = _call_llm(model, prompt, _answer_schema(questions), reasoning,
                                     temperature)
     try:
@@ -7907,13 +7893,12 @@ def _query_llm(model, reasoning, temperature, sample_index, claim_json, question
     return {key: _parse_answer(raw.get(key)) for key in questions}, cost, latency
 
 
-def _query_typesafe(sample_index, claim_json, questions_json, model):
+def _query_typesafe(sample_index, claim, questions, model):
     """One TypeSafe call -> (nouls keyed by question key, input tokens, output tokens, latency)."""
-    questions = json.loads(questions_json)
     started = perf_counter()
     response = typesafe_client.system_one(
         model=model,
-        state={"uid": f"{sample_index}:{token_hex(4)}", "claim": json.loads(claim_json)},
+        state={"uid": f"{sample_index}:{token_hex(4)}", "claim": claim},
         questions={key: Noul(instructions=question) for key, question in questions.items()},
     )
     nouls = {key: response.answers[key].noul for key in questions}
@@ -7930,7 +7915,7 @@ def _query_typesafe(sample_index, claim_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/consistency_noul_cookbook"
 )
 
@@ -7954,28 +7939,28 @@ json_cache = JsonCache(CACHE)
 
 @json_cache
 def ask_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-            claim_json: str, questions_json: str):
+            claim: dict, questions: dict):
     """The example claim's LLM answers, with cost and latency."""
-    return _query_llm(model, reasoning, temperature, sample_index, claim_json, questions_json)
+    return _query_llm(model, reasoning, temperature, sample_index, claim, questions)
 
 
 @json_cache
-def ask_typesafe(sample_index: int, claim_json: str, questions_json: str, model: str):
+def ask_typesafe(sample_index: int, claim: dict, questions: dict, model: str):
     """The example claim's Jev answers, with token usage and latency."""
-    return _query_typesafe(sample_index, claim_json, questions_json, model)
+    return _query_typesafe(sample_index, claim, questions, model)
 
 
 @json_cache
 def sweep_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-              claim_json: str, questions_json: str):
+              claim: dict, questions: dict):
     """One LLM answer set for one version of the claim."""
-    return _query_llm(model, reasoning, temperature, sample_index, claim_json, questions_json)[0]
+    return _query_llm(model, reasoning, temperature, sample_index, claim, questions)[0]
 
 
 @json_cache
-def sweep_typesafe(sample_index: int, claim_json: str, questions_json: str, model: str):
+def sweep_typesafe(sample_index: int, claim: dict, questions: dict, model: str):
     """One Jev answer set for one version of the claim."""
-    return _query_typesafe(sample_index, claim_json, questions_json, model)[0]
+    return _query_typesafe(sample_index, claim, questions, model)[0]
 ```
 
 ## The conditions
@@ -8026,15 +8011,13 @@ PLOT_ORDER = [
 STRIP_ORDER = [TYPESAFE_LABEL, *LABELS]  # rows of the final plot: every condition
 
 
-CLAIM_JSON = json.dumps(CLAIM)
-
 runs: dict[str, list] = {}  # label -> NUM_SAMPLES samples of {question key: probability}
 stats: dict[str, list] = {}  # label -> NUM_SAMPLES (cost_usd, latency_s) pairs
 with ThreadPoolExecutor(max_workers=16) as pool:
     futures = {
         condition["label"]: [
             pool.submit(ask_llm, condition["model"], condition["reasoning"],
-                        condition["temp"], sample_index, CLAIM_JSON, QUESTIONS_JSON)
+                        condition["temp"], sample_index, CLAIM, QUESTIONS)
             for sample_index in range(NUM_SAMPLES)
         ]
         for condition in CONDITIONS
@@ -8047,7 +8030,7 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 # Jev samples are drawn sequentially after the LLM calls, so each latency is a clean
 # round trip.
 typesafe_usage_results = [
-    ask_typesafe(sample_index, CLAIM_JSON, QUESTIONS_JSON, model=TYPESAFE_MODEL)
+    ask_typesafe(sample_index, CLAIM, QUESTIONS, model=TYPESAFE_MODEL)
     for sample_index in range(NUM_SAMPLES)
 ]
 # Apply pricing after cache retrieval so price changes do not require new samples.
@@ -8277,14 +8260,14 @@ with ThreadPoolExecutor(max_workers=16) as pool:
             **{
                 condition["label"]: [
                     pool.submit(sweep_llm, condition["model"], condition["reasoning"],
-                                condition["temp"], index, json.dumps(claim), QUESTIONS_JSON)
+                                condition["temp"], index, claim, QUESTIONS)
                     for index in range(NUM_SAMPLES)
                 ]
                 for condition in CONDITIONS
             },
             TYPESAFE_LABEL: [
                 pool.submit(
-                    sweep_typesafe, index, json.dumps(claim), QUESTIONS_JSON, model=TYPESAFE_MODEL
+                    sweep_typesafe, index, claim, QUESTIONS, model=TYPESAFE_MODEL
                 )
                 for index in range(NUM_SAMPLES)
             ],
@@ -8538,11 +8521,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -8553,7 +8536,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run date_extraction_cookbook.py` installs the dependencies for you.
@@ -8562,7 +8545,6 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 ```python expandable theme={null}
-import json
 import os
 import urllib.request
 from datetime import date, timedelta
@@ -8604,7 +8586,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -8741,10 +8723,10 @@ and `current` means this week.
 
 ```python expandable theme={null}
 @json_cache
-def read_parts(document: str, questions_json: str, model: str) -> dict:
+def read_parts(document: str, questions: dict, model: str) -> dict:
     """One TypeSafe call -> {part: {choice, confidence}} for the seven questions."""
     answers = client.system_one(
-        state=document, questions=json.loads(questions_json), model=model
+        state=document, questions=questions, model=model
     ).answers
     return {
         part: {"choice": ans.choice, "confidence": ans.confidence}
@@ -8848,7 +8830,7 @@ def extract_date(document: str, role: str) -> dict:
         part: question.model_dump(mode="json", exclude_none=True)
         for part, question in date_questions(role).items()
     }
-    return assemble(read_parts(document, json.dumps(questions), model=TYPESAFE_MODEL))
+    return assemble(read_parts(document, questions, model=TYPESAFE_MODEL))
 ```
 
 ## Run it
@@ -8963,6 +8945,381 @@ display(
 [Open in the TypeSafe playground →](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIAMgigOQDO+FUAFgmDADYL4r35gIUCWA5knwAnBADceCAO74AZhCH4kWFPjS0YQimACGATwB0IADSEADkIhxTKChmx5CwADog4ELi4LOQKXaYSe+C50EDxQAcZBIDxIFChCMFAoPBCxgS4AEhDSPFTsrDoorBAybBxcvALCYhLSkkI8KEVIAPz4ZNoARhQQTDBFZPgAvPja+FDaLEg6CoWsSNpwMXyj+G6otPgAFAj6fPrtAIIwfDBx+ACMACxkJmT5+ADMQmD4JfgAstpCdGQAlABudoiJjaZKiBCDEZ8HgQwQgsGw1goCBsdx6bYonS6EwotxCCySXHlDHaGRFBR4+SEkzyVYLRCvSQIBAAa2x1ESm20VDISmwqnUmmx-yBfNSkOGZQK0HgyBUkG4iggKjiYORtFynHV+hcJmCDQpPG0gW8XR6fSKgSQzCY+pACPBEQINqYdqiSAl1ttAF8ffb1uxTS5fP50iAQmEIvaYnEEkkUmkHC4AJKlB5zN7p8rcfjwmpSfBa7SCc29fqsCZTGbaoomSSauhrVLsItURpF1p6qJQQ0IBomhzeABSJZg3103rd9oAYghOgkJ1P3S4vj9aMv7YdzDwmJuol9Jw5XSuQMOYEp9y5z0wjy7bVuTmcUFeQABlBDWBBwTr918AeSSCBfyEV8ADkIAhH8-2PB8ogAEQQcJoNA2Dpw9L1kxANQZVgRBUE4CAlU9VUUHVMpclpBQOy1EiKKoVkYled45l1EA-XtbFgx8PxnR7WhQnCbsXFjeJEmSVIKHDNNpVrYpswKXMqhEcRC2LUtunLIpxkmZAazmetG02Dl3geQNNi2C4AFpHguP4WmEiM+wHbiLlfAAmV9HlfK5XwAVlfAA2V8AHZXwADlfABOV8LgABlity0NPC5POS+0Lm89KomuWKAuylwLmCgqQAuMKSouSKKpikr3IS2qkvvdCXHctKmtPdysva+13N82r8u6qJ3OKwaWvK0aQHcqqJvcmqJseer5saxQ4JcT1LywnDCLw+VCOIlVqDI7T2Eot5qJUWiDpOhimKzOS2I4qJdAQb5uNDPjggEqNHNE+MJKTAhUwUuS7ozJT81UnIqBLUZNMtStdOmb45MMsJNme742gABTCVl2nWyUeGByAdoItUiioT18AxhQtigdxWBiGR+3bFA-io9oIH6AB9EpuaEEs+EJ0oxhpttDvVV5On6ZULsEB4mFyFA2PtXtGn7Y1XKiuLFpW5rSu15aTwy7W2r1lLta682TbivqJoubWButnLtZG53Cu18b3YNuLpu9h24rm-2ovi2KQ6N1aDdSsPMpju3g4uJ3jZdoqY695OPcqmOg4zg26rD9yI-1h3WoLq3c5L+OK6i9yk8jku3er9z0-rmu-abnPW4WsPbJ7s3q8ecuu6rru6+LqLHkbruW-Hx5267zvx6uXXq6uIuLaufvW6uIel5Hpex43qel5njf56XxeLb8lfW789eTb8rfx783er-3q-D4f4+r9Ph-z6vy+JtAo33HoFe+LtApPwtoFV+QD35AM-hA7+QDf4QP-kAwBLsQogItiFcBHsQpQJNiFWBWD4FYMQQQ5BWDUEEPQVgzBHtwo4JNuFfBBtwpEJduFUhTDyFMMoRw6hTDaEcPoUwxhBttZhxDjIrhHsJ4yP4VIwRDsorCKkaItR4ipGSLqjrDyOt2H6PkZNHWvCzG20MXFQR+iNH6NEfonR+i9FxVDrVNxxi3GmLqrHDxuV-G2LcfYtxji3HOLca4-OHjC6GNLjEixdVepxKCcNOJYSppxNcd3Dxvdck+LioPQxjxlF1UeEEyexSwlz2Ka45ehi14NIKTvBppTbZBKuCEq4YSrgRKuK46+r4uYoF5jIfmgsPogEONTF61EqDkwYLIOk10QbSwulQYZvAuCyUVnERZAskBCxVhhDagMQAQRmcjLUCzXhyEpJqKgrEXCPRcNibmJYQioS8CGXi4ZIxCUiCJWIYkEySWksTcipkcyVAhrUcWjokRojRNiVGTYORakaG0e46JdC3HaFSAk2Q8VkDeWSCkgwtgZlJOSfsaJ8SEnZmddozI2Qim2GMBkiyTLAxZayP4xyDTqxckOEMOLXwEsJK+UlNKvne15VxEqBNwxbRJnKAiipKYHQWfRDmNFNUqBWYxaYd0nnsX9FEeVeg3q-Kwv86MURfriUTFJLCMkqXaShYpGF1RIaKEWEqMY3LZK8tRZsCUDlAVOSFZrEVIAPipAVRNNAMBuCJu9gAdQYEoLQVqSpqA0Dmu83sZwNDTbnN8YINBlsjm+C81b9ZKs2uUWU+EFREX1RLY6DzdXrNlvRfARrmKlFNS8kAvLRkyAoKQa1YZbVfQBTGYFf1nXgtkpmT1nBwY+rhZy6G+BLU4n3UZfdLI8YYrlli-k5AlkKD5MoQUBa2V0jIPm4UGIr0nrZGQMUsACTykGHc-FDyH1vtxWKAmAG6RjE6N8VgB792NE2FTAAjuORWMgJC0wAFbPnaK+wtgwAD0nNBD4ZFPyxyasjSDm+RGDQIhUCvivUxzCZyVUtt2hqvt2rro9vFnRQ1t0WI6meX6SIIBtCmB4AANRZomBwIBRAXHYkAA)
 
 
+# DSPy quickstart
+Source: https://docs.typesafe.ai/cookbooks/dspy_quickstart
+
+Build a DSPy program that uses Jev as its model. Jev answers each output field of a signature as a question, with a probability you can act on in code.
+
+Here we build a small [DSPy](https://dspy.ai) program whose model is Jev. DSPy is a Python
+framework for building programs that call AI models. You describe each call as a signature:
+its typed inputs and outputs, and a description of the task. DSPy builds the request to
+the model from the signature.
+
+DSPy [supports Jev](https://dspy.ai/current/tutorials/jev_decisions/) as a model, and has
+three output field types that Jev answers with probabilities. Each output field of a
+signature becomes one System One question:
+
+| DSPy output field type | System One question | Answer |
+| - | - | - |
+| `Noul` (or `bool`) | Noul | `True` or `False`, and the probability of yes |
+| `Choice[(value, description), ...]` (or `Literal`) | Choice | the likeliest option, with a probability for every option |
+| `Score[level, level, ...]`, levels from lowest to highest | Score | a number on the scale of levels, with a probability for every level |
+
+Jev answers all the fields in one request. For a Choice or Score, it also
+returns a confidence score from 0 to 1: 1 when all the probability is on one answer, and 0
+when the probability is spread evenly.
+
+The program reads a message sent to a bank's support chat and asks one question of each
+type: whether the customer asks for a refund, what the message is about, and how upset the
+customer is. Then we give the refund question criteria that say what counts as yes, and
+its answer to one message changes.
+
+## Setup
+
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/quickstart/dspy_quickstart.ipynb)
+>
+> Runs as published without an API key.
+
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/quickstart/dspy_quickstart.py)
+>
+> This page as one .py file, to run locally.
+
+> [card] [Open in playground](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiAJZIDOKATjFCmRFaQaQIL6KWUCGA5gnwoAFrxT5e+WNQiIa+SsgkoIk-ACNeSANYBySopgAHYxBoSoYlADpSAGnykKxmCgD6AMzIIANmEpWJxAARht8AANuPkEI-AAKahoASgI0ESEZVXkDLgQeAQQ7EEdnJFcUQLx8EhBowqDSAEl8JAQEMGE1KG0oP3VXGiteJXwWuF4wItIAXxmSwmMaOWNKjGxqomdKdxoETxgkMCDaiiT6RmYqthAAEQh84QzpGFl5SUodfE9zdT2Do4AfgcwRQAE9jAhGiAkBAYL4QaQoDQyCgECjeCdSLQYFDqrUAO7WaHpTKvbLo-AE7SVLjMBBgzS8KA6RwUKC+GBgCj8TSMnpIPq+Hn4X57ABu6MoIqkg2GSmKpRAWF4cGMvnyQQA2qQAMLafBkaS9fqiMiGOViJTAhakAASEAJ+EgY3wEqlQiktG0fAYTCQooDcEZzKgcNQNoAujMlZ5eL4lFiQETxCTnlk5JSRjpDLwNHCJJRM2akLy-EpHJR6CIPn99odOqIGZI9opGL5fFTeKiRT8aIrgiq1RrrvgdSAAOoiRnmpB6CTBt31o6KESOkUULiM6jiBCICOIkAtNodLrGwX9L00H2eSnjSbTEDRuZK1TGMhQJNnHF+q7QqfiIahhNnkBSCJI+ZuDar4QniNxWBAH54kqyKouiZCYviSK8DQYDuMYvBgvuKDQpwPS4fgBFEcoBBTByFAdI47oWIx0hiDQgiNgSSGOL8sISHsYb8EgZAAF4dAO2LXlQt40KRTK6MI0mULJBBKEcIr0o4ApCppbS8Qo9JPIBVpzhIOEopKYCSSA-wNvJdlHAQ2a9r8WmioZbTGRIpnzi2lkSbMMbBCYSgkVh5BUD+lwsNU9qOvgoUIBI5pPGSbzotBoKwdClBhnsh6oWiGLanq8ZwM5rQIG416dgAjri1D+jZ7BILCYIdAQhxiKYjIaG4lEQMKaItaWNBgl1xhhR5zp7to3KlsUz4LCAvDvgAalK-qbOKIQgDMQA)
+>
+> Edit one request and run it live. Needs a TypeSafe account.
+
+To run it on your own machine instead:
+
+```bash theme={null}
+pip install 'dspy==3.5.0' ipython 'cooksafe>=0.4.0,<0.5.0'
+```
+
+With uv, `uv run dspy_quickstart.py` installs the dependencies for you.
+
+The three field types are in `dspy.experimental` and can change between DSPy releases, so
+the command above installs DSPy 3.5.0 and no other version.
+
+The code replays saved answers, so it runs as published without an API key. To change a
+request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
+
+The numbers below came from `jev-1.14.0` on 2026-11-13.
+
+```python expandable theme={null}
+import json
+import os
+import urllib.request
+from pathlib import Path
+
+import dspy
+from cooksafe import JsonCache
+from dspy.experimental import Choice, Noul, Score
+from dspy.lm15 import Message, Response, TypeSafeLM, Usage
+
+# The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
+KEYS = ["TYPESAFE_API_KEY"]
+try:
+    from google.colab import userdata
+except ImportError:  # not in Colab
+    userdata = None
+for key in KEYS:
+    if userdata is not None and key not in os.environ:
+        try:
+            os.environ[key] = userdata.get(key)
+        except (userdata.SecretNotFoundError, userdata.NotebookAccessError):
+            pass  # not saved, or this notebook may not read it
+
+TYPESAFE_MODEL = "jev-1.14.0"  # the model that produced this page's numbers; "jev-latest" needs a live run
+HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
+EXAMPLES = (
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-033bf1/"
+    "integrations/dspy/quickstart"
+)
+
+
+def download(name: str) -> Path:
+    """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
+    path = HERE / name
+    if not path.exists():
+        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+    return path
+
+
+CACHE = HERE / "dspy_quickstart_cache.json"
+# True fills CACHE with the published answers, so the run makes no requests. To run
+# live, set it to False and delete CACHE; a CACHE already on disk is never overwritten.
+DOWNLOAD_CACHE = True
+if DOWNLOAD_CACHE:
+    download(CACHE.name)
+json_cache = JsonCache(CACHE)
+```
+
+In your own program, the model is one line: `jev = dspy.LM("typesafe:jev-latest")`, which
+reads your key from `TYPESAFE_API_KEY`. This page passes `dspy.LM` an engine as well,
+`CachedJev`, so that it runs without a key: the engine saves each of Jev's answers in
+`CACHE` and returns the saved answer when the same request comes up again.
+
+```python expandable theme={null}
+class CachedJev:
+    """Sends DSPy's requests to Jev and saves each answer in CACHE."""
+
+    supports_decision_requests = True  # DSPy sends Jev questions, not a chat prompt
+
+    def __init__(self):
+        # with no key, the script can still replay the answers in CACHE
+        self.jev = TypeSafeLM(api_key=os.environ.get("TYPESAFE_API_KEY", "cache-only"))
+        self.sent = []  # the state and the questions of every request, as Jev receives them
+
+    def complete(self, request):
+        sent = json.loads(self.jev.build_request(request, stream=False).body)
+        self.sent.append({"state": sent["state"], "questions": sent["questions"]})
+
+        @json_cache
+        def ask_jev(state: dict, questions: list, model: str) -> dict:
+            """Send the request to Jev and return its answers as plain JSON."""
+            return self.jev.complete(request).provider_data["typesafe"]["answers"]
+
+        answers = ask_jev(sent["state"], sent["questions"], model=sent["model"])
+        return Response(
+            id=None,
+            model=sent["model"],
+            message=Message.assistant(""),
+            finish_reason="stop",
+            usage=Usage(),
+            provider_data={"typesafe": {"answers": answers}},  # where DSPy reads the answers
+        )
+
+
+engine = CachedJev()
+# CachedJev already saves every answer, so DSPy's own disk cache is turned off
+jev = dspy.LM(f"typesafe:{TYPESAFE_MODEL}", engine=engine, cache=False)
+dspy.configure(lm=jev)
+```
+
+With Jev as the model, every output field of a signature must be a `Noul` or `bool`, a
+`Choice` or `Literal`, or a `Score`. Jev doesn't write text, so a `str` output field
+raises an error.
+
+## Write the questions as a signature
+
+DSPy builds the Jev request from the signature and from the inputs you pass when you run
+it. This is where each part ends up:
+
+| DSPy | Goes into the Jev request as |
+| - | - |
+| the signature docstring | `state.instructions` |
+| the input fields and their values | `state.input_fields` and `state.inputs` |
+| each output field | one question, whose type comes from the field type |
+| the output field's `desc` | the question's `instructions` |
+| the descriptions in `Noul[...]`, `Choice[...]`, or `Score[...]` | the question's `criteria` |
+
+The docstring and the inputs go into the [state](/concepts/state), which every question
+reads, so put the task and supporting facts the questions need there. Keep each output
+field's `desc` to the question itself.
+
+```python theme={null}
+Topic = Choice[
+    ("card_payment", "A card payment: declined, reverted, charged twice, or not recognized."),
+    ("transfer", "A bank transfer: sending one, canceling one, or one that hasn't arrived."),
+    ("refund", "A refund: asking for one, or one that hasn't arrived."),
+]
+
+Upset = Score[
+    "Calm: a neutral question.",
+    "Annoyed: unhappy but polite.",
+    "Angry: upset or demanding.",
+]
+
+
+class SupportMessage(dspy.Signature):
+    """A message that a customer sent to a bank's support chat."""
+
+    message: str = dspy.InputField(desc="The customer's message.")
+    is_refund: Noul = dspy.OutputField(desc="Does the customer ask for a refund?")
+    topic: Topic = dspy.OutputField(desc="What is the message about?")
+    upset: Upset = dspy.OutputField(desc="How upset is the customer?")
+```
+
+The `is_refund` field is a Noul question with no criteria yet. The `topic` field is a
+Choice question with three options, each with a description. The `upset` field is a Score
+question with three levels, numbered 0, 1, and 2 from lowest to highest.
+
+## Run the predictor
+
+Pass the signature to `dspy.Predict` to get a predictor: an object you call like a
+function to run the signature. Call it with the input fields as keyword arguments. Each
+call sends one request to Jev.
+
+```python theme={null}
+read_message = dspy.Predict(SupportMessage)
+
+result = read_message(message="I think there is a mistake. I am being charged twice.")
+print(f"is_refund: {result.is_refund.value} (probability {result.is_refund.probability})")
+print(f"topic: {result.topic.model_dump_json()}")
+print(f"upset: {result.upset.model_dump_json()}")
+```
+
+```
+is_refund: False (probability 0.18)
+topic: {"confidence":1.0,"value":"card_payment","probabilities":{"card_payment":1.0,"transfer":0.0,"refund":0.0}}
+upset: {"confidence":0.52,"value":0.68,"probabilities":{"0":0.32,"1":0.68,"2":0.0},"level":1}
+```
+
+Each output field comes back as an object. Your code reads its `value`, and the object
+also holds Jev's probabilities. A `bool` or `Literal` field would return the plain value
+only.
+
+* For a Noul, `probability` is Jev's probability of yes. The `value` is `True` when that
+  probability is at or above the threshold, which is 0.5 by default. Jev returns no
+  confidence score for a Noul: the probability is its answer. DSPy's `Noul`
+  object still has a `confidence`, which DSPy works out itself: how far the probability
+  is from the threshold, scaled to run from 0 to 1.
+* For a Choice, `value` is the option with the highest probability, and `probabilities`
+  has Jev's probability for every option. The `confidence` is Jev's confidence score.
+* For a Score, `value` is a number on the scale of levels, and it can fall between two
+  levels. Here `upset` is 0.68: the average of the level numbers (0, 1, and 2),
+  weighted by their `probabilities`. The `level` is the level the value falls in.
+  DSPy's default boundaries between levels are 0.5 and 1.5, so 0.68 is level 1. The
+  `confidence` is Jev's confidence score.
+
+## Say what counts as yes
+
+Whether a message counts as a refund request depends on your bank's rules. Suppose that
+at your bank, canceling a purchase counts as one. The question doesn't say so yet:
+
+```python theme={null}
+message = "I need to cancel a purchase I made."
+
+answer = read_message(message=message).is_refund
+print(f"is_refund: {answer.value} (probability {answer.probability})")
+```
+
+```
+is_refund: False (probability 0.34)
+```
+
+Jev gives 0.34, under the threshold, so `is_refund` comes back `False`.
+
+To change what the question means, give it criteria. For a Noul question, the criteria
+say what counts as yes (`true`) and what counts as no (`false`). Here each side has a
+rule under `what` and example messages under `examples`: the
+[structured form](/primitives/advanced#structured-noul-criteria) of Noul criteria. Set
+them with the predictor's `set_criteria()` method. DSPy passes them to Jev unchanged:
+
+```python theme={null}
+read_message.set_criteria(
+    "is_refund",
+    {
+        "true": {
+            "what": "The customer wants money back, including by canceling or reversing a purchase.",
+            "examples": ["Can i cancel this purchase?", "How do I reverse a transaction on my account?"],
+        },
+        "false": {
+            "what": "The customer asks about something else, such as a refund they are still waiting for.",
+            "examples": ["Why isn't my refund showing in my statement?", "I need to cancel a transfer I made."],
+        },
+    },
+)
+
+answer = read_message(message=message).is_refund
+print(f"is_refund: {answer.value} (probability {answer.probability})")
+```
+
+```
+is_refund: True (probability 0.89)
+```
+
+With the criteria, the same message gets 0.89, and `is_refund` comes back `True`.
+
+Criteria that fix one answer can make another wrong, so test a change on labeled messages
+before you keep it. The [Question tuning](/cookbooks/question_tuning) cookbook does that
+in a loop, on hundreds of labeled messages.
+
+## Open it in the playground
+
+Every request DSPy sends goes through `CachedJev`, which keeps its state and questions in
+`engine.sent` in the form Jev receives them. The last entry is the request for the
+message above, criteria included. To open it in the TypeSafe playground, where you can
+edit the questions and run them again, pass it to `make_playground_link()` from
+`cooksafe`.
+
+```python theme={null}
+from cooksafe import make_playground_link
+from IPython.display import Markdown, display
+
+request = engine.sent[-1]
+print(json.dumps(request, indent=2))
+link = make_playground_link(request["state"], request["questions"])
+display(Markdown(f"🔗 [Open in the TypeSafe playground]({link})"))
+```
+
+```text expandable theme={null}
+{
+  "state": {
+    "instructions": "A message that a customer sent to a bank's support chat.",
+    "input_fields": "1. `message` (str): The customer's message.",
+    "inputs": {
+      "message": "I need to cancel a purchase I made."
+    }
+  },
+  "questions": {
+    "is_refund": {
+      "instructions": "Does the customer ask for a refund?",
+      "type": "noul",
+      "criteria": {
+        "true": {
+          "what": "The customer wants money back, including by canceling or reversing a purchase.",
+          "examples": [
+            "Can i cancel this purchase?",
+            "How do I reverse a transaction on my account?"
+          ]
+        },
+        "false": {
+          "what": "The customer asks about something else, such as a refund they are still waiting for.",
+          "examples": [
+            "Why isn't my refund showing in my statement?",
+            "I need to cancel a transfer I made."
+          ]
+        }
+      }
+    },
+    "topic": {
+      "instructions": "What is the message about?",
+      "type": "choice",
+      "criteria": {
+        "card_payment": "A card payment: declined, reverted, charged twice, or not recognized.",
+        "transfer": "A bank transfer: sending one, canceling one, or one that hasn't arrived.",
+        "refund": "A refund: asking for one, or one that hasn't arrived."
+      }
+    },
+    "upset": {
+      "instructions": "How upset is the customer?",
+      "type": "score",
+      "criteria": [
+        "Calm: a neutral question.",
+        "Annoyed: unhappy but polite.",
+        "Angry: upset or demanding."
+      ]
+    }
+  }
+}
+```
+
+[Open in the TypeSafe playground →](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiAJZIDOKATjFCmRFaQaQIL6KWUCGA5gnwoAFrxT5e+WNQiIa+SsgkoIk-ACNeSANYBySopgAHYxBoSoYlADpSAGnykKxmCgD6AMzIIANmEpWJxAARht8AANuPkEI-AAKahoASgI0ESEZVXkDLgQeAQQ7EEdnJFcUQLx8EhBowqDSAEl8JAQEMGE1KG0oP3VXGiteJXwWuF4wItIAXxmSwmMaOWNKjGxqomdKdxoETxgkMCDaiiT6RmYqthAAEQh84QzpGFl5SUodfE9zdT2Do4AfgcwRQAE9jAhGiAkBAYL4QaQoDQyCgECjeCdSLQYFDqrUAO7WaHpTKvbLo-AE7SVLjMBBgzS8KA6RwUKC+GBgCj8TSMnpIPq+Hn4X57ABu6MoIqkg2GSmKpRAWF4cGMvnyQQA2qQAMLafBkaS9fqiMiGOViJTAhakAASEAJ+EgY3wEqlQiktG0fAYTCQooDcEZzKgcNQNoAujMlZ5eL4lFiQETxCTnlk5JSRjpDLwNHCJJRM2akLy-EpHJR6CIPn99odOqIGZI9opGL5fFTeKiRT8aIrgiq1RrrvgdSAAOoiRnmpB6CTBt31o6KESOkUULiM6jiBCICOIkAtNodLrGwX9L00H2eSnjSbTEDRuZK1TGMhQJNnHF+q7QqfiIahhNnkBSCJI+ZuDar4QniNxWBAH54kqyKouiZCYviSK8DQYDuMYvBgvuKDQpwPS4fgBFEcoBBTByFAdI47oWIx0hiDQgiNgSSGOL8sISHsYb8EgZAAF4dAO2LXlQt40KRTK6MI0mULJBBKEcIr0o4ApCppbS8Qo9JPIBVpzhIOEopKYCSSA-wNvJdlHAQ2a9r8WmioZbTGRIpnzi2lkSbMMbBCYSgkVh5BUD+lwsNU9qOvgoUIBI5pPGSbzotBoKwdClBhnsh6oWiGLanq8ZwM5rQIG416dgAjri1D+jZ7BILCYIdAQhxiKYjIaG4lEQMKaItaWNBgl1xhhR5zp7to3KlsUz4LCAvDvgAalK-qbOKIQgDMQA)
+
+## Next steps
+
+* [Question tuning](/cookbooks/question_tuning): tune a question's wording and criteria
+  against hundreds of labeled messages, with a loop written as a DSPy optimizer.
+* The [DSPy Jev tutorial](https://dspy.ai/current/tutorials/jev_decisions/) covers
+  thresholds, the `ReAnchor` optimizer, and saving and loading a predictor.
+* The
+  [DSPy decision types reference](https://dspy.ai/current/api/experimental/DecisionTypes/)
+  documents `Noul`, `Choice`, `Score`, Jev as a `dspy.LM`, and the predictor's
+  `fields`, `set_criteria()`, `save()`, and `load()`.
+* [Primitives](/primitives) and [confidence](/confidence) explain Noul, Choice, and
+  Score, and how confidence is calculated.
+
+
 # Knowledge graph entity alignment
 Source: https://docs.typesafe.ai/cookbooks/entity_alignment
 
@@ -9015,11 +9372,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/entity_alignment.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/entity_alignment.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/entity_alignment.py)
 >
 > This page as one .py file, to run locally.
 
@@ -9030,7 +9387,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run entity_alignment.py` installs the dependencies for you.
@@ -9039,9 +9396,9 @@ The code downloads the published answers into `entity_alignment_cache.json`, so 
 published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
-[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/candidate_pairs.json
+[pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/candidate_pairs.json
 
-[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/DATA_LICENSE.md
+[license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/DATA_LICENSE.md
 
 Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -9084,7 +9441,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/entity_alignment"
 )
 
@@ -9130,7 +9487,7 @@ candidate pairs, not the size of either catalog.
 ```python theme={null}
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():
@@ -9233,11 +9590,10 @@ QUESTIONS = {
 
 
 @json_cache
-def score(state_json: str, questions_json: str, model: str) -> dict:
+def score(state: dict, questions: dict, model: str) -> dict:
     """One request about one candidate pair -> the score plus the three noul answers."""
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state=json.loads(state_json),
+        state=state,
         questions=questions,
         model=model,
     )
@@ -9255,7 +9611,7 @@ def score(state_json: str, questions_json: str, model: str) -> dict:
 def score_pair(pair: dict) -> dict:
     state = {"entity_a": pair["entity_a"], "entity_b": pair["entity_b"]}
     questions = {k: q.model_dump(mode="json", exclude_none=True) for k, q in QUESTIONS.items()}
-    return score(json.dumps(state), json.dumps(questions), model=TYPESAFE_MODEL)
+    return score(state, questions, model=TYPESAFE_MODEL)
 
 
 def route(score_value: float) -> str:
@@ -9545,18 +9901,18 @@ sightings.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/feeder_watch.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/feeder_watch.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.py)
 >
 > This page as one .py file, to run locally.
 
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run feeder_watch.py` installs the dependencies for you.
@@ -9630,15 +9986,15 @@ on disk, and reads the frames from the zip into memory.
 
 [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
 
-[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/DATA_LICENSE.md
+[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/DATA_LICENSE.md
 
-[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_frames.zip
+[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_frames.zip
 
-[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_labels.json
+[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_labels.json
 
 ```python theme={null}
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261130-b221dd/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -9749,11 +10105,11 @@ header set above. The three frames below have two birds, one bird, and no bird.
 
 ```python expandable theme={null}
 @json_cache
-def ask_cached(frame: str, questions_json: str, model: str) -> dict:
+def ask_cached(frame: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
         state={"frame": Image(FRAMES[frame])},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGE_HEADERS,
     )
@@ -9762,11 +10118,7 @@ def ask_cached(frame: str, questions_json: str, model: str) -> dict:
 
 
 def ask(name: str, questions: dict):
-    as_json = json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
-        sort_keys=True,
-    )
-    cached = ask_cached(name, as_json, model=TYPESAFE_MODEL)
+    cached = ask_cached(name, questions, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     response = SystemOneResponse.model_validate({**cached["response"], "model": TYPESAFE_MODEL})
     return response, cached["seconds"]
@@ -10340,7 +10692,7 @@ evaluated enums, each with a confidence.
     compare_returns(symbols=['NVDA', 'AMD', 'MSFT'], window='3mo')      confidence 0.93
 
 "show me apple daily with volume"
-    plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.69
+    plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.71
 
 "what tickers do you have"
     list_symbols()                                                     confidence 1.00
@@ -10369,11 +10721,11 @@ you add is a spec that says in plain words what each argument means. By the end 
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/function_calling/function_calling.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.py)
 >
 > This page as one .py file, to run locally.
 
@@ -10384,7 +10736,7 @@ you add is a spec that says in plain words what each argument means. By the end 
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython polars matplotlib numpy 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython polars matplotlib numpy 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run function_calling.py` installs the dependencies for you.
@@ -10393,7 +10745,7 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 from
-[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
+[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-7893ae/cookbooks/function_calling)
 unless they are already on disk. The code that reads a signature and a spec and makes the
 call is all on this page.
 
@@ -10416,7 +10768,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-7893ae/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -10474,8 +10826,8 @@ json_cache = JsonCache(CACHE)
 
 
 @json_cache
-def _system_one(state: str, questions: str, model: str) -> dict:
-    response = typesafe.system_one(state=state, questions=json.loads(questions), model=model)
+def _system_one(state: str, questions: dict, model: str) -> dict:
+    response = typesafe.system_one(state=state, questions=questions, model=model)
     return {
         "answers": {k: a.model_dump(mode="json") for k, a in response.answers.items()},
         "usage": response.usage.model_dump(mode="json"),
@@ -10486,7 +10838,7 @@ class Client:
     """The `system_one` the dispatcher calls, with every answer cached in CACHE."""
 
     def system_one(self, state, questions: dict, model: str) -> SystemOneResponse:
-        raw = _system_one(str(state), json.dumps(questions, sort_keys=True), model=model)
+        raw = _system_one(str(state), questions, model=model)
         return SystemOneResponse.model_validate({**raw, "model": model})
 
 
@@ -10846,13 +11198,13 @@ for command, call in CALLS.items():
 
 ```
   "show nvda 1h"
-      plot_price(symbol='NVDA', resolution='1h')                        confidence 0.59   tool 0.99
+      plot_price(symbol='NVDA', resolution='1h')                        confidence 0.60   tool 0.98
   "plot rolling correlation between nvda and spy for the past month"
       rolling_correlation(symbol='NVDA', benchmark='SPY', window='1mo') confidence 0.93   tool 1.00
   "when during the day does nvda trade the most"
-      intraday_pattern(symbol='NVDA')                                   confidence 0.53   tool 1.00
+      intraday_pattern(symbol='NVDA')                                   confidence 0.55   tool 1.00
   "what moved today"
-      top_movers(window='1d', direction='gainers')                      confidence 0.90   tool 0.94
+      top_movers(window='1d', direction='gainers')                      confidence 0.92   tool 0.94
   "what tickers do you have"
       list_symbols()                                                    confidence 1.00   tool 1.00
   "how did the market do this week"
@@ -10864,15 +11216,15 @@ for command, call in CALLS.items():
   "how volatile is tsla"
       volatility(symbol='TSLA')                                         confidence 0.97   tool 1.00
   "biggest losers today"
-      top_movers(window='1d', direction='losers')                       confidence 0.94   tool 1.00
+      top_movers(window='1d', direction='losers')                       confidence 0.95   tool 1.00
   "worst drawdown for nvda this quarter, and chart it please"
-      drawdown(symbol='NVDA', window='3mo', plot=True)                  confidence 0.92   tool 0.98
+      drawdown(symbol='NVDA', window='3mo', plot=True)                  confidence 0.92   tool 0.97
   "spy stats for the last month"
-      summary_stats(symbol='SPY', window='1mo')                         confidence 0.97   tool 0.98
+      summary_stats(symbol='SPY', window='1mo')                         confidence 0.96   tool 0.96
   "show me apple daily with volume"
-      plot_price(symbol='AAPL', resolution='1d', include_volume=True)   confidence 0.69   tool 0.98
+      plot_price(symbol='AAPL', resolution='1d', include_volume=True)   confidence 0.71   tool 0.97
   "is amd tracking nvidia lately"
-      rolling_correlation(symbol='AMD', benchmark='NVDA')               confidence 0.69   tool 0.85
+      rolling_correlation(symbol='AMD', benchmark='NVDA')               confidence 0.75   tool 0.75
 ```
 
 Both long commands came out as asked. "plot rolling correlation between nvda and spy for
@@ -10955,11 +11307,11 @@ print(f"  weakest argument: {call.weakest().name}")
 ```
 
 ```
-"is amd tracking nvidia lately"  ->  rolling_correlation(symbol='AMD', benchmark='NVDA')   confidence 0.69
-  symbol      'AMD'                     p 0.93   AMD 0.93  NVDA 0.07  AAPL 0.00
-  benchmark   'NVDA'                    p 0.69   NVDA 1.00  AAPL 0.00  AMD 0.00
+"is amd tracking nvidia lately"  ->  rolling_correlation(symbol='AMD', benchmark='NVDA')   confidence 0.75
+  symbol      'AMD'                     p 0.95   AMD 0.95  NVDA 0.05  SPY 0.00
+  benchmark   'NVDA'                    p 0.76   NVDA 1.00  SPY 0.00  AMD 0.00
   window      omitted, default stands   p 0.88   
-  resolution  omitted, default stands   p 0.95   
+  resolution  omitted, default stands   p 0.96   
   weakest argument: benchmark
 ```
 
@@ -11034,7 +11386,7 @@ Asking one question per node also helps you observe and test the classifier:
   MeSH data.
 
 Attribution and licences for the three are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/hierarchical_classification/DATA_LICENSE.md).
 
 ### Methods
 
@@ -11060,18 +11412,18 @@ Attribution and licences for the three are in
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/taxonomy_beam_search.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/hierarchical_classification/taxonomy_beam_search.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/taxonomy_beam_search.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/hierarchical_classification/taxonomy_beam_search.py)
 >
 > This page as one .py file, to run locally.
 
 Requires Python 3.10 or later.
 
 ```bash theme={null}
-pip install typesafe-sdk ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install typesafe-sdk ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run taxonomy_beam_search.py` installs the dependencies for you.
@@ -11136,7 +11488,7 @@ class Hierarchy(NamedTuple):
 
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/hierarchical_classification"
 )
 CPC_URL = (
@@ -11931,11 +12283,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
 >
 > This page as one .py file, to run locally.
 
@@ -11946,7 +12298,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install openai ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install openai ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run infinite_cardinality_choice.py` installs the dependencies for you.
@@ -12003,7 +12355,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -12081,25 +12433,23 @@ def proposition(film_id: str, plot: str = "plot") -> str:
     )
 
 
-def as_json(questions: dict) -> str:
+def as_dicts(questions: dict) -> dict:
     """The questions as API JSON, so the cache key changes when their wording does."""
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 
 IDS = sorted(FILMS)
 CHUNKS = [
-    as_json({i: Noul(instructions=proposition(i)) for i in IDS[start : start + CHUNK]})
+    as_dicts({i: Noul(instructions=proposition(i)) for i in IDS[start : start + CHUNK]})
     for start in range(0, len(IDS), CHUNK)
 ]
 
 
 @json_cache
-def filter_chunk(text: str, questions_json: str, model: str) -> dict:
+def filter_chunk(text: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=text, questions=json.loads(questions_json), model=model
+        state=text, questions=questions, model=model
     )
     return {
         "p": {key: answer.noul for key, answer in response.answers.items()},
@@ -12168,8 +12518,8 @@ def reread(request: dict) -> dict:
     """The filter's top films, asked again with the long plot; one probability per film."""
     first = by_probability(request)[:FIRST_CUT]
     chunks = [
-        as_json({i: Noul(instructions=proposition(i, "long_plot"))
-                 for i in first[start : start + LONG_CHUNK]})
+        as_dicts({i: Noul(instructions=proposition(i, "long_plot"))
+                  for i in first[start : start + LONG_CHUNK]})
         for start in range(0, FIRST_CUT, LONG_CHUNK)
     ]
     with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
@@ -12232,9 +12582,9 @@ def decision_question(options: tuple[str, ...]) -> dict:
 
 
 @json_cache
-def rank(text: str, questions_json: str, model: str) -> dict:
+def rank(text: str, questions: dict, model: str) -> dict:
     response = client.system_one(
-        state=text, questions=json.loads(questions_json), model=model
+        state=text, questions=questions, model=model
     )
     answer = response.answers["film"]
     return {"film": answer.choice, "confidence": answer.confidence,
@@ -12244,7 +12594,7 @@ def rank(text: str, questions_json: str, model: str) -> dict:
 def find(request: dict, options: tuple[str, ...] | None = None) -> dict:
     """Rank a shortlist with one Choice; by default, the top twenty on the long plots."""
     options = candidates(request) if options is None else options
-    ranked = rank(request["text"], as_json(decision_question(options)), model=TYPESAFE_MODEL)
+    ranked = rank(request["text"], as_dicts(decision_question(options)), model=TYPESAFE_MODEL)
     p = ranked["probabilities"]
     return {"film": ranked["film"], "order": sorted(p, key=lambda key: (-p[key], key)),
             "confidence": ranked["confidence"], "probabilities": p}
@@ -12546,11 +12896,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/intelliprompter/intelliprompter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/intelliprompter/intelliprompter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/intelliprompter/intelliprompter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12561,7 +12911,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run intelliprompter.py` installs the dependencies for you.
@@ -12573,7 +12923,6 @@ request, [create a TypeSafe API key](https://console.typesafe.ai/keys) and set
 Numbers below came from `jev-1.14.0` on 2026-11-04.
 
 ```python theme={null}
-import json
 import os
 import urllib.request
 from pathlib import Path
@@ -12607,7 +12956,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/intelliprompter"
 )
 
@@ -12734,10 +13083,10 @@ def score_question(description: str) -> Score:
 
 
 @json_cache
-def score_tick(transcript: str, questions_json: str, model: str) -> dict:
+def score_tick(transcript: str, questions: dict, model: str) -> dict:
     response = client.system_one(
         state={"transcript": transcript},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     return {
@@ -12804,7 +13153,7 @@ def run_loop(chunks: list[str]) -> tuple[set[str], dict[str, dict], list[dict]]:
             key: score_question(description).model_dump(mode="json", exclude_none=True)
             for key, description in pending
         }
-        result = score_tick(transcript, json.dumps(questions), model=TYPESAFE_MODEL)
+        result = score_tick(transcript, questions, model=TYPESAFE_MODEL)
 
         new_checks = 0
         for key, answer in result["answers"].items():
@@ -12921,11 +13270,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12936,7 +13285,7 @@ before every tool call an agent makes.
 Requires Python 3.11 or later.
 
 ```bash theme={null}
-pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run langchain_quickstart.py` installs the dependencies for you.
@@ -12973,7 +13322,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/langchain/quickstart"
 )
 
@@ -13368,11 +13717,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/langchain_safety_gate.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/langchain_safety_gate.py)
 >
 > This page as one .py file, to run locally.
 
@@ -13383,13 +13732,13 @@ flowchart LR
 Requires Python 3.11 or later.
 
 ```bash theme={null}
-pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.8.5' 'langgraph==1.2.24' matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.8.5' 'langgraph==1.2.24' matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 
 The code downloads
-[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/requests.json),
+[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/requests.json),
 which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 already on disk.
 
@@ -13447,7 +13796,7 @@ LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/langchain/safety_gate"
 )
 
@@ -13520,10 +13869,11 @@ already in the cache.
 The classifier accepts your own `httpx2` client. We give it a client with a custom
 transport. The transport saves each Jev response in the `cooksafe` cache and returns the
 saved response the next time the same request is sent, so the middleware classes need no
-changes to use the cache. The cache key is the request body: the state, the questions, and
-the model. If you change any of the three, the transport finds no saved response and sends
-the request to Jev. The transport also records how long each request took, for the timings
-in the intro. In your own agent, skip the transport and write `TypeSafeClassifier()`.
+changes to use the cache. The cache key is the function's name and its arguments: the
+request body and the model. The body holds the state and the questions. If you change the
+state, a question, or the model, the transport finds no saved response and sends the
+request to Jev. The transport also records how long each request took, for the timings in
+the intro. In your own agent, skip the transport and write `TypeSafeClassifier()`.
 
 ```python expandable theme={null}
 class CachedTransport(httpx2.BaseTransport):
@@ -13535,8 +13885,8 @@ class CachedTransport(httpx2.BaseTransport):
 
     def handle_request(self, request: httpx2.Request) -> httpx2.Response:
         @json_cache
-        def jev_response(body: str, model: str) -> dict:
-            """One Jev request. Its body, which holds the model, is the cache key."""
+        def jev_response(body: dict, model: str) -> dict:
+            """One Jev request. Its name and arguments are the cache key."""
             started = time.perf_counter()
             response = self.http.send(request)
             response.raise_for_status()
@@ -13547,7 +13897,7 @@ class CachedTransport(httpx2.BaseTransport):
             }
 
         body = json.loads(request.content)
-        saved = jev_response(json.dumps(body, sort_keys=True), model=body["model"])
+        saved = jev_response(body, model=body["model"])
         self.seconds.append(saved["seconds"])
         return httpx2.Response(
             200, json=saved["json"], headers={"x-typesafe-request-id": saved["request_id"]}
@@ -14443,11 +14793,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.py)
 >
 > This page as one .py file, to run locally.
 
@@ -14458,7 +14808,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run llm_guardrails.py` installs the dependencies for you.
@@ -14469,7 +14819,6 @@ request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 Numbers below came from `jev-1.14.0` on 2026-10-31.
 
 ```python expandable theme={null}
-import json
 import os
 import textwrap
 import urllib.request
@@ -14502,7 +14851,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/llm_guardrails"
 )
 
@@ -14707,9 +15056,8 @@ def route(nouls: dict[str, float], severity: float, policy: dict) -> str:
 
 
 @json_cache
-def assess(text: str, battery_json: str, model: str) -> dict:
+def assess(text: str, battery: dict, model: str) -> dict:
     """Send one message and its battery in a single call; return the raw assessment."""
-    battery = json.loads(battery_json)
     response = client.system_one(state=text, questions=battery, model=model)
     answers = response.answers
     return {
@@ -14724,7 +15072,7 @@ def screen(text: str, side: str) -> dict:
         qid: question.model_dump(mode="json", exclude_none=True)
         for qid, question in BATTERIES[side].items()
     }
-    return assess(text, json.dumps(battery), model=TYPESAFE_MODEL)
+    return assess(text, battery, model=TYPESAFE_MODEL)
 
 
 def guard(text: str, side: str, policy_name: str = DEFAULT_POLICY) -> str:
@@ -14989,18 +15337,18 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
 >
 > This page as one .py file, to run locally.
 
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython pillow 'typesafe-sdk[pil]>=0.7.5' 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython pillow 'typesafe-sdk[pil]>=0.7.5' 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run ocr_confidence_bounding_boxes.py` installs the dependencies for you.
@@ -15058,7 +15406,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -15194,15 +15542,12 @@ def page_questions(values: dict) -> dict:
     return questions
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 
 @json_cache
-def find_fields(photo: str, questions_json: str, model: str) -> dict:
-    questions = json.loads(questions_json)
+def find_fields(photo: str, questions: dict, model: str) -> dict:
     fields = sorted(key.removeprefix("box_") for key in questions if key.startswith("box_"))
     with PILImage.open(INPUTS / photo) as page:
         image, _ = as_image(page)  # a whole page fills the size range, so no canvas
@@ -15215,7 +15560,7 @@ def find_fields(photo: str, questions_json: str, model: str) -> dict:
     }
 
 
-found = {photo: find_fields(photo, as_json(page_questions(values)), model=TYPESAFE_MODEL)
+found = {photo: find_fields(photo, as_dicts(page_questions(values)), model=TYPESAFE_MODEL)
          for photo, values in sorted(EXTRACTIONS.items())}
 for photo, result in found.items():
     print(photo)
@@ -15290,12 +15635,12 @@ def ask_with_images(task: str, questions: dict, images: dict, model: str) -> Sys
 
 @json_cache
 def zoom_fields(
-    photo: str, regions_json: str, task: str, questions_json: str, grow: tuple, model: str
+    photo: str, regions: dict, task: str, questions: dict, grow: tuple, model: str
 ) -> dict:
-    regions, images, frames = json.loads(regions_json), {}, {}
+    images, frames = {}, {}
     for field, region in regions.items():
         images[field], frames[field] = as_image(crop(photo, region), upscale_to=1200)
-    response = ask_with_images(task, json.loads(questions_json), images, model)
+    response = ask_with_images(task, questions, images, model)
     tight = {}
     for field, region in regions.items():
         b, (fx, fy, fw, fh) = response.boxes[field].box, frames[field]
@@ -15336,13 +15681,13 @@ def crop_questions(values: dict) -> dict:
 
 @json_cache
 def check_crops(
-    photo: str, boxes_json: str, task: str, questions_json: str, model: str
+    photo: str, boxes: dict, task: str, questions: dict, model: str
 ) -> dict:
     images = {
         field: as_image(crop(photo, box, pad=0.01), upscale_to=800)[0]
-        for field, box in json.loads(boxes_json).items()
+        for field, box in boxes.items()
     }
-    response = ask_with_images(task, json.loads(questions_json), images, model)
+    response = ask_with_images(task, questions, images, model)
     return {
         "shows": {f: response.nouls[f].noul for f in sorted(images)},
     }
@@ -15354,12 +15699,12 @@ A field goes to review when either check scores below `BAR` (0.25).
 
 ```python theme={null}
 def check_invoice(photo: str, values: dict) -> dict:
-    first = find_fields(photo, as_json(page_questions(values)), model=TYPESAFE_MODEL)
-    regions = {field: region_around(box) for field, box in first["boxes"].items()}
-    tight = zoom_fields(photo, json.dumps(regions, sort_keys=True), ZOOM_TASK,
-                        as_json(zoom_questions(values)), GROW, model=TYPESAFE_MODEL)
-    shown = check_crops(photo, json.dumps(tight["boxes"], sort_keys=True), CROP_TASK,
-                        as_json(crop_questions(values)), model=TYPESAFE_MODEL)
+    first = find_fields(photo, as_dicts(page_questions(values)), model=TYPESAFE_MODEL)
+    regions = {f: region_around(b) for f, b in first["boxes"].items()}
+    tight = zoom_fields(photo, regions, ZOOM_TASK,
+                        as_dicts(zoom_questions(values)), GROW, model=TYPESAFE_MODEL)
+    shown = check_crops(photo, tight["boxes"], CROP_TASK,
+                        as_dicts(crop_questions(values)), model=TYPESAFE_MODEL)
     return {
         field: {
             "value": values[field],
@@ -15448,10 +15793,10 @@ Source: https://docs.typesafe.ai/cookbooks/parallel_questions
 
 Runs a 13-question regulatory briefing over the GDPR Wikipedia article, showing that batching every question into one TypeSafe call is 12.2x cheaper and 11.8x faster with no change in answers.
 
-You have one document and N questions about it. You can send one request with all N
-questions, or N requests with one question each. With Jev the answers come out the
-same either way: each question is scored on its own against the document, so its answer
-doesn't depend on what else is in the request.
+There are two ways to ask Jev N questions about one document: one request with all N
+questions, or N requests with one question each. The answers come out the same either
+way: each question is scored on its own against the document, so its answer doesn't
+depend on what else is in the request.
 
 To check that, we ask each question several times both ways (all N in one request, and
 one question per request) and compare the run-to-run std dev: how far an answer moves
@@ -15469,11 +15814,11 @@ The case here is a regulatory briefing. The document is the Wikipedia article on
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/parallel_questions/parallel_questions.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/parallel_questions/parallel_questions.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/parallel_questions/parallel_questions.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15484,7 +15829,7 @@ The case here is a regulatory briefing. The document is the Wikipedia article on
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run parallel_questions.py` installs the dependencies for you.
@@ -15530,7 +15875,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/parallel_questions"
 )
 
@@ -15690,13 +16035,12 @@ agree?) and the std dev (does batching add noise?). Calls are cached to
 
 ```python expandable theme={null}
 @json_cache
-def ask(document_json: str, questions_json: str, run: int, model: str):
+def ask(document: dict, questions: dict, run: int, model: str):
     """One TypeSafe call -> ({key: tracked metric}, input_tokens, output_tokens, latency_s);
     ``run`` only forces a distinct live call per repeat."""
     started = perf_counter()
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state={"article": json.loads(document_json)},
+        state={"article": document},
         questions=questions,
         model=model,
     )
@@ -15720,7 +16064,7 @@ def ask(document_json: str, questions_json: str, run: int, model: str):
 def ask_keys(keys: tuple[str, ...], run: int):
     """Ask the questions named by ``keys``, sending their full text."""
     questions = {key: QUESTIONS[key].model_dump(mode="json", exclude_none=True) for key in keys}
-    return ask(json.dumps(DOCUMENT), json.dumps(questions), run, model=TYPESAFE_MODEL)
+    return ask(DOCUMENT, questions, run, model=TYPESAFE_MODEL)
 
 
 def priced(result):
@@ -15879,11 +16223,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/pre_parsed_value_extraction_cookbook/pre_parsed_value_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15894,7 +16238,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython phonenumbers 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython phonenumbers 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run pre_parsed_value_extraction_cookbook.py` installs the dependencies for
@@ -15943,7 +16287,7 @@ ts = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/pre_parsed_value_extraction_cookbook"
 )
 
@@ -16291,11 +16635,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.py)
 >
 > This page as one .py file, to run locally.
 
@@ -16306,7 +16650,7 @@ flowchart TB
 Requires Python 3.11 or later.
 
 ```bash theme={null}
-pip install 'pydantic-ai-slim[typesafe,openai]==2.71.0' nest-asyncio2 matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'pydantic-ai-slim[typesafe,openai]==2.71.0' nest-asyncio2 matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run pydantic_ai_banking_assistant.py` installs the dependencies for you.
@@ -16314,10 +16658,10 @@ With uv, `uv run pydantic_ai_banking_assistant.py` installs the dependencies for
 The code replays saved answers, so it runs as published without an API key. To change a
 request, set `TYPESAFE_API_KEY` and `OPENAI_API_KEY`; in Colab, add them in the Secrets
 panel. The script downloads
-[`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/banking_assistant/samples.json)
+[`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/samples.json)
 from the typesafe-public-examples repository if it isn't already on disk. The file holds
 CLINC150 requests, used under CC BY 3.0. The attribution and a list of our changes are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
 
 A live run makes about 600 agent runs on Jev, and three on gpt-5.5, which reads a
 transfer's amount. The latencies shown are the ones recorded when the answers were saved.
@@ -16396,7 +16740,7 @@ def llm_model(name: str) -> OpenAIResponsesModel:
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-d36583/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/pydantic-ai/banking_assistant"
 )
 
@@ -17376,11 +17720,11 @@ code whether the `fraud` probability is high enough to send the message to the f
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-d36583/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -17391,7 +17735,7 @@ code whether the `fraud` probability is high enough to send the message to the f
 Requires Python 3.11 or later.
 
 ```bash theme={null}
-pip install 'pydantic-ai-slim[typesafe]==2.71.0' nest-asyncio2 ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'pydantic-ai-slim[typesafe]==2.71.0' nest-asyncio2 ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run pydantic_ai_quickstart.py` installs the dependencies for you.
@@ -17439,7 +17783,7 @@ os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-d36583/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -17575,7 +17919,7 @@ def as_json(questions) -> dict:
 
 
 @json_cache
-def _triage(message: str, questions: str, fields: str, model: str) -> dict:
+def _triage(message: str, questions: dict, fields: dict, model: str) -> dict:
     result = agent.run_sync(message, model=f"typesafe:{model}")
     return {
         "output": result.output.model_dump(mode="json"),
@@ -17585,8 +17929,8 @@ def _triage(message: str, questions: str, fields: str, model: str) -> dict:
 
 def triage(message: str) -> dict:
     """Run the agent on one message; return its output and Jev's details as plain JSON."""
-    questions = json.dumps(as_json(jev_request(message).questions))
-    fields = json.dumps({name: repr(field) for name, field in Triage.model_fields.items()})
+    questions = as_json(jev_request(message).questions)
+    fields = {name: repr(field) for name, field in Triage.model_fields.items()}
     return _triage(message, questions, fields, model=TYPESAFE_MODEL)
 
 
@@ -17734,14 +18078,1173 @@ display(Markdown(f"🔗 [Open in the TypeSafe playground]({link})"))
   Score, and how confidence is calculated.
 
 
+# Question tuning
+Source: https://docs.typesafe.ai/cookbooks/question_tuning
+
+Tune a Noul question against your own labels with DSPy, and see how the tuned question compares with splitting it into several questions.
+
+A bank's support chat asks Jev one Noul question: *"Does the customer ask for a
+refund?"*. The bank's labels count "how do I cancel a purchase?" as a refund request but
+not "my refund still hasn't arrived". Jev answers both the other way.
+
+Here we tune that question against the labels using DSPy: its wording, and its yes and no
+[criteria](/primitives/advanced#structured-noul-criteria). The [DSPy
+quickstart](/cookbooks/dspy_quickstart) covers how a System One question works inside a
+DSPy program.
+
+Tuning keeps one question and writes the labels' rules into its criteria. That fits when
+you want one decision from one answer. When the rules are separate factors that you also
+want to see or act on one by one, ask each as its own question and combine the answers in
+code. The last section does that on the same data, and reaches about the same score.
+
+The starting question is called the seed. It gets 86% of the messages right. A confident
+answer is a Noul near 0 or near 1. Of the seed's 387 confident answers, 42 are wrong.
+
+The tuning is a loop called `TailTune`, written as a DSPy optimizer. Each step takes the
+messages Jev got confidently wrong and makes one change: it adds some of them to the
+criteria examples, or it has an LLM rewrite the question and its yes and no rules. A
+change stays only if it scores better on a separate set of messages it wasn't built from.
+On the bank's messages the loop kept two changes: four examples, then one rewrite of the
+rules. The rewrite made almost all of the gain:
+
+| | Brier score | Accuracy at 0.5 | Confident and wrong |
+| - | -: | -: | -: |
+| seed question | 0.107 | 86% | 42 of 387 |
+| tuned question | 0.026 | 98% | 2 of 386 |
+
+The Brier score is the average squared difference between Jev's Noul and the label, with
+the label as 1 for yes and 0 for no. Lower is better, and a confident wrong answer costs
+the most. Accuracy at 0.5 counts a Noul of 0.5 or more as yes. Both questions
+are scored on the same 419 test messages, which the loop never saw.
+
+You end up with one tuned System One question, with its rules and any examples the loop
+kept. Save it as a DSPy predictor, or open it in the playground.
+
+## Setup
+
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/question_tuning/question_tuning.ipynb)
+>
+> Runs as published without an API key.
+
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/question_tuning/question_tuning.py)
+>
+> This page as one .py file, to run locally.
+
+> [card] [Open in playground](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiAJZIDOKATjFCmRFaQaQIL6KWUCGA5gnwoAFrxT5e+WNQiIa+SsgkoIk-ACNeSANYBySopgAHYxBoSoYlADpSAGnykKxmCgD6AMzIIANmEpWJxAARht8AANuPkEI-AAKahoASgJRIRlVeQMuBB4BBAdglzdAvHwSEGiCoNIAdWsc9PxjGmgEMBgaIU9zaW0oPwp+dVcaK14lAH5SAF9ZkEcQVrljFEoMbHKiZ0p3bs8YJDAgyook+kZmMrYQAElDZsy5BAVJnWHhEQzV7QBPYRqChkRjiBCOKADPyOPpYYy+XgUdQHI5gfB9Xg0GjaQTIhAoLpIfC9N4tLoTaZFUgoP7GQrlUhICAwXxUkBQGgg15kXinal0ekESoAd2stRA7CQAO6AEcYHkJO9Pk9flLAfh+GQAG5CODMBAArRQHTEjFk8ZiJQQqG+SRE8xgV6OTHYpC4qTdAk0JAwhRwhFIlVwYz-HIo44Aek9hJaEF8ZCgAL6K0GPDsi2CWF4wd8eSCAG1SABZJM0R0KS1IPQSSgiCDCokmfB-fGOUXifpEu74SAzDPFgErToMfDCybE3gsmnpgC6s0cpE8vF8Sj5IHbKHFRbyMTykg0zIkYDIlFcKA6jiOk9E5jIAC8L+iFJ14Qmwf0yxGtLphK6+AwmCoRxZXlahHiBJAdWoMh+HfPpujIOANC6JRJCgKBmVQABaXMdVtCYaEEShfXwOUFUAwxeAPNw8UOY5JF8bpeDAAFKBgDQ4BBc80WQiQmQkFsJG6QZtQ6dMFxALMczzcpCxAItzCEURtHRJAlMQpSRBPUcEAQHRHG7MQdU0XSiQIwQ0T1bovhU5hBlNBRmj4RBf20f8riQcIAAVc0mH4sQQEdmhPNihG0NFwzRZoX3jSFz2kMRCLycTgm7HRdOMBLAo+N0uFYlAwUQVBDF4-B+K03La3rQwTHCbsQIVDpaNRdRfGYEZGBcgQ1FKpQEDgQwQRyfj8CYqxPjgAFeHQzCJBJRQXlGhBJmYcI6mZfxm2ZFpfNQ75fEylzBBUb4uH1Q1ppNTw2jgL4hCUXxcxoWd5nmDMQF4YwyAANVeShAO2LUQhAWYgA)
+>
+> Edit one request and run it live. Needs a TypeSafe account.
+
+To run it on your own machine instead:
+
+```bash theme={null}
+pip install 'dspy==3.5.0' 'dspy-side-questions==0.2.0' matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
+```
+
+With uv, `uv run question_tuning.py` installs the dependencies for you.
+
+The first run downloads the labeled messages and a cache of the published answers into
+the folder you run it from. The cache holds every Jev answer and LLM reply, each keyed
+on the request and the model that produced it.
+
+The code replays saved answers, so it runs as published without an API key. To change a
+request, set `TYPESAFE_API_KEY` and `OPENAI_API_KEY`; in Colab, add them in the Secrets
+panel. `OPENAI_API_KEY` is for the LLM that rewrites the rules and writes the side
+questions. To use another LLM that DSPy supports, change `REFLECTION_LM`.
+
+A live run takes several minutes and makes about 5,000 Jev requests and eight LLM calls.
+It uses paid APIs, and its results may differ from those shown here.
+
+The numbers below came from `jev-1.14.0` and `openai/gpt-5-mini` on 2026-11-13, and the
+side questions on 2026-12-07. The `Noul` field type and `ReAnchor`, the optimizer that
+fits the yes/no threshold, are in `dspy.experimental` and can change between DSPy
+releases. SideQuestions, used in the last step, is a prototype. So the install command
+pins both packages to the versions used here.
+
+```python expandable theme={null}
+import contextlib
+import copy
+import io
+import json
+import logging
+import os
+import re
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from pathlib import Path
+
+import dspy
+from cooksafe import JsonCache, make_playground_link
+from dspy.experimental import Noul, ReAnchor
+from dspy.lm15 import Message, Response, TypeSafeLM, Usage
+from dspy.teleprompt import Teleprompter
+from dspy_side_questions import SideQuestions, llm_proposer
+from IPython.display import Markdown, display
+
+# The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
+KEYS = ["TYPESAFE_API_KEY", "OPENAI_API_KEY"]
+try:
+    from google.colab import userdata
+except ImportError:  # not in Colab
+    userdata = None
+for key in KEYS:
+    if userdata is not None and key not in os.environ:
+        try:
+            os.environ[key] = userdata.get(key)
+        except (userdata.SecretNotFoundError, userdata.NotebookAccessError):
+            pass  # not saved, or this notebook may not read it
+
+TYPESAFE_MODEL = "jev-1.14.0"  # pinned: "jev-latest" could switch to another model mid-loop
+REFLECTION_LM = "openai/gpt-5-mini"  # rewrites the rules; it never answers a question
+TAIL = 0.25  # a Noul at or below 0.25, or at or above 0.75, is a confident answer
+STEP_EXAMPLES = 4  # confident errors that one examples step adds: 2 false positives + 2 false negatives
+STEP_MISTAKES = 8  # errors that the LLM reads in one rules step
+MAX_EXAMPLES = 8  # per side; every example adds tokens to every later request
+MAX_CHARS = {"instructions": 300, "what": 500}  # the loop rejects a rewritten text longer than this
+STEPS, PATIENCE = 8, 2  # stop after 2 steps in a row with no gain, or after 8 steps
+THREADS = 8  # parallel Jev requests; more than about 16 in total hits the rate limit
+```
+
+```python theme={null}
+EXAMPLES = (
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-033bf1/"
+    "integrations/dspy/question_tuning"
+)
+
+
+def download(name: str) -> Path:
+    """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
+    path = Path(name)
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+    return path
+
+
+CACHE = Path("question_tuning_cache.json")
+# True fills CACHE with the published answers, so the run makes no requests. To run
+# live, set it to False and delete CACHE; a CACHE already on disk is never overwritten.
+DOWNLOAD_CACHE = True
+if DOWNLOAD_CACHE:
+    download(CACHE.name)
+json_cache = JsonCache(CACHE, indent=None)
+```
+
+```python expandable theme={null}
+class CachedJev:
+    """Sends DSPy's requests to Jev and saves each answer in CACHE."""
+
+    supports_decision_requests = True  # DSPy sends Jev questions, not a chat prompt
+
+    def __init__(self):
+        # with no key, the run can still replay the answers in CACHE
+        self.jev = TypeSafeLM(api_key=os.environ.get("TYPESAFE_API_KEY", "cache-only"))
+        self.log: list | None = None  # set to a list to record the requests as Jev receives them
+
+    def complete(self, request):
+        sent = json.loads(self.jev.build_request(request, stream=False).body)
+        if self.log is not None:
+            self.log.append({"state": sent["state"], "questions": sent["questions"]})
+
+        @json_cache
+        def jev(state: dict, questions: list, model: str) -> dict:
+            """One Jev request, exactly as DSPy built it."""
+            answers = self.jev.complete(request).provider_data["typesafe"]["answers"]
+            return {"answers": answers}
+
+        result = jev(sent["state"], sent["questions"], model=sent["model"])
+        return Response(
+            id=None,
+            model=sent["model"],
+            message=Message.assistant(""),
+            finish_reason="stop",
+            usage=Usage(),
+            provider_data={"typesafe": result},  # where DSPy reads the answers
+        )
+
+
+engine = CachedJev()
+# a loop makes thousands of requests, so retry rate-limited ones
+dspy.configure(lm=dspy.LM(f"typesafe:{TYPESAFE_MODEL}", engine=engine, cache=False, num_retries=6))
+dspy.disable_logging()  # the optimizers below print a progress bar per row otherwise
+logging.getLogger("dspy").setLevel(logging.WARNING)
+```
+
+## Load the labeled messages
+
+The messages are from [Banking77](https://github.com/PolyAI-LDN/task-specific-datasets)
+(PolyAI, CC BY 4.0), a set of customer messages to a bank. Each message is tagged with one
+of 77 intents, meaning what the customer is asking for. The `banking77_refunds.json` file
+holds 811 of them; the attribution and the changes made are in
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/question_tuning/DATA_LICENSE.md).
+The rows labeled yes are every message tagged `request_refund`. The rows labeled no come
+from 8 intents close to a refund request, such as `Refund_not_showing_up` and
+`transaction_charged_twice`, plus a random sample of the other intents. Those close
+intents are the hard part: some of their messages mention refunds but have a different
+intent label.
+
+Each of the 811 rows has a `split` field that puts it in one of three sets, fixed before
+the loop starts:
+
+* 196 **train** rows (`train`), where the loop finds Jev's errors.
+* 196 **validation** rows (`val`), which decide whether a change is kept.
+* 419 **test** rows (`test`), scored only after the loop ends.
+
+A change is built from train errors and judged on validation rows. A change that helps
+only on those train errors doesn't lower the validation score, so it is rejected. The
+test rows play no part in choosing the result, so they show how the tuned question does
+on new messages.
+
+```python theme={null}
+ROWS = json.loads(download("banking77_refunds.json").read_text())
+SPLITS = {name: [r for r in ROWS if r["split"] == name] for name in ("train", "val", "test")}
+for name, rows in SPLITS.items():
+    print(f"{name:<6}{len(rows):>4} rows, {sum(r['label'] for r in rows):>3} yes")
+print()
+for r in SPLITS["train"][:4]:
+    print(f"{'yes' if r['label'] else 'no':<4} {r['intent']:<28} {r['text']}")
+
+
+def to_examples(rows: list[dict]) -> list[dspy.Example]:
+    """DSPy examples: the label is under the output field's name, as in any DSPy trainset."""
+    return [
+        dspy.Example(message=r["text"], is_refund=bool(r["label"]), intent=r.get("intent", "")).with_inputs("message")
+        for r in rows
+    ]
+
+
+TRAIN, VAL, TEST = (to_examples(SPLITS[name]) for name in ("train", "val", "test"))
+```
+
+```
+train  196 rows,  50 yes
+val    196 rows,  50 yes
+test   419 rows, 109 yes
+
+yes  request_refund               I just bought an item and changed my mind.  I have not received it yet how can I get refunded.  Thank you.
+no   card_payment_not_recognised  Payment I didn't do.
+yes  request_refund               Can I get a refund on an item?
+yes  request_refund               How do I reverse a transaction on my account?
+```
+
+## Ask the seed question
+
+The [DSPy quickstart](/cookbooks/dspy_quickstart) asks the same refund question. It
+shows how DSPy turns a signature, DSPy's declaration of a task's inputs and outputs, into
+a Jev request. Below, the signature's instructions go to Jev as state, the input field
+`message` holds the customer's message, and the `Noul` output field `is_refund` is the
+question.
+
+DSPy stores the question's text and criteria in `predict.fields`, next to its threshold.
+Together they form one JSON document that the loop can read and write: an `instructions`
+string with the question text, and for each of `true` and `false`, a `what` rule and an
+`examples` list. Because the rule and the examples are separate, the
+LLM can rewrite the rule while the loop manages the examples. The seed question starts
+with empty example lists.
+
+```python expandable theme={null}
+# The dict form of a DSPy signature: a class with the same two fields and this docstring is
+# the same thing.
+RefundRequest = dspy.Signature(
+    {
+        "message": (str, dspy.InputField(desc="the customer's message")),
+        "is_refund": (Noul, dspy.OutputField(desc="Does the customer ask for a refund?")),
+    },
+    "A message that a customer sent to a bank's support chat.",
+)
+
+FIELD = "is_refund"
+SIDES = ("true", "false")
+SEED = {
+    "instructions": "Does the customer ask for a refund?",
+    "criteria": {
+        "true": {"what": "The customer asks for a refund.", "examples": []},
+        "false": {"what": "The customer does not ask for a refund.", "examples": []},
+    },
+}
+
+
+def to_request(question: dict) -> dict:
+    """The question as Jev receives it. A side with no examples is a plain string."""
+    criteria = {
+        side: dict(c) if c["examples"] else c["what"]
+        for side, c in question["criteria"].items()
+    }
+    return {"instructions": question["instructions"], "criteria": criteria}
+
+
+def write_question(student: dspy.Predict, question: dict) -> dspy.Predict:
+    """A copy of the predictor that asks this question."""
+    predict = student.deepcopy()
+    config = {k: v for k, v in predict.fields.get(FIELD, {}).items() if k not in ("instructions", "criteria")}
+    config.update(to_request(question))
+    predict.fields[FIELD] = config
+    return predict
+
+
+def read_question(predict: dspy.Predict) -> dict:
+    """The question document back out of a predictor."""
+    config = predict.fields.get(FIELD, {})
+    criteria = predict.get_criteria(FIELD) or {}
+    sides = {}
+    for side in SIDES:
+        entry = criteria.get(side) or ""
+        sides[side] = ({"what": entry, "examples": []} if isinstance(entry, str)
+                       else {"what": entry.get("what", ""), "examples": list(entry.get("examples", []))})
+    return {"instructions": config.get("instructions") or SEED["instructions"], "criteria": sides}
+
+
+def answers(predict: dspy.Predict, rows: list[dict]) -> list[float]:
+    """Jev's Noul for every row: one request per message, a few at a time."""
+    with ThreadPoolExecutor(max_workers=THREADS) as pool:
+        return list(pool.map(lambda r: predict(message=r["text"]).is_refund.probability, rows))
+
+
+def brier(rows: list[dict], nouls: list[float]) -> float:
+    """The mean of (Noul - label)². 0 is perfect, and a confident error costs the most."""
+    return sum((n - r["label"]) ** 2 for r, n in zip(rows, nouls)) / len(rows)
+
+
+def accuracy(rows: list[dict], nouls: list[float], threshold: float = 0.5) -> float:
+    return sum(int(n >= threshold) == r["label"] for r, n in zip(rows, nouls)) / len(rows)
+
+
+ask = write_question(dspy.Predict(RefundRequest), SEED)
+seed_val = answers(ask, SPLITS["val"])
+print(f"seed question on the validation rows: Brier {brier(SPLITS['val'], seed_val):.4f}, "
+      f"accuracy {accuracy(SPLITS['val'], seed_val):.3f}")
+```
+
+```
+seed question on the validation rows: Brier 0.1051, accuracy 0.862
+```
+
+The Brier score printed above is the mean of (Noul - label)² over the messages. A score
+of 0 is perfect. Three made-up rows show how it adds up:
+
+| message | label | Noul | Noul - label | squared |
+| - | -: | -: | -: | -: |
+| "I want my money back for this charge" | 1 | 0.95 | -0.05 | 0.0025 |
+| "How do I cancel a purchase?" | 1 | 0.20 | -0.80 | 0.64 |
+| "My refund still hasn't arrived" | 0 | 0.60 | 0.60 | 0.36 |
+
+Brier = (0.0025 + 0.64 + 0.36) / 3 = 0.334. The second row is wrong with a confident
+Noul, and it costs almost twice as much as the third row, which is wrong with a Noul
+nearer 0.5. Accuracy at 0.5 counts each of them as one mistake. The loop tries to lower the
+Brier score, not to raise accuracy, because the Brier score improves whenever a Noul
+moves toward the right answer, even before it crosses 0.5. If Jev
+answered 0.5 for every message, the Brier score would be 0.25.
+
+## Find the confident errors
+
+Jev answers each train row, and we keep the confident errors: a Noul at or below 0.25 on a
+row labeled yes, or at or above 0.75 on a row labeled no. We call these two ranges, near 0
+and near 1, the tails.
+
+```python theme={null}
+def tail_errors(rows: list[dict], nouls: list[float], tail: float = TAIL) -> list[dict]:
+    """Wrong answers in the tails, most confident first."""
+    errors = [
+        {**r, "id": i, "noul": n, "kind": "FN" if r["label"] else "FP"}
+        for i, (r, n) in enumerate(zip(rows, nouls))
+        if int(n >= 0.5) != r["label"] and (n <= tail or n >= 1 - tail)
+    ]
+    return sorted(errors, key=lambda e: (-abs(e["noul"] - 0.5), e["id"]))
+
+
+def balanced(errors: list[dict], size: int) -> list[dict]:
+    """Up to `size` errors, in equal parts false positives and false negatives, most confident
+    first. If one kind has fewer than its half, the other kind fills the rest."""
+    picked = [e for kind in ("FP", "FN") for e in [e for e in errors if e["kind"] == kind][: size // 2]]
+    rest = [e for e in errors if e not in picked]
+    return (picked + rest[: size - len(picked)])[:size]
+
+
+seed_train = answers(ask, SPLITS["train"])
+errors = tail_errors(SPLITS["train"], seed_train)
+print(f"{len(errors)} confident errors on {len(SPLITS['train'])} train rows\n")
+for e in balanced(errors, 8):
+    print(f"{e['kind']} {e['noul']:.2f} {e['intent']:<28} {e['text'][:80]}".rstrip())
+```
+
+```
+15 confident errors on 196 train rows
+
+FP 0.99 transaction_charged_twice    More than one time this week, I have been charged more than once for the same tr
+FP 0.95 Refund_not_showing_up        I keep checking my statements but nothing shows up. I requested a refund a long
+FP 0.95 direct_debit_payment_not_recognised I have not used my card all day, however, there is an unusual payment showing in
+FP 0.86 Refund_not_showing_up        Im not sure if a seller is giving me my money back! I asked them to refund my mo
+FN 0.04 request_refund               My order hasn't shown up yet, what can I do?
+FN 0.07 request_refund               My product was faulty.
+FN 0.09 request_refund               Can you explain your refund policy, please?
+FN 0.12 request_refund               Please stop my purchase.
+```
+
+Here, "wrong" means Jev disagrees with the dataset's label. Neither "My order hasn't
+shown up yet, what can I do?" nor "My product was faulty." explicitly asks for a refund,
+but Banking77 labels both `request_refund`. Jev's confident "no" on each counts as a false
+negative: a row labeled yes that Jev answered no. The loop learns to match the labels, so
+check that they describe the behavior you want before you tune against them.
+
+The false negatives (`FN` above) include indirect requests, such as a canceled purchase
+or a faulty product, and questions about the refund policy. The false positives (`FP`),
+rows labeled no that Jev answered yes, include a refund that hasn't arrived and a
+duplicate charge. The question has to make the same distinctions the labels make.
+
+## Move the errors into the examples
+
+The first kind of step needs no LLM. It takes the most confident false positives and
+false negatives, the same number of each, and adds each message to the yes or the no
+`examples` list, whichever its label says. Jev then answers the validation rows with the
+new question, and the change stays only if the validation Brier score is lower. Every
+example is sent with every later request, so the loop caps the number of examples on
+each side.
+
+```python theme={null}
+def add_examples(question: dict, errors: list[dict], max_examples: int = MAX_EXAMPLES) -> list[dict]:
+    """A false negative is a yes example, a false positive a no example. A full side takes no more."""
+    added = []
+    for error in errors:
+        examples = question["criteria"]["true" if error["label"] else "false"]["examples"]
+        if error["text"] not in examples and len(examples) < max_examples:
+            examples.append(error["text"])
+            added.append(error)
+    return added
+
+
+with_examples = copy.deepcopy(SEED)
+add_examples(with_examples, balanced(errors, STEP_EXAMPLES))
+print(json.dumps(to_request(with_examples), indent=2, ensure_ascii=False))
+val_1 = answers(write_question(ask, with_examples), SPLITS["val"])
+kept_examples = brier(SPLITS["val"], val_1) < brier(SPLITS["val"], seed_val)
+print(f"\nvalidation Brier {brier(SPLITS['val'], seed_val):.4f} -> {brier(SPLITS['val'], val_1):.4f}: "
+      f"{'kept' if kept_examples else 'rejected, the seed question stays the best so far'}")
+best_so_far = with_examples if kept_examples else copy.deepcopy(SEED)
+```
+
+```
+{
+  "instructions": "Does the customer ask for a refund?",
+  "criteria": {
+    "true": {
+      "what": "The customer asks for a refund.",
+      "examples": [
+        "My order hasn't shown up yet, what can I do?",
+        "My product was faulty."
+      ]
+    },
+    "false": {
+      "what": "The customer does not ask for a refund.",
+      "examples": [
+        "More than one time this week, I have been charged more than once for the same transaction. Please correct the issue and refund the duplicate charges.",
+        "I keep checking my statements but nothing shows up. I requested a refund a long time ago but seems it's not reaching my account for some reason. Would you please help me get the money back from the seller."
+      ]
+    }
+  }
+}
+
+validation Brier 0.1051 -> 0.1036: kept
+```
+
+The step was kept, by a small margin: the validation Brier score fell from 0.1051 to
+0.1036. The question with these four examples is now the best so far, and the next step
+starts from it.
+
+## Let an LLM rewrite the rules
+
+The second kind of step sends an LLM the current question and some of the messages Jev
+got wrong with it, with Jev's Noul and the correct answer for each. The LLM writes three
+short texts: the question (`instructions`) and its two rules, what counts as yes
+(`criteria.true.what`) and what counts as no (`criteria.false.what`). Jev receives all
+three as part of the Noul question, not as state, with the examples next to them in
+`criteria`. The LLM can't change the examples; only the loop adds them. The loop checks
+each new text and rejects it if it is longer than its limit in `MAX_CHARS` or copies
+wording from a labeled message. When a text is rejected, its field keeps the old text.
+
+The rewrite is a DSPy signature too. It runs on the LLM set in `REFLECTION_LM`, not on
+Jev.
+
+```python expandable theme={null}
+class RewriteRules(dspy.Signature):
+    """You maintain one yes/no question that a classifier answers about a single customer message.
+    The classifier returns the probability of yes.
+
+    Labeled example messages are stored apart from your text, in `criteria.true.examples` and
+    `criteria.false.examples`. Code maintains those lists. You cannot change them and you must not repeat them.
+    Your job is the wording around them: the question, one general rule for what counts as yes, and one
+    general rule for what counts as no.
+
+    Study the mistakes and the examples. Find the rule that the labels follow and that the current wording
+    misses. Then rewrite the three texts. Describe kinds of situations. Do not quote or paraphrase a specific
+    message, and do not mention amounts, merchants, names or dates. Do not add output-format rules: the
+    classifier can only return a probability.
+    """
+
+    question: str = dspy.InputField(desc="the current question as JSON: instructions, and for yes (true) and no (false) a `what` rule and an `examples` list")
+    mistakes: str = dspy.InputField(desc="messages the classifier answered with the current question, with its probability of yes and the correct answer, as JSON")
+    diagnosis: str = dspy.OutputField(desc="two sentences: which rule do the labels follow that the current wording misses?")
+    new_question: str = dspy.OutputField(desc="the yes/no question, one sentence, at most 30 words")
+    counts_as_yes: str = dspy.OutputField(desc="what counts as yes: one general rule, at most 50 words")
+    counts_as_no: str = dspy.OutputField(desc="what counts as no: one general rule, at most 50 words")
+
+
+@json_cache
+def rewrite_rules(prompt: str, question: str, mistakes: str, attempt: int, model: str) -> dict:
+    """One call to the LLM that rewrites the rules. `prompt` is `str(RewriteRules)`: its instructions and every
+    field's description, so an edited prompt runs live. `attempt` makes a retry on the same
+    input a new sample."""
+    lm = dspy.LM(model, temperature=1.0, max_tokens=16000, cache=False)
+    with dspy.context(lm=lm):
+        out = dspy.Predict(RewriteRules)(question=question, mistakes=mistakes)
+    return {
+        "diagnosis": str(out.diagnosis or ""),
+        "instructions": str(out.new_question or ""),
+        "true_what": str(out.counts_as_yes or ""),
+        "false_what": str(out.counts_as_no or ""),
+    }
+
+
+def feedback(error: dict) -> dict:
+    """One error, described for the LLM."""
+    return {"message": error["text"], "probability_of_yes": round(error["noul"], 2),
+            "correct_answer": "yes" if error["label"] else "no",
+            "verdict": "false negative" if error["label"] else "false positive", "intent": error["intent"]}
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+class CopyGuard:
+    """Finds labeled messages copied into rule text: five words in a row that a message has, or a
+    whole message of three or more words. It catches copying. It cannot catch a paraphrase."""
+
+    def __init__(self, messages: list[str]):
+        words = [_words(m) for m in messages]
+        self.ngrams = {tuple(w[i : i + 5]) for w in words for i in range(len(w) - 4)}
+        self.whole = {" ".join(w) for w in words if len(w) >= 3}
+
+    def quoted(self, text: str) -> bool:
+        words = _words(text)
+        padded = f" {' '.join(words)} "
+        return any(tuple(words[i : i + 5]) in self.ngrams for i in range(len(words) - 4)) or any(
+            f" {m} " in padded for m in self.whole
+        )
+
+
+GUARD = CopyGuard([r["text"] for r in SPLITS["train"] + SPLITS["val"]])
+
+
+def apply_rewrite(question: dict, reply: dict, guard: CopyGuard = GUARD) -> list[str]:
+    """Put the LLM's three texts into the question. Returns the fields that the guard rejected."""
+    rejected = []
+    targets = [("instructions", question, "instructions"),
+               ("true_what", question["criteria"]["true"], "what"),
+               ("false_what", question["criteria"]["false"], "what")]
+    for key, holder, field in targets:
+        new = " ".join(reply[key].split())
+        if not new or len(new) > MAX_CHARS[field] or guard.quoted(new):
+            rejected.append(key)
+        else:
+            holder[field] = new
+    return rejected
+
+
+def mistakes_for_llm(question: dict, rows: list[dict], nouls: list[float]) -> list[dict]:
+    """Up to 8 errors: the confident ones first, then the less confident ones. Messages already in the examples are left out."""
+    held = {t for side in SIDES for t in question["criteria"][side]["examples"]}
+    confident = [e for e in tail_errors(rows, nouls) if e["text"] not in held]
+    rest = [e for e in tail_errors(rows, nouls, tail=0.5) if e["text"] not in held and e not in confident]
+    return (balanced(confident, STEP_MISTAKES) + rest)[:STEP_MISTAKES]
+
+
+train_best = answers(write_question(ask, best_so_far), SPLITS["train"])
+picked = mistakes_for_llm(best_so_far, SPLITS["train"], train_best)
+reply = rewrite_rules(str(RewriteRules), json.dumps(best_so_far, indent=2, ensure_ascii=False),
+                      json.dumps([feedback(e) for e in picked], indent=2, ensure_ascii=False), 0,
+                      model=REFLECTION_LM)
+rewritten = copy.deepcopy(best_so_far)
+rejected = apply_rewrite(rewritten, reply)
+print(f"diagnosis: {reply['diagnosis'].strip()}\n")
+print("question: ", rewritten["instructions"])
+print("yes when: ", rewritten["criteria"]["true"]["what"])
+print("no when:  ", rewritten["criteria"]["false"]["what"])
+print(f"rejected by the guard: {rejected or 'none'}")
+val_2 = answers(write_question(ask, rewritten), SPLITS["val"])
+val_best = val_1 if kept_examples else seed_val
+print(f"\nvalidation Brier {brier(SPLITS['val'], val_best):.4f} -> {brier(SPLITS['val'], val_2):.4f}")
+```
+
+```
+diagnosis: The current wording is too narrow: the labels mark cancellation, return requests, and refund-policy questions as "yes" even when the word "refund" is not explicitly used. They mark payment disputes, unauthorized or duplicate card/statement charge issues, and inquiries about refunds already initiated but not received as "no."
+
+question:  Is the customer asking the company to initiate, cancel, or explain a refund or arrange a return for a purchase?
+yes when:  Any request asking the company to give money back for a purchase, cancel an order, arrange a return, or explain the company's refund/return policy or process.
+no when:   Messages about disputed, unauthorized, or duplicate card/bank transactions, requests to investigate or reimburse account-level charges, or questions about a refund already submitted but not yet received.
+rejected by the guard: none
+
+validation Brier 0.1036 -> 0.0262
+```
+
+The rewritten rules say which kinds of message the labels count as yes and which
+as no. A cancellation, a return or a question about the refund policy counts as yes. A
+disputed, unauthorized or duplicate charge, or a question about a refund already
+requested, counts as no. With these rules, the validation Brier score fell from 0.1036 to
+0.0262.
+
+## Run the loop
+
+We wrap the two kinds of step in a DSPy optimizer, `TailTune`, so the loop works like
+any other DSPy optimizer: `compile()` takes a predictor (the `dspy.Predict` that asks the
+question) and labeled examples, and returns a new predictor. GEPA, one of DSPy's built-in
+prompt optimizers, runs with Jev but doesn't do this job: it rewrites the signature's
+instructions, which Jev receives as state, and leaves the question and its criteria
+unchanged. The name `TailTune` comes from the errors it learns from, the confident errors
+in the tails.
+
+Each step starts from the best question so far, and the steps alternate: examples, rules,
+examples, rules. A rules step gives the LLM a few errors, the confident ones first, then
+less confident ones if there aren't enough. The loop stops after `PATIENCE` steps in a
+row with no gain on the validation rows, or at a step limit.
+
+```mermaid actions={true} theme={null}
+ %%{init: {"fontFamily": "Inter, sans-serif", "flowchart": {"rankSpacing": 35, "wrappingWidth": 300, "subGraphTitleMargin": {"top": 8, "bottom": 36}}}}%%
+flowchart LR
+    best["best question<br/>so far"]
+    subgraph train["Jev: train rows"]
+        q1["<b>Noul:</b> best<br/>question"]
+    end
+    change["<b>code:</b> add criteria examples<br/>or <b>LLM:</b> rewrite the rules"]
+    subgraph val["Jev: validation rows"]
+        q2["<b>Noul:</b> new<br/>question"]
+    end
+    %% Edges end on the questions, not the boxes: edges into the boxes let the loop-back
+    %% edge reverse the layout.
+    best --> q1
+    q1 -- "confident<br/>errors" --> change
+    change --> q2
+    q2 -. "keep if validation<br/>Brier is lower,<br/>then repeat" .-> best
+```
+
+Jev answers every question in the loop. The LLM only rewrites the question and its two
+rules.
+
+```python expandable theme={null}
+class TailTune(Teleprompter):
+    """A DSPy optimizer for the text of a Noul question: its instructions, its two rules and its
+    examples. It alternates an examples step and a rules step."""
+
+    def __init__(self, *, steps: int = STEPS, patience: int = PATIENCE):
+        super().__init__()
+        self.steps, self.patience = steps, patience
+        self.report: dict = {}
+
+    def compile(self, student: dspy.Predict, *, trainset: list, valset: list) -> dspy.Predict:
+        train = [{"text": e.message, "label": int(e.is_refund), "intent": getattr(e, "intent", "")} for e in trainset]
+        val = [{"text": e.message, "label": int(e.is_refund)} for e in valset]
+        if not train or not val:
+            raise ValueError("trainset and valset must both contain labeled examples")
+        if {r["text"] for r in train} & {r["text"] for r in val}:
+            raise ValueError("trainset and valset must not share a message")
+        guard = CopyGuard([r["text"] for r in train + val])
+
+        def val_brier(question: dict) -> float:
+            return brier(val, answers(write_question(student, question), val))
+
+        seed = read_question(student)
+        scored = [{"question": seed, "val_brier": val_brier(seed), "parent": None, "step": {}}]
+        best, seen, calls, no_gain = 0, {json.dumps(seed)}, 0, 0
+        offered: dict[int, set[str]] = {}  # question -> train messages already tried on it as examples
+        attempts: dict[str, int] = {}
+        for turn in range(1, self.steps + 1):
+            if no_gain >= self.patience:
+                break
+            parent = scored[best]["question"]
+            nouls = answers(write_question(student, parent), train)
+            held = {t for side in SIDES for t in parent["criteria"][side]["examples"]}
+            room = lambda e: len(parent["criteria"]["true" if e["label"] else "false"]["examples"]) < MAX_EXAMPLES
+            tried = offered.setdefault(best, set())
+            errors = [e for e in tail_errors(train, nouls) if e["text"] not in held]
+            fresh = [e for e in errors if e["text"] not in tried and room(e)]
+            kind = "examples" if turn % 2 else "rules"
+            if kind == "examples" and not fresh:
+                kind = "rules"
+            question = copy.deepcopy(parent)
+            step = {"turn": turn, "kind": kind, "confident_errors": len(errors)}
+            if kind == "examples":
+                chosen = balanced(fresh, STEP_EXAMPLES)
+                tried.update(e["text"] for e in chosen)
+                step["added"] = len(add_examples(question, chosen))
+            else:
+                chosen = mistakes_for_llm(parent, train, nouls)
+                if not chosen:
+                    break  # no error is left on the train rows
+                inputs = (json.dumps(parent, indent=2, ensure_ascii=False),
+                          json.dumps([feedback(e) for e in chosen], indent=2, ensure_ascii=False))
+                attempt = attempts[inputs] = attempts.get(inputs, -1) + 1  # a retry is a new sample
+                reply = rewrite_rules(str(RewriteRules), *inputs, attempt, model=REFLECTION_LM)
+                calls += 1
+                step["rejected"] = apply_rewrite(question, reply, guard)
+            no_gain += 1
+            if json.dumps(question) in seen:
+                continue  # nothing changed, or this question was scored before
+            seen.add(json.dumps(question))
+            scored.append({"question": question, "val_brier": val_brier(question), "parent": best, "step": step})
+            if scored[-1]["val_brier"] < scored[best]["val_brier"]:
+                best, no_gain = len(scored) - 1, 0
+        self.report = {"candidates": scored, "best": best, "llm_calls": calls}
+        return write_question(student, scored[best]["question"])
+
+
+def kept_steps(report: dict) -> list[int]:
+    """The questions the loop kept, from the seed to the best: each was the best when the next was made."""
+    kept, index = [], report["best"]
+    while index is not None:
+        kept.append(index)
+        index = report["candidates"][index]["parent"]
+    return kept[::-1]
+
+
+def describe(candidate: dict) -> str:
+    step = candidate["step"]
+    if not step:
+        return "seed"
+    if step["kind"] == "examples":
+        return f"+{step['added']} examples"
+    return "LLM rewrote the rules" + (f" ({len(step['rejected'])} texts rejected)" if step["rejected"] else "")
+
+
+def print_journal(report: dict) -> None:
+    kept = set(kept_steps(report))
+    for i, c in enumerate(report["candidates"]):
+        print(f"question {i:>2}  step {c['step'].get('turn', 0):>2}  validation Brier {c['val_brier']:.4f}  "
+              f"{describe(c):<42} {'kept' if i in kept else ''}".rstrip())
+
+
+optimizer = TailTune()
+tuned = optimizer.compile(ask, trainset=TRAIN, valset=VAL)
+print_journal(optimizer.report)
+print(f"\n{optimizer.report['llm_calls']} LLM calls")
+```
+
+```
+question  0  step  0  validation Brier 0.1051  seed                                       kept
+question  1  step  1  validation Brier 0.1036  +4 examples                                kept
+question  2  step  2  validation Brier 0.0262  LLM rewrote the rules                      kept
+question  3  step  3  validation Brier 0.0479  +2 examples
+question  4  step  4  validation Brier 0.1674  LLM rewrote the rules
+
+2 LLM calls
+```
+
+The loop kept two changes: the four examples at step 1 and the rewrite at step 2. Step 3
+added more examples and step 4 rewrote the rules again, and neither lowered the
+validation Brier score. After those two steps in a row with no gain, the loop stopped,
+having made two LLM calls. The second rewrite scored 0.1674, against 0.0262 for the
+question it started from. A single LLM rewrite can make the question worse, and the
+validation check rejects it when it does.
+
+## Fit the threshold
+
+The threshold is a cutoff: your code treats a Noul at or above it as yes. It starts at
+0.5. The best value can change when the question changes, so fit it again after tuning.
+For example, a Noul of 0.70 means yes at a threshold of 0.5, but no at a threshold of
+0.80. This threshold is separate from the cutoffs that pick out confident errors, and
+fitting it doesn't rerun the loop.
+
+DSPy's optimizer for fitting the threshold is
+[`ReAnchor`](https://dspy.ai/current/api/experimental/ReAnchor/). Where `TailTune`
+changes the text of a question, ReAnchor changes its number: the threshold of a `Noul`.
+It picks it by scoring labeled examples with a metric. Here the metric is whether the
+yes/no decision matches the label. ReAnchor keeps the default threshold of 0.5 unless
+another threshold improves accuracy and passes a cross-validation check. That check
+divides the validation rows into groups, fits a threshold on all but one group, and tests
+it on the group left out. ReAnchor changes only the threshold in `predict.fields`, so the
+Nouls and the Brier score stay the same.
+
+ReAnchor picks the threshold with the best accuracy. The right threshold for your app
+depends on what a mistake costs: raise it when acting on a wrong yes is expensive, and
+lower it when missing a real yes is expensive.
+
+```python theme={null}
+def decision_is_correct(gold, pred, trace=None) -> float:
+    return float(bool(pred.is_refund.value) == bool(gold.is_refund))
+
+
+with contextlib.redirect_stdout(io.StringIO()):  # ReAnchor prints a progress bar per group
+    final = ReAnchor(
+        # CachedJev caches every answer, which ReAnchor can't see
+        metric=decision_is_correct, num_threads=THREADS, require_cache=False
+    ).compile(tuned, trainset=VAL)
+THRESHOLD = final.fields[FIELD].get("threshold", 0.5)
+print(f"threshold: {THRESHOLD:.2f}")
+if THRESHOLD != 0.5:  # the rows whose decision the fitted threshold changes
+    tuned_val = answers(tuned, SPLITS["val"])
+    between = [r["label"] for r, n in zip(SPLITS["val"], tuned_val) if 0.5 <= n < THRESHOLD]
+    print(f"validation rows with a Noul from 0.5 up to {THRESHOLD:.2f}: {len(between) - sum(between)} no, {sum(between)} yes")
+```
+
+```
+threshold: 0.80
+validation rows with a Noul from 0.5 up to 0.80: 3 no, 0 yes
+```
+
+ReAnchor raised the threshold to 0.80. With the tuned question, 3 validation rows got a
+Noul from 0.5 up to 0.80, and all 3 are labeled no. At 0.5 they count as yes, which is
+wrong; at 0.80 they count as no, which is correct.
+
+## Score the kept questions on the test rows
+
+The loop never saw the 419 test rows. We score each kept question on the test rows, to
+check that the gain on the validation rows holds up on rows that played no part in
+choosing the changes.
+
+In the chart, the orange points are the validation scores of the five questions the loop
+scored, the seed and one per step: filled if the loop kept the question, hollow if it
+rejected it. The blue line shows the test scores of the kept questions. Every step starts
+from the best question so far, so a higher point after the best one is a rejected change,
+not a step that undid the gain.
+
+```python expandable theme={null}
+import matplotlib.pyplot as plt
+
+CHART_PALETTES = {
+    "light": {
+        "surface": "#ffffff", "ink": "#0b0b0b", "ink2": "#52514e", "muted": "#898781",
+        "grid": "#e1e0d9", "axis": "#c3c2b7", "blue": "#2a78d6", "orange": "#eb6834",
+    },
+    "dark": {
+        "surface": "#0d0a0f", "ink": "#fafafa", "ink2": "#d4d4d8", "muted": "#a1a1aa",
+        "grid": "#2e2e33", "axis": "#52525b", "blue": "#5b9be8", "orange": "#f08050",
+    },
+}
+
+
+def style(ax, p: dict) -> None:
+    ax.set_facecolor(p["surface"])
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(p["axis"])
+    ax.tick_params(colors=p["muted"], labelcolor=p["ink2"], labelsize=9)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color=p["grid"], linewidth=0.8)
+
+
+def scores(question: dict) -> dict:
+    """Brier, accuracy and confident errors of one question on the validation and the test rows."""
+    out = {}
+    for name in ("val", "test"):
+        rows = SPLITS[name]
+        nouls = answers(write_question(ask, question), rows)
+        confident = [(r, n) for r, n in zip(rows, nouls) if n <= TAIL or n >= 1 - TAIL]
+        out[name] = {"brier": brier(rows, nouls), "accuracy": accuracy(rows, nouls), "nouls": nouls,
+                     "confident": len(confident), "confident_errors": sum(int(n >= 0.5) != r["label"] for r, n in confident)}
+    return out
+
+
+report = optimizer.report
+candidates, kept_ids = report["candidates"], kept_steps(report)
+kept = [(describe(candidates[i]), scores(candidates[i]["question"])) for i in kept_ids]
+print(f"{'kept question':<28}{'validation Brier':>18}{'test Brier':>12}{'test acc.':>10}{'confident and wrong':>21}")
+for edit, s in kept:
+    wrong = f"{s['test']['confident_errors']} of {s['test']['confident']}"
+    print(f"{edit:<28}{s['val']['brier']:>18.4f}{s['test']['brier']:>12.4f}{s['test']['accuracy']:>10.3f}{wrong:>21}")
+at_threshold = accuracy(SPLITS["test"], kept[-1][1]["test"]["nouls"], THRESHOLD)
+print(f"\ntest accuracy of the final question at the fitted threshold {THRESHOLD:.2f}: {at_threshold:.3f}")
+
+
+def short(candidate: dict) -> str:
+    step = candidate["step"]
+    return "seed" if not step else f"+{step['added']} examples" if step["kind"] == "examples" else "rewrite"
+
+
+def draw_chart(p: dict):
+    """Every scored question's validation Brier, and the kept questions' test Brier."""
+    fig, ax = plt.subplots(figsize=(6.5, 3.6), facecolor=p["surface"])
+    style(ax, p)
+    val_scores = [c["val_brier"] for c in candidates]
+    ax.scatter(range(len(candidates)), val_scores, s=48, zorder=2, edgecolors=p["orange"], linewidths=2,
+               facecolors=[p["orange"] if i in kept_ids else p["surface"] for i in range(len(candidates))],
+               label="validation rows: every question scored (filled: kept)")
+    ax.plot(kept_ids, [s["test"]["brier"] for _, s in kept], color=p["blue"], linewidth=2, marker="o",
+            markersize=7, zorder=3, label="test rows: the kept questions")
+    for i, (_, s) in zip(kept_ids, kept):
+        ax.annotate(f"{s['test']['brier']:.3f}", (i, s["test"]["brier"]), xytext=(0, 9),
+                    textcoords="offset points", color=p["ink2"], fontsize=8.5, ha="center")
+    ax.set_xticks(range(len(candidates)), [f"{i}: {short(c)}" for i, c in enumerate(candidates)], fontsize=8.5)
+    ax.set_xlabel("step", color=p["ink2"], fontsize=9)
+    ax.set_ylim(0, max(val_scores) * 1.45)
+    ax.set_ylabel("Brier score (lower is better)", color=p["ink2"], fontsize=9)
+    best = candidates[report["best"]]
+    ax.set_title(f"The {short(best)} at step {best['step']['turn']} cut the validation Brier score from "
+                 f"{candidates[best['parent']]['val_brier']:.2f} to {best['val_brier']:.2f}; no later step beat it",
+                 loc="left", color=p["ink"], fontsize=10.5)
+    ax.legend(frameon=False, labelcolor=p["ink2"], fontsize=8.5, loc="upper left")
+    fig.tight_layout()
+    return fig
+
+
+# The docs build sets COOKSAFE_RENDER and also draws a dark copy.
+for theme in ("light", "dark") if os.environ.get("COOKSAFE_RENDER") else ("light",):
+    fig = draw_chart(CHART_PALETTES[theme])
+    display(fig, metadata={"theme": theme})
+    plt.close(fig)
+```
+
+```
+kept question                 validation Brier  test Brier test acc.  confident and wrong
+seed                                    0.1051      0.1073     0.862            42 of 387
++4 examples                             0.1036      0.1040     0.864            40 of 379
+LLM rewrote the rules                   0.0262      0.0256     0.976             2 of 386
+
+test accuracy of the final question at the fitted threshold 0.80: 0.981
+```
+
+![output](https://mintcdn.com/ts-docs/X3nIn5pJAkdRO4re/cookbooks/question_tuning/question_tuning.executed.1.png?fit=max\&auto=format\&n=X3nIn5pJAkdRO4re\&q=85\&s=f58c1d22340c4294075346fdcb1f04bd)
+
+On the test rows, the two kept changes cut the Brier score from 0.1073 to 0.0256, raised
+accuracy at 0.5 from 0.862 to 0.976, and cut confident errors from 42 of 387 to 2 of 386.
+The examples alone moved the Brier score only to 0.1040; the rewrite made most of the
+gain. ReAnchor's threshold of 0.80 raised the final question's test accuracy from 0.976
+to 0.981.
+
+The final question's validation and test Brier scores are within 0.001 of each other, so
+the changes picked on the validation rows held up on rows the loop never saw. The two
+rejected questions have only validation scores, because only kept questions are scored
+on the test rows. The validation rows picked both the question and the threshold, so the
+test scores are the fair estimate of how the question does on new messages.
+
+## Add side questions
+
+The tuned question holds several separate rules in one question. A question that weighs
+several factors can also be split: [ask each factor as its own
+question](/introduction#atomic-questions-composed-in-code) and combine the answers in
+code.
+
+[SideQuestions](https://github.com/cmpnd-ai/dspy-side-questions), a DSPy optimizer from
+Cmpnd, does that from the labels. It leaves the question as written and has an LLM write
+more yes/no questions about the same message, called side questions. Jev answers them all
+in one request, each as a separate judgment, and a regression fitted on the train rows
+combines the judgments into one probability.
+
+We run it on the seed question and on the tuned question, with the train and validation
+rows the loop used and the same LLM. `closeness` scores a row by its squared error, so
+SideQuestions works toward a lower Brier score, as the loop does. It holds back half the
+validation rows, and returns the side questions only if they score better on those rows
+than the question alone.
+
+```python expandable theme={null}
+ask_llm = llm_proposer(dspy.LM(REFLECTION_LM, temperature=1.0, max_tokens=16000, cache=False))
+
+
+def propose(original, current, weights, examples, max_questions, task_context=""):
+    """Has the LLM write side questions, and saves its reply in CACHE."""
+
+    @json_cache
+    def side_questions(question: dict, so_far: list, shown: list, max_questions: int, model: str) -> list:
+        return ask_llm(original, current, weights, examples, max_questions, task_context)
+
+    # the fitted numbers stay out of the cache key: they can differ in the last digit between machines
+    keep = ("item", "correct_answer", "reader_answer", "answers_to_your_questions")
+    shown = [{k: example[k] for k in keep} for example in examples]
+    return side_questions(asdict(original), [q.instructions for q in current], shown, max_questions,
+                          model=REFLECTION_LM)
+
+
+def closeness(gold, pred, trace=None) -> float:
+    """1 minus the row's squared error, so a higher mean is a lower Brier score."""
+    return 1 - (pred.is_refund.probability - float(gold.is_refund)) ** 2
+
+
+def add_side_questions(student: dspy.Predict):
+    """The student with side questions, or unchanged if they don't help, and the optimizer's report."""
+    side = SideQuestions(closeness, questions_proposer=propose, num_threads=THREADS)
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        program = side.compile(student, trainset=TRAIN, valset=VAL)
+    return program, side.report
+
+
+print(f"{'question':<26}{'side questions kept':>20}{'test Brier':>12}{'test acc.':>10}")
+with_side = {}
+for name, student in (("seed", ask), ("tuned", tuned)):
+    with_side[name], side_report = add_side_questions(student)
+    side = side_report["questions"]
+    for label, predictor, count in ((name, student, ""), (f"{name} + side questions", with_side[name], len(side))):
+        nouls = answers(predictor, SPLITS["test"])
+        print(f"{label:<26}{count:>20}{brier(SPLITS['test'], nouls):>12.4f}{accuracy(SPLITS['test'], nouls):>10.3f}")
+    for q in side:
+        print(f"    {q['instructions']}")
+```
+
+```
+question                   side questions kept  test Brier test acc.
+seed                                                0.1073     0.862
+seed + side questions                        7      0.0237     0.974
+    Does the message explicitly ask the bank itself to issue a refund or to put money back into the customer's account now?
+    Does the message ask how to obtain a refund or explicitly ask about the bank's refund policy or procedure?
+    Does the message ask to return purchased item(s) or say the customer wants to return items?
+    Does the message ask where a refund is, when a refund will arrive, or why a previously requested refund hasn't been applied?
+    Does the message report being charged more than once or ask the bank to correct/remove duplicate or overcharges?
+    Does the message report an unfamiliar or unauthorised charge, possible fraud, or say someone else may have access to the card?
+    Does the message mention bank-specific operations (bank transfer, SWIFT, ATM withdrawal, direct debit, fees, top up, pending transfer) rather than purchases or merchant-side refunds?
+tuned                                               0.0256     0.976
+tuned + side questions                       0      0.0256     0.976
+```
+
+On the seed question, SideQuestions kept seven side questions and reached about the tuned
+question's score: a test Brier score of 0.0237 against 0.0256, and accuracy of 0.974
+against 0.976. On the tuned question it kept none, because none scored better on the
+held-back rows. A check like it on the validation rows rejected the loop's second
+rewrite.
+
+Three test messages show how the judgments combine. For each one, the code prints Jev's
+answer to the seed question alone, every side question that Jev answered yes to, and the
+combined answer.
+
+```python theme={null}
+def side_answers(program, message: str) -> dict[str, float]:
+    """Jev's answer to each side question for one message, before the regression combines them."""
+    asked = dspy.Predict(program.expanded_signature())
+    asked.fields = dict(program.fields)
+    out = asked(message=message)
+    return {q.instructions: getattr(out, q.name).probability for q in program.questions}
+
+
+SHOWN = [
+    "I asked for a refund last week but nothing has happened yet, can you help me please?",
+    "Hello. I just noticed I was charged two times for a restaurant I visited this week. "
+    "Can you reverse the additional charge?",
+    "I am interested in cancelling a purchase",
+]
+labels = {row["text"]: row["label"] for row in SPLITS["test"]}
+for message in SHOWN:
+    print(f'"{message}"')
+    print(f"    {ask(message=message).is_refund.probability:.2f}  seed question alone")
+    said_yes = {q: p for q, p in side_answers(with_side["seed"], message).items() if p >= 0.5}
+    for question, noul in said_yes.items():
+        print(f"    {noul:.2f}  side question: {question}")
+    if not said_yes:
+        print("          no side question answered yes")
+    print(f"    {with_side['seed'](message=message).is_refund.probability:.2f}  combined")
+    print(f"          labeled {'yes' if labels[message] else 'no'}\n")
+```
+
+```
+"I asked for a refund last week but nothing has happened yet, can you help me please?"
+    0.77  seed question alone
+    0.96  side question: Does the message ask where a refund is, when a refund will arrive, or why a previously requested refund hasn't been applied?
+    0.00  combined
+          labeled no
+
+"Hello. I just noticed I was charged two times for a restaurant I visited this week. Can you reverse the additional charge?"
+    0.93  seed question alone
+    0.93  side question: Does the message explicitly ask the bank itself to issue a refund or to put money back into the customer's account now?
+    0.99  side question: Does the message report being charged more than once or ask the bank to correct/remove duplicate or overcharges?
+    0.00  combined
+          labeled no
+
+"I am interested in cancelling a purchase"
+    0.27  seed question alone
+          no side question answered yes
+    0.98  combined
+          labeled yes
+```
+
+In the first two messages the seed question alone says yes, and a side question catches a
+case that the bank's labels count as no: a refund that hasn't arrived, and a duplicate
+charge. The second message does ask the bank for money back, and Jev says yes to that
+side question too, but the duplicate charge decides it. In the third message Jev says yes
+to no side question, and the combined answer is yes. The tuned question's rewritten rules
+name the same cases.
+
+The tuned question makes the whole decision in one answer, with every rule written into
+its criteria. With side questions, Jev makes eight separate judgments per message, one
+per question, and a regression combines them into the decision. The regression runs in
+the DSPy program with the fitted weights, so its `probability` is the regression's
+output, and the result can't be sent as a plain Jev request from another client.
+
+Each judgment can also be used on its own. A yes to the side question about an
+unauthorized charge could send the message to the fraud team. The tuned question only
+says that the message isn't a refund request.
+
+## Save the tuned question
+
+The result is one System One question, with the rules the LLM wrote and the four examples
+from step 1. The examples stay in their own field so that your code controls them: it
+maintains the lists, caps their length, and can swap in different examples per customer.
+
+To keep it in DSPy, save it with `final.save("refund_detector.json")`. The file is a
+plain DSPy program, threshold included. Load it back with
+`dspy.Predict(RefundRequest).load(...)`, which needs none of this cookbook's optimizer
+code. Before the loaded predictor answers live, configure it with
+`dspy.LM(f"typesafe:{TYPESAFE_MODEL}")`.
+
+To use it outside DSPy, remove `threshold` from the JSON below and send the rest as the
+question of a `system_one` request. The threshold isn't an API field, so your code
+applies it: treat a returned `noul` at or above the saved value as yes.
+
+```python theme={null}
+TUNED = read_question(final)
+print(json.dumps({"type": "noul", **to_request(TUNED), "threshold": THRESHOLD}, indent=2, ensure_ascii=False))
+```
+
+```
+{
+  "type": "noul",
+  "instructions": "Is the customer asking the company to initiate, cancel, or explain a refund or arrange a return for a purchase?",
+  "criteria": {
+    "true": {
+      "what": "Any request asking the company to give money back for a purchase, cancel an order, arrange a return, or explain the company's refund/return policy or process.",
+      "examples": [
+        "My order hasn't shown up yet, what can I do?",
+        "My product was faulty."
+      ]
+    },
+    "false": {
+      "what": "Messages about disputed, unauthorized, or duplicate card/bank transactions, requests to investigate or reimburse account-level charges, or questions about a refund already submitted but not yet received.",
+      "examples": [
+        "More than one time this week, I have been charged more than once for the same transaction. Please correct the issue and refund the duplicate charges.",
+        "I keep checking my statements but nothing shows up. I requested a refund a long time ago but seems it's not reaching my account for some reason. Would you please help me get the money back from the seller."
+      ]
+    }
+  },
+  "threshold": 0.8
+}
+```
+
+## Open it in the playground
+
+The link opens the playground with one test message and the tuned question:
+
+* **State** has DSPy's task instructions, and the customer message under
+  `inputs.message`. Change that message to try your own.
+* **Questions** has `is_refund`: the tuned question and its yes/no criteria. Each side
+  holds its rule under `what` and the kept examples under `examples`.
+* **Response**, after you run the request, has `answers.is_refund.noul`.
+
+The playground returns the Noul with no threshold applied. ReAnchor's threshold from this
+run is 0.80, so read a Noul of 0.80 or more as yes.
+
+```python theme={null}
+engine.log = []
+final(message=SPLITS["test"][0]["text"])
+request = engine.log[0]
+engine.log = None
+playground_link = make_playground_link(request["state"], request["questions"])
+display(Markdown(f"🔗 [Open in the TypeSafe playground]({playground_link})"))
+```
+
+[Open in the TypeSafe playground →](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiAJZIDOKATjFCmRFaQaQIL6KWUCGA5gnwoAFrxT5e+WNQiIa+SsgkoIk-ACNeSANYBySopgAHYxBoSoYlADpSAGnykKxmCgD6AMzIIANmEpWJxAARht8AANuPkEI-AAKahoASgJRIRlVeQMuBB4BBAdglzdAvHwSEGiCoNIAdWsc9PxjGmgEMBgaIU9zaW0oPwp+dVcaK14lAH5SAF9ZkEcQVrljFEoMbHKiZ0p3bs8YJDAgyook+kZmMrYQAElDZsy5BAVJnWHhEQzV7QBPYRqChkRjiBCOKADPyOPpYYy+XgUdQHI5gfB9Xg0GjaQTIhAoLpIfC9N4tLoTaZFUgoP7GQrlUhICAwXxUkBQGgg15kXinal0ekESoAd2stRA7CQAO6AEcYHkJO9Pk9flLAfh+GQAG5CODMBAArRQHTEjFk8ZiJQQqG+SRE8xgV6OTHYpC4qTdAk0JAwhRwhFIlVwYz-HIo44Aek9hJaEF8ZCgAL6K0GPDsi2CWF4wd8eSCAG1SABZJM0R0KS1IPQSSgiCDCokmfB-fGOUXifpEu74SAzDPFgErToMfDCybE3gsmnpgC6s0cpE8vF8Sj5IHbKHFRbyMTykg0zIkYDIlFcKA6jiOk9E5jIAC8L+iFJ14Qmwf0yxGtLphK6+AwmCoRxZXlahHiBJAdWoMh+HfPpujIOANC6JRJCgKBmVQABaXMdVtCYaEEShfXwOUFUAwxeAPNw8UOY5JF8bpeDAAFKBgDQ4BBc80WQiQmQkFsJG6QZtQ6dMFxALMczzcpCxAItzCEURtHRJAlMQpSRBPUcEAQHRHG7MQdU0XSiQIwQ0T1bovhU5hBlNBRmj4RBf20f8riQcIAAVc0mH4sQQEdmhPNihG0NFwzRZoX3jSFz2kMRCLycTgm7HRdOMBLAo+N0uFYlAwUQVBDF4-B+K03La3rQwTHCbsQIVDpaNRdRfGYEZGBcgQ1FKpQEDgQwQRyfj8CYqxPjgAFeHQzCJBJRQXlGhBJmYcI6mZfxm2ZFpfNQ75fEylzBBUb4uH1Q1ppNTw2jgL4hCUXxcxoWd5nmDMQF4YwyAANVeShAO2LUQhAWYgA)
+
+
 # Reading a scanned vaccination record
 Source: https://docs.typesafe.ai/cookbooks/reading_scanned_documents
 
 Find each vaccine on a scanned travel record with a Noul and a Box, read the year of each dose with a Choice that can answer unreadable, and check each dose still covers the trip in a text-only request.
 
-You have scanned vaccination records with no text layer, and you want Jev to check that
-the information on each one is correct before a trip. Jev takes the image and answers a
-set list of questions about it:
+Here we use Jev to check a scanned vaccination record before a trip. The scan has no
+text layer. Jev takes the image and answers a set list of questions about it:
 
 * a `Noul` question per vaccine: is it on the record?
 * a `Box` question per vaccine: where is its row?
@@ -17793,11 +19296,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -17805,7 +19308,7 @@ To run it on your own machine instead:
 
 ```bash theme={null}
 pip install ipython matplotlib 'typesafe-sdk>=0.7.5,<0.8.0' \
-    'cooksafe>=0.3.0,<0.4.0'
+    'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run reading_scanned_documents.py` installs the dependencies for you.
@@ -17860,7 +19363,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -17902,12 +19405,12 @@ PAGE_SHA = hashlib.sha256(PAGE.read_bytes()).hexdigest()[:16]  # cache key for t
 
 
 @json_cache
-def ask(page_sha: str, questions_json: str, model: str) -> dict:
+def ask(page_sha: str, questions: dict, model: str) -> dict:
     """One request: the scan as the state, plus a set of questions about it."""
     started = perf_counter()
     response = client.system_one(
         state={"page": Image(PAGE)},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGES_ON,
     )
@@ -17922,7 +19425,7 @@ def ask(page_sha: str, questions_json: str, model: str) -> dict:
 def ask_page(questions: dict) -> dict:
     if not questions:  # nothing to ask, such as a page with no rows found
         return {"answers": {}}
-    return ask(PAGE_SHA, json.dumps(questions, sort_keys=True), model=TYPESAFE_MODEL)
+    return ask(PAGE_SHA, questions, model=TYPESAFE_MODEL)
 ```
 
 ## Find which vaccines are on the record
@@ -18182,10 +19685,10 @@ This request has no image, so it doesn't need the images header.
 
 ```python theme={null}
 @json_cache
-def check(state_json: str, questions_json: str, model: str) -> dict:
+def check(state: dict, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=json.loads(state_json), questions=json.loads(questions_json), model=model
+        state=state, questions=questions, model=model
     )
     return {
         "answers": {k: a.noul for k, a in response.answers.items()},
@@ -18196,8 +19699,8 @@ def check(state_json: str, questions_json: str, model: str) -> dict:
 
 
 readable = [r for r in rows if not unresolved(r)]
-checked = check(json.dumps(check_state(readable)),
-                json.dumps(check_questions(readable)),
+checked = check(check_state(readable),
+                check_questions(readable),
                 model=TYPESAFE_MODEL) if readable else {"answers": {}}
 for row in rows:
     row["in_date"] = checked["answers"].get(row["id"])
@@ -18400,7 +19903,7 @@ Source: https://docs.typesafe.ai/cookbooks/rerank_typesafe
 
 Builds 30-passage BM25 shortlists for 40 CLERC legal queries, then uses one System One question per query-candidate pair to raise top-1 accuracy from 5% to 30% and top-10 accuracy from 38% to 65%.
 
-You have thousands of documents, and you need to find the one that answers a specific
+Here we search thousands of court opinion passages for the one that answers a specific
 question.
 
 First, use a quick method such as keyword matching to cut those thousands of candidates
@@ -18534,11 +20037,11 @@ This example uses 3,565 court opinion passages and 40 queries.
 
 ### Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/rerank_typesafe/rerank_typesafe.py)
 >
 > This page as one .py file, to run locally.
 
@@ -18551,7 +20054,7 @@ This example uses 3,565 court opinion passages and 40 queries.
 * `matplotlib` draws the result charts.
 
 ```bash theme={null}
-pip install bm25s datasets matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install bm25s datasets matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run rerank_typesafe.py` installs the dependencies for you.
@@ -18561,7 +20064,6 @@ request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 ```python expandable theme={null}
 import hashlib
-import json
 import os
 import random
 import urllib.request
@@ -18601,7 +20103,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/rerank_typesafe"
 )
 
@@ -18817,10 +20319,8 @@ is_cited_source = Noul(
 
 
 @json_cache
-def score_candidate(query: str, candidate: str, question_json: str, model: str) -> dict:
+def score_candidate(query: str, candidate: str, question: dict, model: str) -> dict:
     """One TypeSafe call about one (query, candidate) pair: a noul, plus token usage."""
-    # the SDK takes a question as its JSON dict, so the cached string decodes straight in
-    question = json.loads(question_json)
     response = client.system_one(
         state={"query_excerpt": query, "candidate_passage": candidate},
         questions={"is_cited_source": question},
@@ -18836,11 +20336,11 @@ def score_candidate(query: str, candidate: str, question_json: str, model: str) 
 # Each of the 40 queries has 30 candidates, so re-ranking every shortlist means 1,200 independent
 # calls, cheap enough to fire all at once with a thread pool instead of one after another.
 pair_list = [(q, c) for q in queries for c in candidates[q]]
-question_json = is_cited_source.model_dump_json(exclude_none=True)
+question = is_cited_source.model_dump(mode="json", exclude_none=True)
 with ThreadPoolExecutor(max_workers=12) as pool:
     results = pool.map(
         lambda p: score_candidate(
-            queries[p[0]], corpus[p[1]], question_json, model=TYPESAFE_MODEL
+            queries[p[0]], corpus[p[1]], question, model=TYPESAFE_MODEL
         ),
         pair_list,
     )
@@ -18984,11 +20484,11 @@ Extracts structured data with a cheap model, checks each field with Jev, and esc
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -18999,7 +20499,7 @@ Extracts structured data with a cheap model, checks each field with Jev, and esc
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install openai jsonschema ipython matplotlib pandas 'cooksafe>=0.3.0,<0.4.0'
+pip install openai jsonschema ipython matplotlib pandas 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run cascade_cookbook.py` installs the dependencies for you.
@@ -19063,7 +20563,7 @@ ts = TypeSafeClient(
 ```python theme={null}
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
@@ -19119,7 +20619,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade"
 )
 
@@ -19212,16 +20712,16 @@ CHECKS = {
 
 
 @json_cache
-def verify(state_json: str, model: str) -> dict[str, float]:
+def verify(state: dict, model: str) -> dict[str, float]:
     """Ask every rule question about one answer in one TypeSafe call; return ``{rule: P(broken)}``."""
     questions = {k: q.model_dump(mode="json", exclude_none=True) for k, q in CHECKS.items()}
-    answers = ts.system_one(state=json.loads(state_json), questions=questions, model=model).answers
+    answers = ts.system_one(state=state, questions=questions, model=model).answers
     return {rule: ans.noul for rule, ans in answers.items()}
 ```
 
 ```python theme={null}
 state = {"task": task, "answer": cheap_record}
-checks = verify(json.dumps(state), model=TYPESAFE_MODEL)
+checks = verify(state, model=TYPESAFE_MODEL)
 playground_link = make_playground_link(state, {k: q.model_dump(mode="json", exclude_none=True) for k, q in CHECKS.items()})
 display(Markdown(f"🔗 [Open in the TypeSafe playground]({playground_link})"))
 
@@ -19318,7 +20818,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
     the task's valid times. Some tasks admit more than one valid time, which we added to
     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
     scores answers and plays no part in the cascade
-* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/calendar_sweep.py)
+* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/calendar_sweep.py)
   made these calls and wrote one row per task to `calendar_results.csv`. The code below
   draws the chart from that file and calls nothing
 * Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -19326,7 +20826,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
 ```python expandable theme={null}
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():
@@ -19449,10 +20949,10 @@ Source: https://docs.typesafe.ai/cookbooks/semantic_find
 
 Build semantic search for GitHub's Terms of Service. In one request, score 218 line ids against a plain-language query with a Choice question, and use a Noul question to check whether the document contains an answer.
 
-You have GitHub's Terms of Service and a plain-language question about it. You need the
-lines that answer the question and a way to detect when the document has no answer. You
-end up with `find()`, which returns the `exists` probability and one relevance score per
-line.
+Here we search GitHub's Terms of Service with a plain-language question. The search
+returns the lines that answer the question, and detects when the document has no answer.
+You end up with `find()`, which returns the `exists` probability and one relevance score
+per line.
 
 ![A query scans a document and reveals an answer attached to the matching
 line](https://mintcdn.com/ts-docs/oDyLjm6qxw13db62/cookbooks/semantic_find/semantic-find-hero.gif?s=60d3456a354bc159ac408e4c1aa8c2d2)
@@ -19466,11 +20966,11 @@ The search has three parts:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/semantic_find/semantic_find.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.py)
 >
 > This page as one .py file, to run locally.
 
@@ -19481,7 +20981,7 @@ The search has three parts:
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run semantic_find.py` installs the dependencies for you.
@@ -19523,7 +21023,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/semantic_find"
 )
 
@@ -19863,11 +21363,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/skill_suggestion.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/skill_suggestion.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/skill_suggestion.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/skill_suggestion.py)
 >
 > This page as one .py file, to run locally.
 
@@ -19878,7 +21378,7 @@ flowchart LR
 Install the TypeSafe client, the Anthropic client, and the shared cookbook helpers:
 
 ```bash theme={null}
-pip install anthropic matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run skill_suggestion.py` installs the dependencies for you.
@@ -19959,7 +21459,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/skill_suggestion"
 )
 
@@ -19988,7 +21488,7 @@ json_cache = JsonCache(CACHE)
 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 commit. Each record holds a skill's name and category, the description as the index shows
 it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/DATA_LICENSE.md).
 
 The index below, and the instructions above it in the prompt, are copied from Hermes.
 
@@ -20174,7 +21674,7 @@ TOOLS = [
 
 @json_cache
 def run_turn(
-    arm: str, roster: str, tools_json: str, request: str, suggestion: str, agent_model: str
+    arm: str, roster: str, tools: list, request: str, suggestion: str, agent_model: str
 ) -> dict:
     """One measured turn. ``arm`` is in the key so each arm samples independently."""
     system = [{"type": "text", "text": roster, "cache_control": {"type": "ephemeral"}}]
@@ -20184,7 +21684,7 @@ def run_turn(
         model=agent_model,
         max_tokens=1024,
         system=system,
-        tools=json.loads(tools_json),
+        tools=tools,
         messages=[{"role": "user", "content": request}],
     )
     return {
@@ -20215,7 +21715,7 @@ def run_arm(arm: str, suggestions: dict[str, str]) -> dict[str, dict]:
             lambda t: run_turn(
                 arm,
                 CATALOG_PROMPT,
-                json.dumps(TOOLS),
+                TOOLS,
                 t,
                 suggestions.get(t, ""),
                 agent_model=AGENT_MODEL,
@@ -20325,10 +21825,8 @@ def build_state(request: str) -> dict:
     return {"request": request, "recent_context": ""}
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 
 def wide_questions() -> dict:
@@ -20345,12 +21843,12 @@ def wide_questions() -> dict:
 
 
 @json_cache
-def rank_wide(request: str, questions_json: str, model: str) -> dict:
+def rank_wide(request: str, questions: dict, model: str) -> dict:
     """Request 1: rank all 194 skills, and score the request for whether a skill applies."""
     started = perf_counter()
     response = client.system_one(
         state=build_state(request),
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     ranked = sorted(
@@ -20373,7 +21871,7 @@ def rank_wide(request: str, questions_json: str, model: str) -> dict:
 
 def first_pass(request: str) -> dict:
     """Request 1, plus the three action answers averaged into ``action``."""
-    wide = rank_wide(request, as_json(wide_questions()), model=TYPESAFE_MODEL)
+    wide = rank_wide(request, as_dicts(wide_questions()), model=TYPESAFE_MODEL)
     oriented = [(1.0 - v) if k in INVERTED else v for k, v in wide["values"].items()]
     return {**wide, "action": sum(oriented) / len(oriented)}
 
@@ -20490,12 +21988,12 @@ def rerank_questions(names: tuple[str, ...], excerpt: int) -> dict:
 
 
 @json_cache
-def rerank(request: str, questions_json: str, model: str) -> dict:
+def rerank(request: str, questions: dict, model: str) -> dict:
     """Request 2: the same Choice over a shortlist, plus one absolute noul per candidate."""
     started = perf_counter()
     response = client.system_one(
         state=build_state(request),
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     return {
@@ -20516,7 +22014,7 @@ for request in DEMO:
         continue
     shortlist = tuple(name for name, _ in wide["ranked"][:SHORTLIST])
     result = rerank(
-        request, as_json(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
+        request, as_dicts(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
     )
     best = max(result["fits"].values())
     verdict = result["winner"] if best >= FITS_THRESHOLD else "nothing fits"
@@ -20579,7 +22077,7 @@ def suggest(request: str) -> tuple[str, ...]:
         return ()
     shortlist = tuple(name for name, _ in wide["ranked"][:SHORTLIST])
     result = rerank(
-        request, as_json(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
+        request, as_dicts(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
     )
     if max(result["fits"].values()) < FITS_THRESHOLD:
         return ()
@@ -20693,7 +22191,7 @@ moved = [
         run_turn(
             "TypeSafe",
             CATALOG_PROMPT,
-            json.dumps(TOOLS),
+            TOOLS,
             p["text"],
             arms["TypeSafe"][p["text"]],
             agent_model=AGENT_MODEL,
@@ -20872,11 +22370,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -20887,7 +22385,7 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install 'typesafe-sdk>=0.7.1,<0.8.0' ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'typesafe-sdk>=0.7.1,<0.8.0' ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run twitch_chat_filter.py` installs the dependencies for you.
@@ -20931,7 +22429,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -21045,9 +22543,9 @@ QUESTIONS = {
 ## Classify one message
 
 Each message becomes one request: we build the state from the message and send it with
-the three questions. The cache key is the state and the questions written out as JSON,
-and each answer is saved under that key. Editing a question changes that key, so the next
-run sends a new request instead of replaying the old answer.
+the three questions. The cache key is the function's name and its arguments: the state,
+the questions, and the model. Each answer is saved under that key. Editing a question
+changes that key, so the next run sends a new request instead of replaying the old answer.
 
 ```python expandable theme={null}
 def classify(user: str, text: str, stream: dict | None = None) -> dict:
@@ -21324,8 +22822,8 @@ Source: https://docs.typesafe.ai/cookbooks/verify_llm_outputs
 
 Check whether an LLM's answer follows from the paragraphs it was given, using three Noul questions in one request, and send the doubtful answers to review.
 
-You have an LLM answering questions from paragraphs you retrieved for it, and most of its
-answers are right.
+An LLM answers questions from paragraphs retrieved for it, and most of its answers are
+right.
 
 Two kinds of mistake are common. The LLM gives an answer the paragraphs never state,
 filling a missing step with a guess. Or it says the paragraphs don't answer the question
@@ -21378,11 +22876,11 @@ returns the three probabilities, the risk, and `pass` or `review`.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
 >
 > This page as one .py file, to run locally.
 
@@ -21393,7 +22891,7 @@ returns the three probabilities, the risk, and `pass` or `review`.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install openai ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install openai ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run verify_llm_outputs.py` installs the dependencies for you.
@@ -21450,7 +22948,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -21594,11 +23092,8 @@ CHECK_QUESTIONS = {
 }
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()},
-        sort_keys=True,
-    )
+def as_dicts(questions: dict) -> dict:
+    return {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
 
 
 def check_state(question: str, paragraphs: str, answer: str) -> dict:
@@ -21612,10 +23107,10 @@ def check_state(question: str, paragraphs: str, answer: str) -> dict:
 
 @json_cache
 def ask_jev(
-    question: str, paragraphs: str, answer: str, questions_json: str, model: str
+    question: str, paragraphs: str, answer: str, questions: dict, model: str
 ) -> dict:
     response = client.system_one(
-        check_state(question, paragraphs, answer), json.loads(questions_json), model=model
+        check_state(question, paragraphs, answer), questions, model=model
     )
     return {
         "nouls": {k: response.answers[k].noul for k in sorted(response.answers)},
@@ -21625,7 +23120,7 @@ def ask_jev(
 
 def check_answer(question: str, paragraphs: str, answer: str) -> dict:
     nouls = ask_jev(
-        question, paragraphs, answer, as_json(CHECK_QUESTIONS), model=TYPESAFE_MODEL
+        question, paragraphs, answer, as_dicts(CHECK_QUESTIONS), model=TYPESAFE_MODEL
     )["nouls"]
     if nouls["declines"] >= 0.5:
         risk = nouls["answerable"]  # it declined: risky if the paragraphs do answer
@@ -21738,9 +23233,9 @@ def reference_state(q: dict, answer: str) -> dict:
 
 
 @json_cache
-def matches_reference(question_id: str, answer: str, questions_json: str, model: str) -> float:
+def matches_reference(question_id: str, answer: str, questions: dict, model: str) -> float:
     state = reference_state(BY_ID[question_id], answer)
-    response = client.system_one(state, json.loads(questions_json), model=model)
+    response = client.system_one(state, questions, model=model)
     return response.answers["matches_reference"].noul
 
 
@@ -21784,7 +23279,7 @@ def recheck(question_id: str, answer: str, recheck_model: str) -> dict:
 def label(question_id: str) -> dict:
     answer = LLM_ANSWERS[question_id]
     if matches_reference(
-        question_id, answer, as_json(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
+        question_id, answer, as_dicts(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
     ) >= 0.5:
         return {"label": "right", "by": "reference"}
     return {**recheck(question_id, answer, recheck_model=RECHECK_MODEL), "by": RECHECK_MODEL}
@@ -22761,8 +24256,17 @@ Each integration starts with a quickstart that makes one Jev request through the
 
 | Cookbook | What you build | Needs |
 | - | - | - |
-| [Quickstart](/cookbooks/pydantic_ai_quickstart) | An agent whose typed output Jev answers | TypeSafe key |
+| [Quickstart](/cookbooks/pydantic_ai_quickstart) | An agent that uses Jev as its model | TypeSafe key |
 | [Banking assistant](/cookbooks/pydantic_ai_banking_assistant) | An agent that routes requests with Jev and asks about ambiguous ones | TypeSafe and OpenAI keys |
+
+## DSPy
+
+[DSPy](https://dspy.ai) is a Python framework for building programs that call AI models, with optimizers that tune them on labeled examples. Set the model to `typesafe:jev-latest`, and each `Noul`, `Choice` or `Score` output field of a signature becomes a [Noul, Choice or Score](/primitives) question for Jev.
+
+| Cookbook | What you build | Needs |
+| - | - | - |
+| [Quickstart](/cookbooks/dspy_quickstart) | A DSPy program that uses Jev as its model | TypeSafe key |
+| [Question tuning](/cookbooks/question_tuning) | Two ways to tune a Jev question against your labels | TypeSafe and OpenAI keys |
 
 
 # Introduction

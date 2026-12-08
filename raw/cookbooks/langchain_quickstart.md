@@ -30,11 +30,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -45,7 +45,7 @@ before every tool call an agent makes.
 Requires Python 3.11 or later.
 
 ```bash theme={null}
-pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run langchain_quickstart.py` installs the dependencies for you.
@@ -82,7 +82,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/langchain/quickstart"
 )
 

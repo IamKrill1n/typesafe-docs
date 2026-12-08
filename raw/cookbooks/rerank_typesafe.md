@@ -6,7 +6,7 @@
 
 > Builds 30-passage BM25 shortlists for 40 CLERC legal queries, then uses one System One question per query-candidate pair to raise top-1 accuracy from 5% to 30% and top-10 accuracy from 38% to 65%.
 
-You have thousands of documents, and you need to find the one that answers a specific
+Here we search thousands of court opinion passages for the one that answers a specific
 question.
 
 First, use a quick method such as keyword matching to cut those thousands of candidates
@@ -140,11 +140,11 @@ This example uses 3,565 court opinion passages and 40 queries.
 
 ### Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/rerank_typesafe/rerank_typesafe.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/rerank_typesafe/rerank_typesafe.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/rerank_typesafe/rerank_typesafe.py)
 >
 > This page as one .py file, to run locally.
 
@@ -157,7 +157,7 @@ This example uses 3,565 court opinion passages and 40 queries.
 * `matplotlib` draws the result charts.
 
 ```bash theme={null}
-pip install bm25s datasets matplotlib 'cooksafe>=0.3.0,<0.4.0'
+pip install bm25s datasets matplotlib 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run rerank_typesafe.py` installs the dependencies for you.
@@ -167,7 +167,6 @@ request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 ```python expandable theme={null}
 import hashlib
-import json
 import os
 import random
 import urllib.request
@@ -207,7 +206,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/rerank_typesafe"
 )
 
@@ -423,10 +422,8 @@ is_cited_source = Noul(
 
 
 @json_cache
-def score_candidate(query: str, candidate: str, question_json: str, model: str) -> dict:
+def score_candidate(query: str, candidate: str, question: dict, model: str) -> dict:
     """One TypeSafe call about one (query, candidate) pair: a noul, plus token usage."""
-    # the SDK takes a question as its JSON dict, so the cached string decodes straight in
-    question = json.loads(question_json)
     response = client.system_one(
         state={"query_excerpt": query, "candidate_passage": candidate},
         questions={"is_cited_source": question},
@@ -442,11 +439,11 @@ def score_candidate(query: str, candidate: str, question_json: str, model: str) 
 # Each of the 40 queries has 30 candidates, so re-ranking every shortlist means 1,200 independent
 # calls, cheap enough to fire all at once with a thread pool instead of one after another.
 pair_list = [(q, c) for q in queries for c in candidates[q]]
-question_json = is_cited_source.model_dump_json(exclude_none=True)
+question = is_cited_source.model_dump(mode="json", exclude_none=True)
 with ThreadPoolExecutor(max_workers=12) as pool:
     results = pool.map(
         lambda p: score_candidate(
-            queries[p[0]], corpus[p[1]], question_json, model=TYPESAFE_MODEL
+            queries[p[0]], corpus[p[1]], question, model=TYPESAFE_MODEL
         ),
         pair_list,
     )

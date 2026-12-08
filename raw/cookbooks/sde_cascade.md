@@ -28,11 +28,11 @@
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/cascade_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -43,7 +43,7 @@
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install openai jsonschema ipython matplotlib pandas 'cooksafe>=0.3.0,<0.4.0'
+pip install openai jsonschema ipython matplotlib pandas 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run cascade_cookbook.py` installs the dependencies for you.
@@ -107,7 +107,7 @@ ts = TypeSafeClient(
 ```python theme={null}
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
@@ -163,7 +163,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade"
 )
 
@@ -256,16 +256,16 @@ CHECKS = {
 
 
 @json_cache
-def verify(state_json: str, model: str) -> dict[str, float]:
+def verify(state: dict, model: str) -> dict[str, float]:
     """Ask every rule question about one answer in one TypeSafe call; return ``{rule: P(broken)}``."""
     questions = {k: q.model_dump(mode="json", exclude_none=True) for k, q in CHECKS.items()}
-    answers = ts.system_one(state=json.loads(state_json), questions=questions, model=model).answers
+    answers = ts.system_one(state=state, questions=questions, model=model).answers
     return {rule: ans.noul for rule, ans in answers.items()}
 ```
 
 ```python theme={null}
 state = {"task": task, "answer": cheap_record}
-checks = verify(json.dumps(state), model=TYPESAFE_MODEL)
+checks = verify(state, model=TYPESAFE_MODEL)
 playground_link = make_playground_link(state, {k: q.model_dump(mode="json", exclude_none=True) for k, q in CHECKS.items()})
 display(Markdown(f"🔗 [Open in the TypeSafe playground]({playground_link})"))
 
@@ -362,7 +362,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
     the task's valid times. Some tasks admit more than one valid time, which we added to
     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
     scores answers and plays no part in the cascade
-* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/calendar_sweep.py)
+* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/calendar_sweep.py)
   made these calls and wrote one row per task to `calendar_results.csv`. The code below
   draws the chart from that file and calls nothing
 * Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -370,7 +370,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
 ```python expandable theme={null}
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():

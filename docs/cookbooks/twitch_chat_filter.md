@@ -29,11 +29,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -44,7 +44,7 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 To run it on your own machine instead:
 
 ```bash
-pip install 'typesafe-sdk>=0.7.1,<0.8.0' ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install 'typesafe-sdk>=0.7.1,<0.8.0' ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run twitch_chat_filter.py` installs the dependencies for you.
@@ -88,7 +88,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -202,9 +202,9 @@ QUESTIONS = {
 ## Classify one message
 
 Each message becomes one request: we build the state from the message and send it with
-the three questions. The cache key is the state and the questions written out as JSON,
-and each answer is saved under that key. Editing a question changes that key, so the next
-run sends a new request instead of replaying the old answer.
+the three questions. The cache key is the function's name and its arguments: the state,
+the questions, and the model. Each answer is saved under that key. Editing a question
+changes that key, so the next run sends a new request instead of replaying the old answer.
 
 ```python expandable
 def classify(user: str, text: str, stream: dict | None = None) -> dict:

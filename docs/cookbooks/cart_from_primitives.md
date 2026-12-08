@@ -126,11 +126,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/cart_from_primitives/cart_from_primitives.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/cart_from_primitives/cart_from_primitives.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/cart_from_primitives/cart_from_primitives.py)
 >
 > This page as one .py file, to run locally.
 
@@ -141,7 +141,7 @@ flowchart TB
 To run it on your own machine instead:
 
 ```bash
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run cart_from_primitives.py` installs the dependencies for you.
@@ -186,7 +186,7 @@ client = TypeSafeClient(
 
 ```python
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/cart_from_primitives"
 )
 

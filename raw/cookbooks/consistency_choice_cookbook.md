@@ -46,11 +46,11 @@ condition less than once in a thousand runs.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/consistency_choice_cookbook/consistency_choice_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -61,7 +61,7 @@ condition less than once in a thousand runs.
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install anthropic openai matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install anthropic openai matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run consistency_choice_cookbook.py` installs the dependencies for you.
@@ -276,7 +276,6 @@ QUESTIONS = {
         },
     ),
 }
-QUESTIONS_JSON = json.dumps(QUESTIONS)
 ```
 
 ## How we ask
@@ -410,11 +409,10 @@ def _call_llm(model: str, prompt: str, schema: dict, reasoning: str,
     return text, _cost(LLM_PRICES[model], *usage), perf_counter() - started
 
 
-def _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json):
+def _query_llm(model, reasoning, temperature, sample_index, post, questions):
     """One LLM rubric query -> (label distributions keyed by question key, cost_usd,
     latency_s); NaNs where the reply doesn't parse."""
-    questions = json.loads(questions_json)
-    prompt = rubric_prompt(sample_index, json.loads(post_json), questions)
+    prompt = rubric_prompt(sample_index, post, questions)
     text, cost, latency = _call_llm(model, prompt, _answer_schema(questions), reasoning,
                                     temperature)
     try:
@@ -430,14 +428,13 @@ def _query_llm(model, reasoning, temperature, sample_index, post_json, questions
     return distributions, cost, latency
 
 
-def _query_typesafe(sample_index, post_json, questions_json, model):
+def _query_typesafe(sample_index, post, questions, model):
     """One TypeSafe call -> (label distributions keyed by question key, input tokens,
     output tokens, latency_s)."""
-    questions = json.loads(questions_json)
     started = perf_counter()
     response = typesafe_client.system_one(
         model=model,
-        state={"uid": f"{sample_index}:{token_hex(4)}", "post": json.loads(post_json)},
+        state={"uid": f"{sample_index}:{token_hex(4)}", "post": post},
         questions={
             key: Choice(instructions=instructions, criteria=choices)
             for key, (instructions, choices) in questions.items()
@@ -460,7 +457,7 @@ def _query_typesafe(sample_index, post_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/consistency_choice_cookbook"
 )
 
@@ -484,28 +481,28 @@ json_cache = JsonCache(CACHE)
 
 @json_cache
 def ask_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-            post_json: str, questions_json: str):
+            post: dict, questions: dict):
     """The example post's LLM answers, with cost and latency."""
-    return _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json)
+    return _query_llm(model, reasoning, temperature, sample_index, post, questions)
 
 
 @json_cache
-def ask_typesafe(sample_index: int, post_json: str, questions_json: str, model: str):
+def ask_typesafe(sample_index: int, post: dict, questions: dict, model: str):
     """The example post's Jev answers, with token usage and latency."""
-    return _query_typesafe(sample_index, post_json, questions_json, model)
+    return _query_typesafe(sample_index, post, questions, model)
 
 
 @json_cache
 def sweep_llm(model: str, reasoning: str, temperature: float | None, sample_index: int,
-              post_json: str, questions_json: str):
+              post: dict, questions: dict):
     """One LLM answer set for one version of the post."""
-    return _query_llm(model, reasoning, temperature, sample_index, post_json, questions_json)[0]
+    return _query_llm(model, reasoning, temperature, sample_index, post, questions)[0]
 
 
 @json_cache
-def sweep_typesafe(sample_index: int, post_json: str, questions_json: str, model: str):
+def sweep_typesafe(sample_index: int, post: dict, questions: dict, model: str):
     """One Jev answer set for one version of the post."""
-    return _query_typesafe(sample_index, post_json, questions_json, model)[0]
+    return _query_typesafe(sample_index, post, questions, model)[0]
 ```
 
 ## The conditions
@@ -556,15 +553,13 @@ PLOT_ORDER = [
 STRIP_ORDER = [TYPESAFE_LABEL, *LABELS]  # rows of the final plot: every condition
 
 
-POST_JSON = json.dumps(POST)
-
 runs: dict[str, list] = {}  # label -> NUM_SAMPLES samples of {question key: distribution}
 stats: dict[str, list] = {}  # label -> NUM_SAMPLES (cost_usd, latency_s) pairs
 with ThreadPoolExecutor(max_workers=16) as pool:
     futures = {
         condition["label"]: [
             pool.submit(ask_llm, condition["model"], condition["reasoning"],
-                        condition["temp"], sample_index, POST_JSON, QUESTIONS_JSON)
+                        condition["temp"], sample_index, POST, QUESTIONS)
             for sample_index in range(NUM_SAMPLES)
         ]
         for condition in CONDITIONS
@@ -577,7 +572,7 @@ with ThreadPoolExecutor(max_workers=16) as pool:
 # Jev samples are drawn sequentially after the LLM calls, so each latency is a clean
 # round trip rather than one measured under the 16-way LLM thread contention.
 typesafe_usage_results = [
-    ask_typesafe(sample_index, POST_JSON, QUESTIONS_JSON, model=TYPESAFE_MODEL)
+    ask_typesafe(sample_index, POST, QUESTIONS, model=TYPESAFE_MODEL)
     for sample_index in range(NUM_SAMPLES)
 ]
 # Apply pricing after cache retrieval so price changes do not require new samples.
@@ -863,14 +858,14 @@ with ThreadPoolExecutor(max_workers=16) as pool:
             **{
                 condition["label"]: [
                     pool.submit(sweep_llm, condition["model"], condition["reasoning"],
-                                condition["temp"], index, json.dumps(post), QUESTIONS_JSON)
+                                condition["temp"], index, post, QUESTIONS)
                     for index in range(NUM_SAMPLES)
                 ]
                 for condition in CONDITIONS
             },
             TYPESAFE_LABEL: [
                 pool.submit(
-                    sweep_typesafe, index, json.dumps(post), QUESTIONS_JSON, model=TYPESAFE_MODEL
+                    sweep_typesafe, index, post, QUESTIONS, model=TYPESAFE_MODEL
                 )
                 for index in range(NUM_SAMPLES)
             ],

@@ -2,9 +2,8 @@
 
 > Find each vaccine on a scanned travel record with a Noul and a Box, read the year of each dose with a Choice that can answer unreadable, and check each dose still covers the trip in a text-only request.
 
-You have scanned vaccination records with no text layer, and you want Jev to check that
-the information on each one is correct before a trip. Jev takes the image and answers a
-set list of questions about it:
+Here we use Jev to check a scanned vaccination record before a trip. The scan has no
+text layer. Jev takes the image and answers a set list of questions about it:
 
 * a `Noul` question per vaccine: is it on the record?
 * a `Box` question per vaccine: where is its row?
@@ -56,11 +55,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -68,7 +67,7 @@ To run it on your own machine instead:
 
 ```bash
 pip install ipython matplotlib 'typesafe-sdk>=0.7.5,<0.8.0' \
-    'cooksafe>=0.3.0,<0.4.0'
+    'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run reading_scanned_documents.py` installs the dependencies for you.
@@ -122,7 +121,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -161,12 +160,12 @@ PAGE = download("vaccination_record.jpg")
 PAGE_SHA = hashlib.sha256(PAGE.read_bytes()).hexdigest()[:16]  # cache key for the scan
 
 @json_cache
-def ask(page_sha: str, questions_json: str, model: str) -> dict:
+def ask(page_sha: str, questions: dict, model: str) -> dict:
     """One request: the scan as the state, plus a set of questions about it."""
     started = perf_counter()
     response = client.system_one(
         state={"page": Image(PAGE)},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGES_ON,
     )
@@ -180,7 +179,7 @@ def ask(page_sha: str, questions_json: str, model: str) -> dict:
 def ask_page(questions: dict) -> dict:
     if not questions:  # nothing to ask, such as a page with no rows found
         return {"answers": {}}
-    return ask(PAGE_SHA, json.dumps(questions, sort_keys=True), model=TYPESAFE_MODEL)
+    return ask(PAGE_SHA, questions, model=TYPESAFE_MODEL)
 ```
 
 ## Find which vaccines are on the record
@@ -433,10 +432,10 @@ This request has no image, so it doesn't need the images header.
 
 ```python
 @json_cache
-def check(state_json: str, questions_json: str, model: str) -> dict:
+def check(state: dict, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=json.loads(state_json), questions=json.loads(questions_json), model=model
+        state=state, questions=questions, model=model
     )
     return {
         "answers": {k: a.noul for k, a in response.answers.items()},
@@ -446,8 +445,8 @@ def check(state_json: str, questions_json: str, model: str) -> dict:
     }
 
 readable = [r for r in rows if not unresolved(r)]
-checked = check(json.dumps(check_state(readable)),
-                json.dumps(check_questions(readable)),
+checked = check(check_state(readable),
+                check_questions(readable),
                 model=TYPESAFE_MODEL) if readable else {"answers": {}}
 for row in rows:
     row["in_date"] = checked["answers"].get(row["id"])

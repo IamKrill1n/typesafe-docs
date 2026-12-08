@@ -55,11 +55,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/llm_guardrails/llm_guardrails.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.py)
 >
 > This page as one .py file, to run locally.
 
@@ -70,7 +70,7 @@ flowchart LR
 To run it on your own machine instead:
 
 ```bash theme={null}
-pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 ```
 
 With uv, `uv run llm_guardrails.py` installs the dependencies for you.
@@ -81,7 +81,6 @@ request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 Numbers below came from `jev-1.14.0` on 2026-10-31.
 
 ```python expandable theme={null}
-import json
 import os
 import textwrap
 import urllib.request
@@ -114,7 +113,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/llm_guardrails"
 )
 
@@ -319,9 +318,8 @@ def route(nouls: dict[str, float], severity: float, policy: dict) -> str:
 
 
 @json_cache
-def assess(text: str, battery_json: str, model: str) -> dict:
+def assess(text: str, battery: dict, model: str) -> dict:
     """Send one message and its battery in a single call; return the raw assessment."""
-    battery = json.loads(battery_json)
     response = client.system_one(state=text, questions=battery, model=model)
     answers = response.answers
     return {
@@ -336,7 +334,7 @@ def screen(text: str, side: str) -> dict:
         qid: question.model_dump(mode="json", exclude_none=True)
         for qid, question in BATTERIES[side].items()
     }
-    return assess(text, json.dumps(battery), model=TYPESAFE_MODEL)
+    return assess(text, battery, model=TYPESAFE_MODEL)
 
 
 def guard(text: str, side: str, policy_name: str = DEFAULT_POLICY) -> str:

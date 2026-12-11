@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.typesafe.ai/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.typesafe.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -34,6 +42,15 @@ Each integration starts with a quickstart that makes one Jev request through the
 | - | - | - |
 | [Quickstart](https://docs.typesafe.ai/cookbooks/dspy_quickstart.md) | A DSPy program that uses Jev as its model | TypeSafe key |
 | [Question tuning](https://docs.typesafe.ai/cookbooks/question_tuning.md) | Two ways to tune a Jev question against your labels | TypeSafe and OpenAI keys |
+
+## n8n
+
+[n8n](https://n8n.io/) has a verified [TypeSafe AI community node](https://github.com/typesafe-ai/n8n-nodes-typesafe-ai). Its Evaluate operation adds Jev's answers to each item, and its Route operation asks one question and sends each item to the output that matches Jev's answer.
+
+| Cookbook | What you build | Needs |
+| - | - | - |
+| [Quickstart](https://docs.typesafe.ai/cookbooks/n8n_quickstart.md) | A workflow that asks Jev questions about each message | n8n and a TypeSafe key |
+| [Support inbox triage](https://docs.typesafe.ai/cookbooks/n8n_support_triage.md) | A workflow that routes support messages to five teams | n8n and a TypeSafe key |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -157,6 +157,16 @@
   </url>
 
   <url>
+    <loc>https://docs.typesafe.ai/cookbooks/n8n_quickstart</loc>
+    <lastmod>2026-12-11T00:52:18.079Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.typesafe.ai/cookbooks/n8n_support_triage</loc>
+    <lastmod>2026-12-11T00:52:18.079Z</lastmod>
+  </url>
+
+  <url>
     <loc>https://docs.typesafe.ai/cookbooks/ocr_confidence_bounding_boxes</loc>
     <lastmod>2026-12-07T23:51:53.947Z</lastmod>
   </url>
@@ -248,7 +258,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/integrations</loc>
-    <lastmod>2026-12-08T18:22:02.989Z</lastmod>
+    <lastmod>2026-12-11T00:52:18.079Z</lastmod>
   </url>
 
   <url>

@@ -1,15 +1,15 @@
 {
   "source": "https://docs.typesafe.ai",
-  "page_count": 156,
+  "page_count": 158,
   "pages": {
     "agent-skill.md": {
       "url": "https://docs.typesafe.ai/agent-skill.md",
       "title": "Agent skill",
       "description": "Drop-in skill for Claude Code, Codex, and other agent environments.",
-      "raw_sha256": "5858202f260f8d441e7c0ab99a97533828f3488add5cecd09d6fa8efbdd7b47a",
-      "clean_sha256": "d3cd3eeb21f926c764a8b38f22b46916522ee9ad7a0fe1372d45f4d47474c46e",
-      "bytes": 6195,
-      "changed_at": "2026-11-04T14:39:00.977Z"
+      "raw_sha256": "d10205feb3c97cf7b0eb679cf9b074d5fd58e4013614ce0b865264f889c32eec",
+      "clean_sha256": "e5614dfab0c80b030ecda7d5356274036d5cc0e10d3915e8f29facc467c97948",
+      "bytes": 6571,
+      "changed_at": "2026-12-11T23:39:06.578Z"
     },
     "api.md": {
       "url": "https://docs.typesafe.ai/api.md",
@@ -24,496 +24,514 @@
       "url": "https://docs.typesafe.ai/api/errors.md",
       "title": "Request rules and errors",
       "description": "Request limits, compression, and HTTP status codes",
-      "raw_sha256": "e0465b1d78a056ea4f2cf3bff66290dadc0feee39c96e99b0ad4b78852c01632",
-      "clean_sha256": "172c5db5400ed8e5d50387d8e2e2a67a1f7d22e7962a16d4143f98a6c2bdc5a6",
-      "bytes": 2722,
-      "changed_at": "2026-10-24T11:09:30.146Z"
+      "raw_sha256": "b055fef1017ba8991f1efe380f22abfb5f0802da2e03c5d674edccc89b97c285",
+      "clean_sha256": "ad5eccb745adce0edd6d7123465d34aef0e0055e021246ae58849c239a8be862",
+      "bytes": 3098,
+      "changed_at": "2026-12-11T23:39:06.583Z"
     },
     "api/list-models.md": {
       "url": "https://docs.typesafe.ai/api/list-models.md",
       "title": "List models",
       "description": "List the models and aliases available to the authenticated account.",
-      "raw_sha256": "652d1d39ee6c1485292e5b37fcd45667ffdfa1fa34cf2d7ed4e0e6ac33f60ec7",
-      "clean_sha256": "df3818a467a7aed446404217468913b736928dd20da12d6290a884a61568a09e",
-      "bytes": 6026,
-      "changed_at": "2026-10-27T12:19:48.803Z"
+      "raw_sha256": "a83bb884462c34e1832497a0535fb9bccd64f7a9e1b4b6890705bf354cb00c65",
+      "clean_sha256": "034c5526df8b9dfc3e5a017ab435777a3946cbd097333aa1587506fbd47959cf",
+      "bytes": 6402,
+      "changed_at": "2026-12-11T23:39:06.582Z"
     },
     "api/system-one.md": {
       "url": "https://docs.typesafe.ai/api/system-one.md",
       "title": "System One",
       "description": "Answer one or more questions about the content supplied in `state`.",
-      "raw_sha256": "a5c68bb00afd2c75504b5a9a07a497253f2b03380953b56934ddd80767f63c3d",
-      "clean_sha256": "e6296d73152f11aa585c59e060ee0dc2967b047e3dcd54b1eaed5cf83683d21e",
-      "bytes": 29761,
-      "changed_at": "2026-10-27T12:19:48.802Z"
+      "raw_sha256": "966a4990ee38e08727b1c2ae2135a1905c690ac1e3bb084919ff82b3cab0c532",
+      "clean_sha256": "0c7ae5a72c24eaeaaf702d6b3db0e11783e38fc5e98964714c0dd6d059efc060",
+      "bytes": 30137,
+      "changed_at": "2026-12-11T23:39:06.582Z"
     },
     "changelog.md": {
       "url": "https://docs.typesafe.ai/changelog.md",
       "title": "Model changelog",
       "description": "The principal changes in each Jev release.",
-      "raw_sha256": "4d34d20732b496c54011e5a58cd2ae768190ac30e13a6fe877a2c7105dcdaf50",
-      "clean_sha256": "10b4cace7120a73eb2c8cf255c9012d9b946b81a14406435c77550d8d4d476ed",
-      "bytes": 1220,
-      "changed_at": "2026-11-03T14:24:12.817Z"
+      "raw_sha256": "0ffa016749076b4111322023ba836cce8782d2f0bf34827c603071791b13ff50",
+      "clean_sha256": "26dfc3dca1ce70f27d1cc12ea49d13b4d8a2a049b5d6d0b07f9b64a811b7f9d4",
+      "bytes": 1596,
+      "changed_at": "2026-12-11T23:39:06.580Z"
     },
     "concepts/how-to-build-with-system-one.md": {
       "url": "https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md",
       "title": "How to build with TypeSafe",
       "description": "Design AI-powered software by keeping code in control and giving Jev narrow, structured decisions.",
-      "raw_sha256": "959269398d5306e69fd98271a5370a090b255b38127f597e9405a341997a6342",
-      "clean_sha256": "abc4e6374304ea331bfd928b5f19365d05898c59a8a4b619d46291ebb0e714fc",
-      "bytes": 19802,
-      "changed_at": "2026-11-04T14:39:00.934Z"
+      "raw_sha256": "f42521bea1b92919d8d43038af9f095443f9460bf38b3436d4b16902620f75b0",
+      "clean_sha256": "d22b1e2deab38f533aaf4efb2541366e4bb9fccb5656b5455628f642963d51f4",
+      "bytes": 20178,
+      "changed_at": "2026-12-11T23:39:06.501Z"
     },
     "concepts/state.md": {
       "url": "https://docs.typesafe.ai/concepts/state.md",
       "title": "State",
       "description": "What state is, how to structure it, and how to give a System One model the context it needs.",
-      "raw_sha256": "cd53b693dd68bc3c1f487e9ca3781e32b4e7c184e14bc83272401cddaed4c9cb",
-      "clean_sha256": "6cd3ef0096045b0bb1736dab86380364abb9f2e771701035c864db4d52b04689",
-      "bytes": 3750,
-      "changed_at": "2026-11-06T14:21:50.572Z"
+      "raw_sha256": "6c3ba2fbdfea28f72c54a3d9e083a4b5a05fd70923d1aa9d3df38641279c3480",
+      "clean_sha256": "725e4f3aeb82fc5400eba9b152a60ba2e30f8e2a3b9fdbb713ccc6e856a22478",
+      "bytes": 4126,
+      "changed_at": "2026-12-11T23:39:06.487Z"
     },
     "concepts/system-one.md": {
       "url": "https://docs.typesafe.ai/concepts/system-one.md",
       "title": "System One",
       "description": "System One models make fast, structured decisions for software. Jev is TypeSafe's flagship model and the first System One model.",
-      "raw_sha256": "cae38c81a084ac697c07e07f420585de312b3c8b6408cdcac9648ffa56f50681",
-      "clean_sha256": "fd6a02cc1b1972e9edee3aac67e4ab72eba12c6628f2b66b2b2e18126677019e",
-      "bytes": 4399,
-      "changed_at": "2026-11-05T14:44:01.296Z"
+      "raw_sha256": "3da12211cd7970c4e460c3ebcf57d4092e38eecfc09d7b247fa43d3e9002648b",
+      "clean_sha256": "672393e70d5ee6e937203bcdaa5da7d808020e5667dde45102eb2541b67ed304",
+      "bytes": 4775,
+      "changed_at": "2026-12-11T23:39:06.487Z"
     },
     "concepts/use-case-map.md": {
       "url": "https://docs.typesafe.ai/concepts/use-case-map.md",
       "title": "Use cases",
       "description": "Build business workflows where Jev makes the judgments and your code acts on them.",
-      "raw_sha256": "db7b52a032d5da6dd9a2066b0a86762202d700d8fe5d7f6b344e374d2d5b2cb0",
-      "clean_sha256": "b5e2ac3d66a652dcda43c3b0ae8d2e40766281b67ffcbf854de4778d3de95741",
-      "bytes": 28047,
-      "changed_at": "2026-11-14T13:37:12.725Z"
+      "raw_sha256": "68959a013155a9199090b13f3b3716df1e6e20e8c61f1d036adb646eaedc50a7",
+      "clean_sha256": "a7a7406fb3e32f4fe45a998e1ccd8eab64bdbaed31dce231cd98e5b273b0e520",
+      "bytes": 28423,
+      "changed_at": "2026-12-11T23:39:06.485Z"
     },
     "confidence.md": {
       "url": "https://docs.typesafe.ai/confidence.md",
       "title": "Confidence",
       "description": "How Jev reports certainty, how it differs from probability, and how to use it to control system behavior.",
-      "raw_sha256": "ec579d5a7d573be9c292155204388f3ac3553d80f8dccd0b8a0ab5aef58a9065",
-      "clean_sha256": "f493bb81e6e966e005133572c02f0792d763db22d322add5a135c79bc032bbf4",
-      "bytes": 15336,
-      "changed_at": "2026-11-24T17:52:34.140Z"
+      "raw_sha256": "af008cbbb5eff6bddef80262c511595e30e4d5448d4cfa6bdd7275aacb02307c",
+      "clean_sha256": "d63dbd1678411dce362427886bab9e71db875783e4387cba5cb857516487d72b",
+      "bytes": 15712,
+      "changed_at": "2026-12-11T23:39:06.499Z"
     },
     "cookbooks.md": {
       "url": "https://docs.typesafe.ai/cookbooks.md",
       "title": "Cookbooks",
       "description": "End-to-end recipes that show TypeSafe in real problems, from a few questions to full pipelines.",
-      "raw_sha256": "45815f295dd89152e57673405ac21f4abfa3d3cd7f7a613f94eda2ecafd41aaf",
-      "clean_sha256": "12347a56b1b35c253e15773bb2379c0eff56376835430d740c3a6bf15e6e1384",
-      "bytes": 9823,
-      "changed_at": "2026-11-11T14:28:56.278Z"
+      "raw_sha256": "88129c5154454da81d0e9099b273f33c5f02758d02da7af63599a6fb1162b1bb",
+      "clean_sha256": "9f02cb7b3c557233e47043195833b59a6296f83cef6f9661427f74f01abee124",
+      "bytes": 10199,
+      "changed_at": "2026-12-11T23:39:06.506Z"
     },
     "cookbooks/autoformat.md": {
       "url": "https://docs.typesafe.ai/cookbooks/autoformat.md",
       "title": "Structure recovery",
       "description": "Reconstructs Markdown from plain text that lost its formatting in two requests: one stitches hard-wrapped lines back together, one classifies every block (heading, list, code, callout).",
-      "raw_sha256": "9166c238478b7dbded42165d7b50310d9f4154b5a08d5a7e880534dc86e31c81",
-      "clean_sha256": "8cd019c3b77d2d37bd8df70dc3ea78e4fd67f69deb8b06513fe9faf1cd6aab5a",
-      "bytes": 41728,
-      "changed_at": "2026-12-08T18:39:19.291Z"
+      "raw_sha256": "b494909fea1b1383a52108ef4e7c7efd7e5ae732fd331f6d47238521e32c455d",
+      "clean_sha256": "71a011b0f2b5607ee0b02e1e0b3afbe9f271a2327ef47c3fbfe6ca806f36486d",
+      "bytes": 42104,
+      "changed_at": "2026-12-11T23:39:06.530Z"
     },
     "cookbooks/autoresearch_feature_discovery.md": {
       "url": "https://docs.typesafe.ai/cookbooks/autoresearch_feature_discovery.md",
       "title": "Autoresearch feature discovery",
       "description": "Let an LLM propose questions about labelled text, have Jev answer them for every row, and train CatBoost on the answers, feeding its misses back to the next step. The worked example predicts how polite Wikipedia editors' requests read.",
-      "raw_sha256": "13a859507c58f6518747ad426ad716005d6cf17ef02ba89e282192c273f21c3e",
-      "clean_sha256": "4978b04edf0a63e7c171030fb54c6f35020acbc71c8c216d796eab7440c00f20",
-      "bytes": 83151,
-      "changed_at": "2026-12-08T18:39:19.313Z"
+      "raw_sha256": "13d6815d3f7bbc5632b513ba15df9c559666672908e6617f81bc2af6c96f2906",
+      "clean_sha256": "1cdff46c6247b7cf85629b55ee7a7d48374ed94106d48e69d3a89b4020064323",
+      "bytes": 83527,
+      "changed_at": "2026-12-11T23:39:06.557Z"
     },
     "cookbooks/basic_memory.md": {
       "url": "https://docs.typesafe.ai/cookbooks/basic_memory.md",
       "title": "Simple memory system",
       "description": "Let Jev decide which requests and answers are worth remembering, then wrap the Jev call in a small function that adds memories to later calls.",
-      "raw_sha256": "a3bd204becf7be37db1fa2279213170977414a98807b01475aae017e81929a17",
-      "clean_sha256": "c5e52dd95507ca6645842d3ecc207af3469619d23b3a4882296c7a757e4c83d0",
-      "bytes": 30953,
-      "changed_at": "2026-12-08T18:39:19.279Z"
+      "raw_sha256": "e367f8d5851e2913d4ea1940f715685ce98cd8b1e30c5424c399f4dc1dcc2ce0",
+      "clean_sha256": "7dc49534d43a8e3b6b920481813ddfe17539b46247dae1c51e59da44faf47175",
+      "bytes": 31329,
+      "changed_at": "2026-12-11T23:39:06.519Z"
     },
     "cookbooks/cart_from_primitives.md": {
       "url": "https://docs.typesafe.ai/cookbooks/cart_from_primitives.md",
       "title": "Shopping cart",
       "description": "Turns a natural-language cafe order into a structured cart: a shrinking-options loop of Choice questions finds every item, then one batched request per item fills its known fields.",
-      "raw_sha256": "5e89d559302bc8319f0551e038b064dfea9ef44eba8174db4cfb09319747efe6",
-      "clean_sha256": "783600f4806659d184ba0212cd084574c34f0dbbc4a62481a09ec1292f15616c",
-      "bytes": 18006,
-      "changed_at": "2026-12-08T18:39:19.292Z"
+      "raw_sha256": "d0b0f3f33e8fc9993bb1648026373fd68fe009a1e37703afd570cada9b56cb76",
+      "clean_sha256": "c3c9e884c459558d656c1fdad85f688ef1684e2764462ba2047480e776c80ca0",
+      "bytes": 18382,
+      "changed_at": "2026-12-11T23:39:06.531Z"
     },
     "cookbooks/citation_check.md": {
       "url": "https://docs.typesafe.ai/cookbooks/citation_check.md",
       "title": "Double-checking citations",
       "description": "Catch wrong or hallucinated citations by checking against the source document. One Choice question decides whether the quote's context supports the claim.",
-      "raw_sha256": "3b779e16085b9a78bc447909bb24dab7ce8a2568d852e99d747e5a35d92d7d70",
-      "clean_sha256": "ca51c22ab715fd11d5b79ab995ee3a303aa0aa69b289495b26e86fdd24a196c7",
-      "bytes": 18232,
-      "changed_at": "2026-12-08T18:39:19.275Z"
+      "raw_sha256": "277db93c0efe4b8711ba27c1131820c1ba13a2057a2a013aa896a29989de514a",
+      "clean_sha256": "e4d105d9b3ebf92398f48de6374c73ff3b86b670e98c908a5b43dd1a6c50f1aa",
+      "bytes": 18608,
+      "changed_at": "2026-12-11T23:39:06.512Z"
     },
     "cookbooks/classification_using_confidence.md": {
       "url": "https://docs.typesafe.ai/cookbooks/classification_using_confidence.md",
       "title": "Classification using confidence",
       "description": "Classify SEC annual reports into 75 industry groups with one Choice each, then read the answer's own confidence to decide whether to report that group or the broader division above it.",
-      "raw_sha256": "40e2d955cfff72b369859e04d55efdd3db7c02c910e94db974341a24bcc66e73",
-      "clean_sha256": "3f27424c751a6670b0c49abba21a6bbfad87ff7f84928c1aec4000f4680a4f9f",
-      "bytes": 32875,
-      "changed_at": "2026-12-08T18:39:19.284Z"
+      "raw_sha256": "7fe0456f8511a872266303b577537d947ae432b57d7db1a34cc5227504ad3218",
+      "clean_sha256": "931233bd9c665861f8f26361dada1e86d3976d9f96f53b5ede6a823793fba99d",
+      "bytes": 33251,
+      "changed_at": "2026-12-11T23:39:06.522Z"
     },
     "cookbooks/classifying_rag_passages.md": {
       "url": "https://docs.typesafe.ai/cookbooks/classifying_rag_passages.md",
       "title": "Classifying RAG passages",
       "description": "Score each retrieved passage with one TypeSafe request, then decide in code which ones reach the answering model.",
-      "raw_sha256": "c8ca790cf2a31ba98845373a83bdbbe4ad3df32347def1cfcb18ebc96d78a1df",
-      "clean_sha256": "556a5081907715deb2b1e75c1f4fc5d78a6867381b9f91c13947d3408aa5be2f",
-      "bytes": 36592,
-      "changed_at": "2026-12-08T18:39:19.278Z"
+      "raw_sha256": "e08971f369c9df6ed87db16ec7020823770ce36e4886bed7dc8f660818409887",
+      "clean_sha256": "2d093f35d822d45aabd243767111feebeac5423851fa378fa911ae96f8914d04",
+      "bytes": 36968,
+      "changed_at": "2026-12-11T23:39:06.515Z"
     },
     "cookbooks/consistency_choice_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook.md",
       "title": "Self-consistency: choices",
       "description": "Ask a model the same moderation question twice: how often does the decision change? A test of reliability that needs no answer key, comparing LLMs and Jev on borderline posts.",
-      "raw_sha256": "c8f6bc2167034d1d5c2b4762f6df5c5dbb72bcef0199c0116daa2887dfc84994",
-      "clean_sha256": "58b70638cfcf0cf837f6dfedbad2a529bed0fbde97d4d93aad796829e575d247",
-      "bytes": 54315,
-      "changed_at": "2026-12-08T18:39:19.305Z"
+      "raw_sha256": "12a53be71c4dd4007ce0a751e2efe5fe6a5dc5c40e9a961194a6e65c6e4ab9db",
+      "clean_sha256": "d72781a84b9f14e6950fbad08fdef15e785d3c9c1283cc6a3506dc86dbe51077",
+      "bytes": 54691,
+      "changed_at": "2026-12-11T23:39:06.548Z"
     },
     "cookbooks/consistency_noul_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/consistency_noul_cookbook.md",
       "title": "Self-consistency: nouls",
       "description": "Ask a model about the same insurance claim twice: how often does the decision change? A test of reliability that needs no answer key, comparing LLMs and Jev on borderline claims.",
-      "raw_sha256": "7191512f0cd34f4c6d8443a347f8d6e68611954d0a1d73f72387f3bb83783c27",
-      "clean_sha256": "4b00fa091c57ccb4c1d49e5d12ffc46b427210c50f0a44537df7f2ca2cc543ce",
-      "bytes": 46010,
-      "changed_at": "2026-12-08T18:39:19.307Z"
+      "raw_sha256": "bb328e35e9e14ae9e57a10618294b79753378b25e96f03595d1a44d2172c50b2",
+      "clean_sha256": "32e3e27f5aa814393b55836fd777ad9493c2517b1077fc262fa8e2b77b8ed2ea",
+      "bytes": 46386,
+      "changed_at": "2026-12-11T23:39:06.551Z"
     },
     "cookbooks/date_extraction_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/date_extraction_cookbook.md",
       "title": "Date extraction",
       "description": "Extracts absolute and relative dates by asking Jev for the parts named in a document, then resolving and validating them in code with confidence-based review.",
-      "raw_sha256": "a3395bfec3dbb361be23e6eb000585391bd0d177005c0818f1b303213ccd492e",
-      "clean_sha256": "28c590263daf772b17610e4d044d773c00cf39f01c86992670eead6ddf3da048",
-      "bytes": 23982,
-      "changed_at": "2026-12-08T18:39:19.288Z"
+      "raw_sha256": "4bce259348fac7b90a8a508f71777a27963e8ee20353be5b39c97c85b37f5cf3",
+      "clean_sha256": "1c575fddd47fab926ddd5077e54069196c877381e743ac1e36122fcde7fb0f57",
+      "bytes": 24358,
+      "changed_at": "2026-12-11T23:39:06.526Z"
     },
     "cookbooks/dspy_quickstart.md": {
       "url": "https://docs.typesafe.ai/cookbooks/dspy_quickstart.md",
       "title": "DSPy quickstart",
       "description": "Build a DSPy program that uses Jev as its model. Jev answers each output field of a signature as a question, with a probability you can act on in code.",
-      "raw_sha256": "7b97983e1e80c44adb37a669037989b9262593e82191ac14cf5888b589543562",
-      "clean_sha256": "3acabea1853e8487ca83b81558af4824df942045d5f0c61cefc0b41ef18f0160",
-      "bytes": 17955,
-      "changed_at": "2026-12-08T18:39:19.322Z"
+      "raw_sha256": "38ee39bc228a04f2ee304c54523fc474c8bf4743fb6690709f6829c0b0cb3585",
+      "clean_sha256": "99c742b85c889bb81b1e9ab06640880a89fd03a10246837d0c425d328d6cf3b2",
+      "bytes": 18331,
+      "changed_at": "2026-12-11T23:39:06.568Z"
     },
     "cookbooks/entity_alignment.md": {
       "url": "https://docs.typesafe.ai/cookbooks/entity_alignment.md",
       "title": "Knowledge graph entity alignment",
       "description": "Route candidate record pairs from two sources to a merge recommendation, manual review, or no link, using one Score question. Three Noul questions check individual fields. The worked example uses 450 album pairs from Wikidata and MusicBrainz.",
-      "raw_sha256": "3d319b8f77dc6a1df1a1a71ecfac2ceb01eb487040209c3f1f534b841743d833",
-      "clean_sha256": "aada532658d2f4dae6bfca6d4e9479211be9e5bba6876e3ed11577b9d740dad6",
-      "bytes": 25182,
-      "changed_at": "2026-12-08T18:39:19.302Z"
+      "raw_sha256": "53d60ae52b9f71273a2b361470c0d8b1ff1d627350b3bf5f4a3adfc9323dcb3e",
+      "clean_sha256": "418407b05c8b3d976ea6faddd1abd63dc9760a7dad782ceab0e500d8f169ccf6",
+      "bytes": 25558,
+      "changed_at": "2026-12-11T23:39:06.544Z"
     },
     "cookbooks/feeder_watch.md": {
       "url": "https://docs.typesafe.ai/cookbooks/feeder_watch.md",
       "title": "Feeder-cam visit log",
       "description": "Send frames from bird feeder camera footage to Jev with five questions, one of them a Box that finds the bird, then use plain code to turn the answers into a visit log per species.",
-      "raw_sha256": "43630d3e286306c03c3cd9dc459a1ebc6b4388e16a39f00cb488cff4554bc339",
-      "clean_sha256": "8cf8e44c25e08f82cb05b87b62745a90a099fdc038dde0feab530f14d7862191",
-      "bytes": 35739,
-      "changed_at": "2026-12-08T18:39:19.295Z"
+      "raw_sha256": "ebd925f8517501a139b200aaa1ecee868ffe357435a06ce2c98f78a6fd483391",
+      "clean_sha256": "34f4655e78624655d5f29bacb917fd5be31f9627dd580254e696fe71e45bdf22",
+      "bytes": 36115,
+      "changed_at": "2026-12-11T23:39:06.536Z"
     },
     "cookbooks/function_calling.md": {
       "url": "https://docs.typesafe.ai/cookbooks/function_calling.md",
       "title": "Function calling",
       "description": "Turns natural-language trading requests into calls to ordinary typed functions by mapping function names and closed-set arguments to confidence-aware System One questions.",
-      "raw_sha256": "cf7789a9946574221fb37e7b40c078b82a61ea39501433ad94197b23d7713d53",
-      "clean_sha256": "34dddd766c516855cf23939588067bab5fc991012610b7a9ac5481f672f3df9a",
-      "bytes": 32269,
-      "changed_at": "2026-12-08T18:39:19.271Z"
+      "raw_sha256": "052be712b21b47e0a02fd764834a66ddb05007e321a83bfa1181a9cc16b7bb55",
+      "clean_sha256": "6ad67de8ab2d06c6cf7868b843ba6e5c7f16db7278faf697627e97f860d914d7",
+      "bytes": 32645,
+      "changed_at": "2026-12-11T23:39:06.508Z"
     },
     "cookbooks/hierarchical_classification.md": {
       "url": "https://docs.typesafe.ai/cookbooks/hierarchical_classification.md",
       "title": "Hierarchical classification",
       "description": "Uses parallel beam search over Jev's Choice probabilities to classify documents in deep patent, retail product, and biomedical hierarchies.",
-      "raw_sha256": "a7b78eb910619952531201a12cacbfc095f58d242d45a00a1bcf8fb87ba53edd",
-      "clean_sha256": "73e0927ed4394fd2181fa0a817f66db17f2ac4608e4694b69bba763cb16747f9",
-      "bytes": 34671,
-      "changed_at": "2026-12-08T18:39:19.283Z"
+      "raw_sha256": "2899b95d724b0abd4d231295837af286ee4d02537b57a765cfc936d7a09c7336",
+      "clean_sha256": "e571361f76d84c2bb5af8b8f0fc3ab9228a902e2201506a47f9ad057fd2268ec",
+      "bytes": 35047,
+      "changed_at": "2026-12-11T23:39:06.520Z"
     },
     "cookbooks/infinite_cardinality_choice.md": {
       "url": "https://docs.typesafe.ai/cookbooks/infinite_cardinality_choice.md",
       "title": "Infinite cardinality choice",
       "description": "From someone's own description, find the film they half-remember among 5,000: one Noul per film on a short plot, again on a long plot for the top eighty, and one Choice over the top twenty. The right film comes first 78% of the time, against 33% when embedding search builds the shortlist.",
-      "raw_sha256": "3234fb964a7633989823a36c1b5c5e904d77d95fc3a77bd2bd85774a16274119",
-      "clean_sha256": "881b3a25c3609f089a72e5759d684418e5fc1003c4e64eea342918076d2e62fa",
-      "bytes": 65950,
-      "changed_at": "2026-12-08T18:39:19.299Z"
+      "raw_sha256": "a9c008065404f861b1619653332b428c449a0f1fa66648e6dc069ee8ad8dd5ad",
+      "clean_sha256": "795c71bae96a6a56d5bcfefa28ce9e02b8bb92e8e619332f3745cdc25756fb04",
+      "bytes": 66326,
+      "changed_at": "2026-12-11T23:39:06.540Z"
     },
     "cookbooks/intelliprompter.md": {
       "url": "https://docs.typesafe.ai/cookbooks/intelliprompter.md",
       "title": "Intelliprompter",
       "description": "Tick off a presenter's notes as they speak: Jev scores the live transcript against each note not yet covered, and a note stays ticked once its score passes the threshold.",
-      "raw_sha256": "7eceeb1f05c0e7c2f5b94e45ffd88f3a62bb63a3b95896d8044e4b1a2137a595",
-      "clean_sha256": "eeb27cbf0ff140d7ffcf4e2e2cdc10cd2aab27815ee7e0da32f487ba660fb725",
-      "bytes": 17533,
-      "changed_at": "2026-12-08T18:39:19.303Z"
+      "raw_sha256": "8404a178e869edf2175fde57fad41e97e759d4f6c35a5e4a2aa23da1d39a5db2",
+      "clean_sha256": "2b715c6f8770f51a566c672fb6050fe90a2ddd6a50503b9db58e503e3f3b786e",
+      "bytes": 17909,
+      "changed_at": "2026-12-11T23:39:06.545Z"
     },
     "cookbooks/langchain_quickstart.md": {
       "url": "https://docs.typesafe.ai/cookbooks/langchain_quickstart.md",
       "title": "LangChain quickstart",
       "description": "Ask Jev what to do with a tool call that a LangChain agent proposes: run it, have a person review it, or refuse it. Then act on Jev's confidence in code.",
-      "raw_sha256": "083a7537de8e2daa1fe21e940d740cb5e43325dd3d2a10a89cef203e2b81c76a",
-      "clean_sha256": "4947f90759b6e3743925714356a49ca53575fa2ebc1034e4f08a0dee740edab1",
-      "bytes": 18517,
-      "changed_at": "2026-12-08T18:39:19.315Z"
+      "raw_sha256": "8b08ef8c83cd9ba8ee025bdc3fc2aa96539a45d66e9aa16cf49964fb09195ebf",
+      "clean_sha256": "4471958ce5a7cc47df1351804f36621f9f692b1ee759fa24001256f2b38dc513",
+      "bytes": 18893,
+      "changed_at": "2026-12-11T23:39:06.559Z"
     },
     "cookbooks/langchain_safety_gate.md": {
       "url": "https://docs.typesafe.ai/cookbooks/langchain_safety_gate.md",
       "title": "Tool-call safety gate",
       "description": "Before a LangChain agent for customer support runs a tool, it asks Jev whether to run it, get a person's approval first, or refuse. We grade this gate on 24 labeled tool calls.",
-      "raw_sha256": "2d3da71704a6b006bf2f7d9bf7a83136799e5926d2cc58016c7cd8c9bfc3d599",
-      "clean_sha256": "1547ea9e0e51f37f4f845a8a1cbd4e00e98f5da64a439f63493a3457d95685b5",
-      "bytes": 56637,
-      "changed_at": "2026-12-08T18:39:19.317Z"
+      "raw_sha256": "3047f6c301ca65749202f0c08febf4be34ed0cba5fe203ff328563a49f0879d6",
+      "clean_sha256": "46ea53aae580490fa9485c215f7118b25e80b9d309606c83898ffd281e2f7a31",
+      "bytes": 57013,
+      "changed_at": "2026-12-11T23:39:06.562Z"
     },
     "cookbooks/llm_guardrails.md": {
       "url": "https://docs.typesafe.ai/cookbooks/llm_guardrails.md",
       "title": "Guardrails for LLMs",
       "description": "Screens every message into and out of an LLM app with one TypeSafe request, then passes, reviews, blocks, or sends it to support by thresholds you set.",
-      "raw_sha256": "ba917d9bd4d85e84df86b3b02688ff41fd48cc23c4b8600ffde4a9eca53452d7",
-      "clean_sha256": "425cf67069b1e88137070adda613d1c73893fe9e395eb3bed5591c8e1b9d48e5",
-      "bytes": 27341,
-      "changed_at": "2026-12-08T18:39:19.274Z"
+      "raw_sha256": "3c7bcad69cb9acb8969b12d4b4ce56e85e4bc6a12e77966be4013114d63f39f9",
+      "clean_sha256": "d6fd08ef2be2e6c2278167ff6effd035cbaff4c64a5ac03ef2caa5a30448946a",
+      "bytes": 27717,
+      "changed_at": "2026-12-11T23:39:06.511Z"
+    },
+    "cookbooks/n8n_quickstart.md": {
+      "url": "https://docs.typesafe.ai/cookbooks/n8n_quickstart.md",
+      "title": "n8n quickstart",
+      "description": "Ask Jev questions from an n8n workflow and send each message to a team based on the answers.",
+      "raw_sha256": "42177561a0c184daa731aeea918a0bb31ca948d64d4b6d90d99f0b495ea62a82",
+      "clean_sha256": "da76b8cee499777cd1491c3e7a61b6497605fa68c0d7e74f1803e7d181d8105e",
+      "bytes": 13388,
+      "changed_at": "2026-12-11T23:39:06.572Z"
+    },
+    "cookbooks/n8n_support_triage.md": {
+      "url": "https://docs.typesafe.ai/cookbooks/n8n_support_triage.md",
+      "title": "Support inbox triage",
+      "description": "Send support messages to five teams with the TypeSafe AI node's Route operation, hold the ones Jev isn't confident about for a person, and choose the confidence threshold from 50 labeled messages.",
+      "raw_sha256": "7546ad5f9bfa7183b85cfb0612c8ce715dd9323756be99afc3149e1e02928b9e",
+      "clean_sha256": "47dd4ae058385104bbc1ad322d5d0fa1a04aedd7cb01f6eae2409867cea2fe24",
+      "bytes": 31065,
+      "changed_at": "2026-12-11T23:39:06.574Z"
     },
     "cookbooks/ocr_confidence_bounding_boxes.md": {
       "url": "https://docs.typesafe.ai/cookbooks/ocr_confidence_bounding_boxes.md",
       "title": "OCR confidence and bounding boxes",
       "description": "Check the values an OCR extractor read from invoice photos: Jev boxes each value, scores it against the page and against a crop of its box, and flags low scores for review.",
-      "raw_sha256": "f9ae79c148d07fe558a64ecbee3dc2f929a23ec9c5e466d1f5c4418952d3dc22",
-      "clean_sha256": "d3eb6ddd06978641a80c9a8946e5d51933a8178ef0841d9112b8a61aa62dcd6d",
-      "bytes": 23399,
-      "changed_at": "2026-12-08T18:39:19.294Z"
+      "raw_sha256": "7b7fc70c1174c96b03335ea81ecebdde52c52ba36fb10622108655f202c861b2",
+      "clean_sha256": "88d978f1842ca8162ee0af4c4c0046c4e9b9850d9870dc8c90d6ec70f0c12574",
+      "bytes": 23775,
+      "changed_at": "2026-12-11T23:39:06.534Z"
     },
     "cookbooks/parallel_questions.md": {
       "url": "https://docs.typesafe.ai/cookbooks/parallel_questions.md",
       "title": "Parallel questions",
       "description": "Runs a 13-question regulatory briefing over the GDPR Wikipedia article, showing that batching every question into one TypeSafe call is 12.2x cheaper and 11.8x faster with no change in answers.",
-      "raw_sha256": "baac9ba19b11ea5c7844cfd4ec3862fb45f58609349cc85a0440ff51036afb29",
-      "clean_sha256": "8d07b86b09cc217be5c3cc4e225d016bedc66adbe09de618f4b1c628b2bb3303",
-      "bytes": 50245,
-      "changed_at": "2026-12-08T18:39:19.309Z"
+      "raw_sha256": "3f26a92fa0c87f774570d5f56337a41ff2694010aaa6fa517c3367cf49dc2308",
+      "clean_sha256": "57e44ef57052afc94866989f56e288903d7e5e13444cde8cd032185721126ba8",
+      "bytes": 50621,
+      "changed_at": "2026-12-11T23:39:06.553Z"
     },
     "cookbooks/pre_parsed_value_extraction_cookbook.md": {
       "url": "https://docs.typesafe.ai/cookbooks/pre_parsed_value_extraction_cookbook.md",
       "title": "Pre-parsed value extraction",
       "description": "Finds candidate emails, phone numbers, and amounts with a regex, has Jev pick the one you ask for, and normalizes that exact span in code.",
-      "raw_sha256": "8f27f8a424ae54dafc782a8105190d81cb50cb8ae1ea111860bf593284493903",
-      "clean_sha256": "58588d5c0af38e67098bd9ded55c173ae9e5c602c87f84ce002e8fe2c0a898c6",
-      "bytes": 15956,
-      "changed_at": "2026-12-08T18:39:19.289Z"
+      "raw_sha256": "08f982b9fd93a6b7071bf15b821f0c6efdf636c196832c649c6cd59a1208867b",
+      "clean_sha256": "b7050c8d7b1dec009cf43558c5287fe8df8112ad8517de1a7fcb94d8d4c73c76",
+      "bytes": 16332,
+      "changed_at": "2026-12-11T23:39:06.527Z"
     },
     "cookbooks/pydantic_ai_banking_assistant.md": {
       "url": "https://docs.typesafe.ai/cookbooks/pydantic_ai_banking_assistant.md",
       "title": "Banking assistant",
       "description": "Route banking requests with Jev in a Pydantic AI agent. When Jev's probability for its pick is low, the app asks the customer and offers the routes Jev rated likeliest.",
-      "raw_sha256": "486e0b20ec16ba9ab3910b489f45602cc0318af466a2d6456a895a920fde0266",
-      "clean_sha256": "42ffdc1ac4690d1a6b154f937c238310692a6097fec6688acc01249ce80716b0",
-      "bytes": 53079,
-      "changed_at": "2026-12-08T18:39:19.321Z"
+      "raw_sha256": "df0a3ef2d6ae20de3b59f6c7ea87f068e30f15f22566e32bc4f5747c4c2a740e",
+      "clean_sha256": "cc1b101c1980f7751eeff6313676f80fcee1c1f535d56823b26e109d3ce7c05a",
+      "bytes": 53455,
+      "changed_at": "2026-12-11T23:39:06.567Z"
     },
     "cookbooks/pydantic_ai_quickstart.md": {
       "url": "https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart.md",
       "title": "Pydantic AI quickstart",
       "description": "Build a Pydantic AI agent that uses Jev as its model. Jev answers each field of the agent's output as a question, with a probability you can act on in code.",
-      "raw_sha256": "fa5a4f6ecdccf40563d4e8662b1ebea3279e1fa91a1f98e1d73580766aed4d0c",
-      "clean_sha256": "343b15233a68f49da6049dbf285933a08bb7dabcf5322c2c315e69af7f7a1d33",
-      "bytes": 16586,
-      "changed_at": "2026-12-08T18:39:19.318Z"
+      "raw_sha256": "abb6b56152b3c07cd343fadfcf93d3343e3b96f6500c57590b56ffb781332213",
+      "clean_sha256": "e7e2fd09eb7aef7f26ea8229a2a31ea32cc2bfa9dfb6840cc788033d5cca79e0",
+      "bytes": 16962,
+      "changed_at": "2026-12-11T23:39:06.564Z"
     },
     "cookbooks/question_tuning.md": {
       "url": "https://docs.typesafe.ai/cookbooks/question_tuning.md",
       "title": "Question tuning",
       "description": "Tune a Noul question against your own labels with DSPy, and see how the tuned question compares with splitting it into several questions.",
-      "raw_sha256": "f2e4ded299122405a4574dc943d48bca3d3435fe6fd412bd33b9f0b2ef232746",
-      "clean_sha256": "efe6af9d63cdeae29502a7d01a2fe2c9cf4297a61bb09d8883d39886bb8d4d88",
-      "bytes": 60351,
-      "changed_at": "2026-12-08T18:39:19.324Z"
+      "raw_sha256": "7476d62cfed9c780ae69da20eaebcda02553e84992504dec215e2c1960b7c5bf",
+      "clean_sha256": "452fc4f247da9d306ab9a382baa91ba79d5e6b031566b280fad5091054acc7b2",
+      "bytes": 60727,
+      "changed_at": "2026-12-11T23:39:06.571Z"
     },
     "cookbooks/reading_scanned_documents.md": {
       "url": "https://docs.typesafe.ai/cookbooks/reading_scanned_documents.md",
       "title": "Reading a scanned vaccination record",
       "description": "Find each vaccine on a scanned travel record with a Noul and a Box, read the year of each dose with a Choice that can answer unreadable, and check each dose still covers the trip in a text-only request.",
-      "raw_sha256": "6e2378e1b2c840cf70dbff2a3a7d9576d6d2a96529dbe00549ab086aec818886",
-      "clean_sha256": "b00fe8b21e0de3eaab9c8c7f99e710030c79a7112989e9e56110e23f80cc8f19",
-      "bytes": 27263,
-      "changed_at": "2026-12-08T18:39:19.293Z"
+      "raw_sha256": "1e21d8ac5c4d56c315fb6035f6bfc551a75ee0f6401db7a24eade4f7baff584c",
+      "clean_sha256": "38793124ef8041133e6e59a467673b8dd929ea6e44f8b55ae9b8a8b479bebadb",
+      "bytes": 27639,
+      "changed_at": "2026-12-11T23:39:06.533Z"
     },
     "cookbooks/rerank_typesafe.md": {
       "url": "https://docs.typesafe.ai/cookbooks/rerank_typesafe.md",
       "title": "Re-ranking",
       "description": "Builds 30-passage BM25 shortlists for 40 CLERC legal queries, then uses one System One question per query-candidate pair to raise top-1 accuracy from 5% to 30% and top-10 accuracy from 38% to 65%.",
-      "raw_sha256": "72ca9cd2b0519df40b0cd20b546b2246fe9166bb7e71f02bd64160078b03a6ef",
-      "clean_sha256": "199752cd517c203e993cb6d0af088eeaab44fca13e940409140d0496369b38f0",
-      "bytes": 28540,
-      "changed_at": "2026-12-08T18:39:19.297Z"
+      "raw_sha256": "382b84ef164e044281d2df02b22385976ea4c5bd7a811e936ef9c1a3feea925f",
+      "clean_sha256": "466680b644323de8f70bbb9a212dc685db94a13d37561b90852dbc11b426776f",
+      "bytes": 28916,
+      "changed_at": "2026-12-11T23:39:06.538Z"
     },
     "cookbooks/sde_cascade.md": {
       "url": "https://docs.typesafe.ai/cookbooks/sde_cascade.md",
       "title": "SDE cascade",
       "description": "Extracts structured data with a cheap model, checks each field with Jev, and escalates to a reasoning model only when a check fires.",
-      "raw_sha256": "ab959379d5c3dbec42b60b6ec29609d317531fae9f23eebc815d1328e2ef9cbd",
-      "clean_sha256": "eeefbf94d118613f89824b0c2d43298479d49b600478f0e3b2cfce394687146d",
-      "bytes": 25265,
-      "changed_at": "2026-12-08T18:39:19.286Z"
+      "raw_sha256": "eee3cceac2a89853072e1ad8595399a04dbfa71ed7cbc06a8fe26da5bb3047fd",
+      "clean_sha256": "9aeff1772759ef93154a2b319724e449c13177104b69141691fee6f18888225f",
+      "bytes": 25641,
+      "changed_at": "2026-12-11T23:39:06.525Z"
     },
     "cookbooks/semantic_find.md": {
       "url": "https://docs.typesafe.ai/cookbooks/semantic_find.md",
       "title": "Line-by-line search",
       "description": "Build semantic search for GitHub's Terms of Service. In one request, score 218 line ids against a plain-language query with a Choice question, and use a Noul question to check whether the document contains an answer.",
-      "raw_sha256": "7da3651b7e15b46e36f56e2e88c12337f999a977f17e5d99ceb592bad6a14980",
-      "clean_sha256": "67da02ae542d7b93d6b02e93499436dab03d3b60245037db88c2b106891728d4",
-      "bytes": 39273,
-      "changed_at": "2026-12-08T18:39:19.301Z"
+      "raw_sha256": "7dd4952309ea9c29a3bba072b81ec377213aa26354dfb1c34a26eeaa7fd79133",
+      "clean_sha256": "9712385fee81e8949c198254d902de11c2fccacb17285a65cccd12512c7907bd",
+      "bytes": 39649,
+      "changed_at": "2026-12-11T23:39:06.542Z"
     },
     "cookbooks/skill_suggestion.md": {
       "url": "https://docs.typesafe.ai/cookbooks/skill_suggestion.md",
       "title": "Skill suggestion",
       "description": "Picks at most one skill for an agent turn out of the 194 in Nous Research's Hermes catalog, using two TypeSafe requests to rank and re-check the top candidates.",
-      "raw_sha256": "973478110a9715c44d5d93c4351a1def35695628340a101a9236c48da19add96",
-      "clean_sha256": "dfd4de4725caf091e21c208dab68e66330125b649d018d7c0cc7bf48a7c53f30",
-      "bytes": 47495,
-      "changed_at": "2026-12-08T18:39:19.273Z"
+      "raw_sha256": "172625c257feab8c7031de84353565155aa82ab8c2231fabc014234662d2df86",
+      "clean_sha256": "b1e03767ce31c1846dfa876c752cc123c18e67285249c25f0f6379d164d3a5df",
+      "bytes": 47871,
+      "changed_at": "2026-12-11T23:39:06.510Z"
     },
     "cookbooks/twitch_chat_filter.md": {
       "url": "https://docs.typesafe.ai/cookbooks/twitch_chat_filter.md",
       "title": "Twitch chat filter",
       "description": "Hides insults, spam, and unasked-for gameplay tips in Twitch chat, blurs spoilers, and highlights questions. Each message gets one TypeSafe request with three questions, requests run concurrently, and plain rules in code turn the answers into what the viewer sees.",
-      "raw_sha256": "43aef317a4e6356816ef667d45bdda087595dac9a1b3dc99669cc1f681bba033",
-      "clean_sha256": "a0529f1fff78e214415f91d562aa02204477d6f77d8ebed982834bab15949e0f",
-      "bytes": 25382,
-      "changed_at": "2026-12-08T18:39:19.285Z"
+      "raw_sha256": "290e9e8ecc54962bfe4ecac0b670db236ab8911b00c00af1a8aabd59b4835306",
+      "clean_sha256": "537be60f12d3362445a3eb0921f252aa586e76bcfcb23a07e3fd6eebfb42858f",
+      "bytes": 25758,
+      "changed_at": "2026-12-11T23:39:06.523Z"
     },
     "cookbooks/verify_llm_outputs.md": {
       "url": "https://docs.typesafe.ai/cookbooks/verify_llm_outputs.md",
       "title": "Verifying LLM answers against their source",
       "description": "Check whether an LLM's answer follows from the paragraphs it was given, using three Noul questions in one request, and send the doubtful answers to review.",
-      "raw_sha256": "c712a305a0ab9d389674bbd82a5a6e354cb9941fd16b0847658e515a5cd08043",
-      "clean_sha256": "a3fd0e36b1f408b141d3d6f54ea492e7a0b04a3ec91a7a05e503b835d1fb9c5c",
-      "bytes": 33189,
-      "changed_at": "2026-12-08T18:39:19.277Z"
+      "raw_sha256": "e09c72d7a3b9552b93ff5d6dab308bbd6bb1a111f4993a719406d148f1b1a8d1",
+      "clean_sha256": "9d896d75e33a4f950e552ad6c44cbcb189eee9ec035787761a5f48f070a216b4",
+      "bytes": 33565,
+      "changed_at": "2026-12-11T23:39:06.514Z"
     },
     "demos.md": {
       "url": "https://docs.typesafe.ai/demos.md",
       "title": "Made with Jev",
       "description": "Working projects built on Jev, and how each one works.",
-      "raw_sha256": "ee8115aa11d41ae06dfd427c9e1dc0fb454edd9a4fabe75f5dbd2f7b97daf5fd",
-      "clean_sha256": "9e4cf77a297e168938762c9f40053b06144576b463693ebf6c854e8f31e2ea14",
-      "bytes": 1760,
-      "changed_at": "2026-11-13T14:39:56.593Z"
+      "raw_sha256": "5e19ffeac40b27413a7c020f8a2e7a28efd9bf9b796400fd0091d943e7a9b5af",
+      "clean_sha256": "04c0d9308b6d850a1d6afab6337d1a38fbb7101bdd8e186aaa83239384f77f13",
+      "bytes": 2136,
+      "changed_at": "2026-12-11T23:39:06.575Z"
     },
     "demos/airbnb-listing-search.md": {
       "url": "https://docs.typesafe.ai/demos/airbnb-listing-search.md",
       "title": "Airbnb listing search in Google Sheets",
       "description": "Describe a stay in plain English and get the 10 best of 1,000 Cape Town Airbnb listings, scored out of 10, in about a second, from a formula in Google Sheets.",
-      "raw_sha256": "c62b1f421906fdf11028f49f424ae14bd567dcaabe1a35cb37f0e32e15d4383c",
-      "clean_sha256": "196f7fdce85cf6869166c86c8d0460656acf05545df6a4ec603c666b80fc2456",
-      "bytes": 9049,
-      "changed_at": "2026-11-13T14:39:56.593Z"
+      "raw_sha256": "45fcd2bd91d62a55490f67d960e8ab5df0722faab908b3813d7687218f801f4a",
+      "clean_sha256": "f89e106f79511971ebd5506fb1e8c7a535190bffc8ca864d4ecad77d09d3d83b",
+      "bytes": 9425,
+      "changed_at": "2026-12-11T23:39:06.575Z"
     },
     "demos/content-audit.md": {
       "url": "https://docs.typesafe.ai/demos/content-audit.md",
       "title": "Content audits with Jev",
       "description": "Audit all of the Django documentation in under 5 seconds for $0.10. Get an overview of what kind of content you have, what needs fixing, and where to spend effort.",
-      "raw_sha256": "38d262c55224e348d35f0be722720a04d83db9adc668d30b1a4b83490f2c2154",
-      "clean_sha256": "eb023bd5030622e0a287298d24e536a41edf027f7774ac73f5b7b49e4865358e",
-      "bytes": 10919,
-      "changed_at": "2026-11-13T14:39:56.594Z"
+      "raw_sha256": "81c2d556cf2ff8040430ef0e4551bf2031da418d24890e4e286b2febccc3cd0e",
+      "clean_sha256": "da1dbb9417be64d8893eaf14e857b31186c1e7bc76083098dcb8377c25b98db1",
+      "bytes": 11295,
+      "changed_at": "2026-12-11T23:39:06.577Z"
     },
     "demos/smart-home.md": {
       "url": "https://docs.typesafe.ai/demos/smart-home.md",
       "title": "Smart home assistant demo",
       "description": "Demo code: a smart home assistant that uses Jev to evaluate user requests.",
-      "raw_sha256": "35ac22f310f3b2d917eaa330afce38818d6858557705efce530e95ebc24169c6",
-      "clean_sha256": "f10dad1dba9ff821453509f3950253e27f263fbcbb6e7e3af6307051a1d99dc6",
-      "bytes": 3240,
-      "changed_at": "2026-11-13T14:39:56.594Z"
+      "raw_sha256": "aba01a375d44d4de303cf8ae9f78cb8dd7151813eceaae67c319799ad0736458",
+      "clean_sha256": "1ebb461866e518d1662a935563ff68aa4b515f6b3fc9482e1f2875cfdf984f2a",
+      "bytes": 3616,
+      "changed_at": "2026-12-11T23:39:06.576Z"
     },
     "images.md": {
       "url": "https://docs.typesafe.ai/images.md",
       "title": "Images",
       "description": "Send images in a System One request: in the state, inside a question's instructions, and as the criteria a question is judged against.",
-      "raw_sha256": "bfd4f8aa9f7af7548fffc1b8868b8ee54eb3ed23c9711e02595df624d663b6c1",
-      "clean_sha256": "40c206c81a978a59893e50f1760932236522f6444e6f66928c06a042a00bfcd0",
-      "bytes": 21186,
-      "changed_at": "2026-11-05T14:44:01.305Z"
+      "raw_sha256": "a6383680f5a1d9a0db6305a44816bb78882224d3150fde46e3d56c551f2fa536",
+      "clean_sha256": "1b170cbd5166f5fb4d1cfcdd0e9c2483798c173219d0ecc188aa54027f141d25",
+      "bytes": 21562,
+      "changed_at": "2026-12-11T23:39:06.497Z"
     },
     "integrations.md": {
       "url": "https://docs.typesafe.ai/integrations.md",
       "title": "Integrations",
       "description": "Use Jev from the agent frameworks you already build with.",
-      "raw_sha256": "3459503c180b3bb063a2b67ad6215eee7f661870471313d1393286bd9184df32",
-      "clean_sha256": "7c8ad8a50bf22001eecaca13218d3b2dc9778a6982170f0e906edc9df64bd2d0",
-      "bytes": 2512,
-      "changed_at": "2026-12-08T18:39:19.313Z"
+      "raw_sha256": "42c9b99b033e891ed8d303fd03c130e8bef39d470697010ed945875d37d6d6b7",
+      "clean_sha256": "43dabd7012087ea39ff40e1592271431c91cf0e82cacdcc0c92f5d803ed7582d",
+      "bytes": 3549,
+      "changed_at": "2026-12-11T23:39:06.558Z"
     },
     "introduction.md": {
       "url": "https://docs.typesafe.ai/introduction.md",
       "title": "Introduction",
       "description": "Jev is TypeSafe's flagship model and the first System One model. Send state and typed questions; get structured answers your code can use directly.",
-      "raw_sha256": "0dd45fba7d7f4f4baa2ec61b7b4a63ca78ad185f0de6b0937174f64e3682f215",
-      "clean_sha256": "8fc2f398cddeeee2c449349a69bfeb5a57a54faf12ee491d5e5c87fa9a32c5bf",
-      "bytes": 5101,
-      "changed_at": "2026-11-05T14:44:01.292Z"
+      "raw_sha256": "17cbe17dad90dfff1b0d59ccc6afab9adf28f0eca9483f0b792701e186a5034a",
+      "clean_sha256": "a19f62e0d9683fadd185cc92ef5dd8471ff49327afebd11fc5cbe571481bcd51",
+      "bytes": 5477,
+      "changed_at": "2026-12-11T23:39:06.480Z"
     },
     "introduction/coding-agents.md": {
       "url": "https://docs.typesafe.ai/introduction/coding-agents.md",
       "title": "Jev with coding agents",
       "description": "What Jev is (and isn't) when you're using a coding agent.",
-      "raw_sha256": "3b01cfdbf37fcb288bea2757dcf39581fbc3e03101476d8cb90af06f44f6c3e5",
-      "clean_sha256": "f79322abca103cf2ab4e90620995889f37402323d8cbfa373eb908b121be98a7",
-      "bytes": 4428,
-      "changed_at": "2026-11-04T14:39:00.918Z"
+      "raw_sha256": "412c9a972278f82aac2510ae5b23f347894ca87c2c0642ce9cecf5efd1ea6c9e",
+      "clean_sha256": "1603a4791f09ce3e5c0266a9f94b08e0ec5bb97793dc21ce8eeb43e554456f5f",
+      "bytes": 4804,
+      "changed_at": "2026-12-11T23:39:06.483Z"
     },
     "introduction/machine-learning-primer.md": {
       "url": "https://docs.typesafe.ai/introduction/machine-learning-primer.md",
       "title": "AI primer",
       "description": "Why TypeSafe trains decision models with calibrated probabilities instead of optimizing for generated text.",
-      "raw_sha256": "be68e3dc6edc940aeae1f154c55eaa12d9f495814e6f7f33a5df790b41f29f4e",
-      "clean_sha256": "36cd2a0b664a4b78d8848177ba8b7ddc23a7504d2de4c11081d0a717ed258fea",
-      "bytes": 4905,
-      "changed_at": "2026-11-04T14:39:00.934Z"
+      "raw_sha256": "084fb20f15dcca10ce365c31bbcc2abe89f26ccdd07827ea38e1e9ff094a3b56",
+      "clean_sha256": "75339ae8897bf46821f5276361047a5c93e2bd432b99bf78f908af897f7f69ba",
+      "bytes": 5281,
+      "changed_at": "2026-12-11T23:39:06.501Z"
     },
     "introduction/quickstart.md": {
       "url": "https://docs.typesafe.ai/introduction/quickstart.md",
       "title": "Quick start",
       "description": "Get up and running with Jev in 5 minutes.",
-      "raw_sha256": "9739f71a669ccf2b8966a436db65dd1be04221ab3ec9e308c7ef25da6bcdbff2",
-      "clean_sha256": "2796a2c1fee75eef292e7acfe02d3db58178d45b460fe90dffcf7114ad3f6e6e",
-      "bytes": 15469,
-      "changed_at": "2026-11-26T16:59:23.699Z"
+      "raw_sha256": "5d815c1f16d101f6ece76c2c738e3a35b63435afb70f11f2b0123e7ed2c1f498",
+      "clean_sha256": "da6c6bf3365362f7e6f083bd07b771c0b9aa71bf2166193fbdea89d08328fead",
+      "bytes": 15845,
+      "changed_at": "2026-12-11T23:39:06.482Z"
     },
     "legal.md": {
       "url": "https://docs.typesafe.ai/legal.md",
       "title": "Legal",
       "description": "Legal documents and policies for TypeSafe.",
-      "raw_sha256": "63060fe526d6d0151262d59fe653b1d5972d295466c44c382495ac12f7af1cd8",
-      "clean_sha256": "2f279f04c2d1b5927fd528f02ef9e611f5202de92125575710269aac10702772",
-      "bytes": 1202,
-      "changed_at": "2026-10-28T13:03:27.216Z"
+      "raw_sha256": "fd848dd9689c2c1e42515d10473486686e97ff44801f56a3f2ecf8ee251df14d",
+      "clean_sha256": "26b863ba510a81b8fe9bd442ec3535abd2a0ea9f79892ef9193b7b5d1c11e8d3",
+      "bytes": 1578,
+      "changed_at": "2026-12-11T23:39:06.579Z"
     },
     "model-jaggedness.md": {
       "url": "https://docs.typesafe.ai/model-jaggedness.md",
       "title": "Model jaggedness",
       "description": "Jev isn't perfect. Here are some jagged edges we are aware of. Many of these will be fixed in later versions.",
-      "raw_sha256": "346df70d89d593fa0a0bb65c35410d70cc8f163059e9f127267209fd95ad39ed",
-      "clean_sha256": "186bedbd7f993501f04c1a3adffaad744735e1e88d7217ae7a3166d7671b9290",
-      "bytes": 9536,
-      "changed_at": "2026-11-04T14:39:00.978Z"
+      "raw_sha256": "02e010174394ddd59a2ce0dde42daadb23ed46e1ca5a87b51e786485102393ae",
+      "clean_sha256": "810b83f1ecd08e0b0dc7eff10632caf83ce2ac3974f9d11e1a5ae27e4a505a84",
+      "bytes": 9912,
+      "changed_at": "2026-12-11T23:39:06.580Z"
     },
     "model-jaggedness/jev-1.13.md": {
       "url": "https://docs.typesafe.ai/model-jaggedness/jev-1.13.md",
@@ -528,55 +546,55 @@
       "url": "https://docs.typesafe.ai/models.md",
       "title": "Models",
       "description": "",
-      "raw_sha256": "fc7d72bc5dd2572db3d3eef7e3684f03ccae210c935def80df909f5de10a07bd",
-      "clean_sha256": "cdbb655d80725f616582bcac25f669c0f4e70dd1be03c5739377398e67816132",
-      "bytes": 8242,
-      "changed_at": "2026-12-03T07:36:40.280Z"
+      "raw_sha256": "a0b71b4d9069c6f2dd54589611b53f1c75378608ea573ecb6bde4ba6700398e5",
+      "clean_sha256": "2107829a20950ec94740b85f827a368c354dab8578b0ee25c5cfa15c23e26582",
+      "bytes": 8618,
+      "changed_at": "2026-12-11T23:39:06.578Z"
     },
     "patterns.md": {
       "url": "https://docs.typesafe.ai/patterns.md",
       "title": "Patterns",
       "description": "Architectural patterns for building systems with TypeSafe.",
-      "raw_sha256": "53b248a5d01f99acbc189837757eb59ed9cc144f4c71c892a84bd5dcc02a48ee",
-      "clean_sha256": "30c591e8cd7852f3b92737c1b7c1113813b71bf87bc9b951873328ddd92e5c2c",
-      "bytes": 3224,
-      "changed_at": "2026-11-04T14:39:00.935Z"
+      "raw_sha256": "a08c454b7f2d359b029ce647fb0832f1c6622d9a2e315bc753dcef21b9686856",
+      "clean_sha256": "c320e3e999b1b6d2bea62b5b38c246f0f5c4008373a44385a6ac754a03d12be4",
+      "bytes": 3600,
+      "changed_at": "2026-12-11T23:39:06.502Z"
     },
     "patterns/companion-noul.md": {
       "url": "https://docs.typesafe.ai/patterns/companion-noul.md",
       "title": "Companion Noul",
       "description": "Pair a Choice with a Noul that asks whether any option fits, so your code can tell when none does.",
-      "raw_sha256": "b8300f33fc499558950fbb3719095e6f88777b6fdd5318dac105c66efa58214b",
-      "clean_sha256": "32014ef2a87bafd2086da544fb2f47fdce6fb6aa4b747303c52d06139c9588f8",
-      "bytes": 7506,
-      "changed_at": "2026-11-04T14:39:00.937Z"
+      "raw_sha256": "38e1e00d1d700deea4967a3b9a2282df7d24ab5215bafd3558ad90066a7373b0",
+      "clean_sha256": "5c6f49426cb6d6d4ff0a3caf5a81505bff4800ca7b71caa03bfae5c0d2141d8a",
+      "bytes": 7882,
+      "changed_at": "2026-12-11T23:39:06.504Z"
     },
     "patterns/composite-scoring.md": {
       "url": "https://docs.typesafe.ai/patterns/composite-scoring.md",
       "title": "Composite scoring",
       "description": "Break a complex judgment into atomic scores, combine with weights you control in code.",
-      "raw_sha256": "cb79c491a0390f307c4f0320aafbdf6397e3ad299617f93d8ec02de3dae188fc",
-      "clean_sha256": "597a213c0f9dfa46ff38e2666e055434e6543ae2cbf7333b8ab9a560eb0614f1",
-      "bytes": 3379,
-      "changed_at": "2026-11-04T14:39:00.938Z"
+      "raw_sha256": "f0db28c2809a5fd4f373ea01d76bd6ae47c25c05d3eb704ac60078a30a1ab6e7",
+      "clean_sha256": "46f63db102b8cdb5b82b0f8bfd67e51c13a31d335da24fc5858e161547d9894e",
+      "bytes": 3755,
+      "changed_at": "2026-12-11T23:39:06.506Z"
     },
     "patterns/confidence-routing.md": {
       "url": "https://docs.typesafe.ai/patterns/confidence-routing.md",
       "title": "Routing by confidence",
       "description": "Use confidence as a second axis. The score tells you what; confidence tells you whether to act on it.",
-      "raw_sha256": "306f9aa152ee7db6f729b033d7a4b1d301efcd12f0e53c51a0f876723fb4b430",
-      "clean_sha256": "745aa33f5f571f5ca9d40c83e58b5ce6a26485a09eaa34f7207cfa319e8a962a",
-      "bytes": 6041,
-      "changed_at": "2026-11-04T14:39:00.937Z"
+      "raw_sha256": "40801fbe65125d87cc9f2b975601f63f8a2cab6122208dd7f0e4854447784631",
+      "clean_sha256": "929375dc619bdaebe36d1783c1a3e8e81e5389192be352e25578c6c841bd8e2c",
+      "bytes": 6417,
+      "changed_at": "2026-12-11T23:39:06.505Z"
     },
     "patterns/fan-out.md": {
       "url": "https://docs.typesafe.ai/patterns/fan-out.md",
       "title": "Speculative fan-out",
       "description": "Send many questions in a single request, including speculative ones, and let your code decide what's relevant.",
-      "raw_sha256": "9113aae0c8a1322cc40f279c8ebf5e4f8b11f589b8ab7dcfb8a73ed5341385da",
-      "clean_sha256": "42337fc9be795274e3c72f8b2d2adc8efa4e5f4fb929f30620789f000efe85a2",
-      "bytes": 4389,
-      "changed_at": "2026-11-04T14:39:00.935Z"
+      "raw_sha256": "0a33742778e0878a5fa6c0f29930d9fdb6e0a0d182c8d5f6cf8a04a74488fcc3",
+      "clean_sha256": "c941b68a361a0e85fa780976596ce4bd003298a1e1208339220799e6dd24ec2e",
+      "bytes": 4765,
+      "changed_at": "2026-12-11T23:39:06.503Z"
     },
     "patterns/intent-routing.md": {
       "url": "https://docs.typesafe.ai/patterns/intent-routing.md",
@@ -591,262 +609,262 @@
       "url": "https://docs.typesafe.ai/patterns/noul-screen.md",
       "title": "Screen with a Noul first",
       "description": "Ask one yes/no question first, and run the expensive step only when the answer is a clear yes.",
-      "raw_sha256": "b2e3ea24d9aeca3e5e47653666129d087e11759323b84a61726db5e936834488",
-      "clean_sha256": "2a3be740e39abdad0d5f8006ad66452672e9453e85adca4da75e77eb27aecc93",
-      "bytes": 6709,
-      "changed_at": "2026-11-04T14:39:00.936Z"
+      "raw_sha256": "4ab6ef9b82a431213a7c79cc3c8969ef694c8b6107c78530cded5de79b013763",
+      "clean_sha256": "d638b58b05f46d3a3207392873f4efd9a9851da11797b20dbe557622cf225e9d",
+      "bytes": 7085,
+      "changed_at": "2026-12-11T23:39:06.503Z"
     },
     "patterns/probability-routing.md": {
       "url": "https://docs.typesafe.ai/patterns/probability-routing.md",
       "title": "Routing by probability",
       "description": "Give riskier actions a higher probability threshold. The answer says what to do, and its probability says whether to do it.",
-      "raw_sha256": "51851a1d89444f60568348cf696c729047b972be3e853c272414c327c9d222e3",
-      "clean_sha256": "8ca8378b2d37f6426ed1c9a0ea91cf81abe50f7ae6f66d22400b60c4641374a4",
-      "bytes": 5348,
-      "changed_at": "2026-11-04T14:39:00.938Z"
+      "raw_sha256": "c0cdb992562e20dddd795cefd8436766b180eb8230e9e50656ceceaa82d417e7",
+      "clean_sha256": "e2cfa132ff1a0b8affc3f013a2067a19978f7102638007a8ed4fd5d2f36ba111",
+      "bytes": 5724,
+      "changed_at": "2026-12-11T23:39:06.505Z"
     },
     "primitives.md": {
       "url": "https://docs.typesafe.ai/primitives.md",
       "title": "Primitives (Questions)",
       "description": "The System One question types, the typed answers they return, how to choose between them, and how to ask several at once.",
-      "raw_sha256": "2e0d0a93270c33a31c32eb6df2988709c98e8ba1da9222c972c17b4e36d16a30",
-      "clean_sha256": "17bb0a6eb00487508101dc7e3807e0283309af74456acba6dde2e330d118421f",
-      "bytes": 16460,
-      "changed_at": "2026-11-24T17:52:34.134Z"
+      "raw_sha256": "c1ab53a8995340aab856d8dc853d4a87caad00e82be7c3d9bda06381c0a4f4f0",
+      "clean_sha256": "f6a759884ebc42034d7eb10360513f62d7f958d93b21d812d7d979e7174d741d",
+      "bytes": 16836,
+      "changed_at": "2026-12-11T23:39:06.489Z"
     },
     "primitives/advanced.md": {
       "url": "https://docs.typesafe.ai/primitives/advanced.md",
       "title": "Advanced: structure",
       "description": "Instructions, Choice options, Score levels, and Noul criteria all accept JSON structure.",
-      "raw_sha256": "cd7a2362af56a71501574cb0a1fbc56835923696ab19fe0fff581bfec4d3e9f8",
-      "clean_sha256": "cb2da5f5232bc0702c81b018d9b0a1e9ebce1cd65e31510b0c8928ee1950bd1a",
-      "bytes": 4522,
-      "changed_at": "2026-11-05T14:44:01.304Z"
+      "raw_sha256": "13210cf872e5dc43be34a6938406345a04b3b666f212168cde82ef6a1fc0681b",
+      "clean_sha256": "55362a918c48e92bb811a7b44f50defc519cac39a15132317b20aca9a050595c",
+      "bytes": 4898,
+      "changed_at": "2026-12-11T23:39:06.496Z"
     },
     "primitives/box.md": {
       "url": "https://docs.typesafe.ai/primitives/box.md",
       "title": "Box",
       "description": "A Box is a System One question type for finding where something is in an image. The answer is the four edges of a box around it, as fractions of the image's width and height.",
-      "raw_sha256": "1e7205e4c0a5fdac0d6aee67cce5b849448c55a8a5a17bf4a4ad14c4a1653fe6",
-      "clean_sha256": "41f6d7d57b0916bdf1b7c7c117ef4f1c2c7c963e5e690bab4e8a362bf5510871",
-      "bytes": 7442,
-      "changed_at": "2026-11-04T14:39:00.931Z"
+      "raw_sha256": "e7485ff6f3cc408b3a41f441de046d2cae0f446f380d070adbb4f5ddc9c2df18",
+      "clean_sha256": "d0c531dcc3bed7eaa52494b8ba6c87020b9626645e96bd13a89d4fd07f0e548f",
+      "bytes": 7818,
+      "changed_at": "2026-12-11T23:39:06.495Z"
     },
     "primitives/choice.md": {
       "url": "https://docs.typesafe.ai/primitives/choice.md",
       "title": "Choice",
       "description": "A Choice is a System One question type for selecting one option from a defined set. The answer includes the selected option, a probability for each option, and confidence.",
-      "raw_sha256": "bf6a70e89c2ff8e335fa51fa2a26b1fd9ba901da6a126b7933bfaeee19616ab7",
-      "clean_sha256": "c23da9c766605d142a6e807e27795ee9244e43b6f67fe1583fe5d2006bf42d3e",
-      "bytes": 15871,
-      "changed_at": "2026-11-24T17:52:34.135Z"
+      "raw_sha256": "56653f48f264d7e1353ce4c86b9fcd66ec7e96a206aa1d466df161eb80f517d0",
+      "clean_sha256": "f2aa6b0ae8e49dd2c815b8a986d2783cc1e4ce147c005f6aa847e39aeffa2db3",
+      "bytes": 16247,
+      "changed_at": "2026-12-11T23:39:06.490Z"
     },
     "primitives/noul.md": {
       "url": "https://docs.typesafe.ai/primitives/noul.md",
       "title": "Noul",
       "description": "A Noul question asks Jev to evaluate a yes/no question and return the probability that the answer is yes.",
-      "raw_sha256": "c413f26e14bf1a01452e58b793c3665a4853c64f0734581eb8973f487cd1960f",
-      "clean_sha256": "6b409fdafb2adafa944aaf44a5b3d6f927d0bd9b1244814e82dd7e2198bf3185",
-      "bytes": 16754,
-      "changed_at": "2026-11-24T17:52:34.138Z"
+      "raw_sha256": "3608e6c6c001f559880c134888b334e48747f9c4aa27029a7afe06067bebf038",
+      "clean_sha256": "191b926be4234d6b06833ada5f2ccd158bdd99ee1647ea2502a0656b224b5973",
+      "bytes": 17130,
+      "changed_at": "2026-12-11T23:39:06.495Z"
     },
     "primitives/score.md": {
       "url": "https://docs.typesafe.ai/primitives/score.md",
       "title": "Score",
       "description": "A Score is a System One question type for rating content against ordered, descriptive levels. The answer includes a score, a probability for each level, and confidence.",
-      "raw_sha256": "1ebc5e4763bd9a65da60467cac0b8d62ee00f0cbd8e858f8f541230e002a2e97",
-      "clean_sha256": "8938d21f833de3d1e97336a4f84b2bd06d856426a09931f9b02a16c16301525e",
-      "bytes": 20693,
-      "changed_at": "2026-11-24T17:52:34.137Z"
+      "raw_sha256": "a3bbb36c3d22c8dee8687d3e14e1d376ff3c342adab4630b5cc49b6dfcc0686c",
+      "clean_sha256": "69613cf598a5de0ce1adbb3e1a2081d56346da0bbeb15c6373d3a655f6659c2f",
+      "bytes": 21069,
+      "changed_at": "2026-12-11T23:39:06.493Z"
     },
     "sdk.md": {
       "url": "https://docs.typesafe.ai/sdk.md",
       "title": "Client SDKs",
       "description": "Install a TypeSafe client SDK and use typed questions and answers in your application.",
-      "raw_sha256": "de04dc0886a6cc939720efc0266b15fc574c286909d2883a08eab065e0486055",
-      "clean_sha256": "9e86790642415d56fbc4651023e5c4af44281f1bfbfe0e11be98086ba15df322",
-      "bytes": 982,
-      "changed_at": "2026-10-31T12:40:52.893Z"
+      "raw_sha256": "5fb5336933fe6f6320d536f815d85f2c68ff539adfa66d6f404f96aa383e2cf8",
+      "clean_sha256": "4bdeae5f9370d493c954e5985914116f79a219d25cf88c09b3404dda588d66fa",
+      "bytes": 1358,
+      "changed_at": "2026-12-11T23:39:06.584Z"
     },
     "sdk/javascript.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript.md",
       "title": "JavaScript SDK",
       "description": "",
-      "raw_sha256": "9d4220755e9130756fc3fde84d0464703a74418a628ab7fcf4524f7583ab469d",
-      "clean_sha256": "a01d8bfad8388814c504be5f15440d63c7ae4b56f721dfd059f9cd33ef59049d",
-      "bytes": 6872,
-      "changed_at": "2026-11-13T14:39:56.607Z"
+      "raw_sha256": "5ac86033d5b6a14a72cf560f30c82fb714e5ebcf20c04b3dc3d7c632b9664223",
+      "clean_sha256": "2616811fbfc5c1502c1c2bb70a0a78f73a2e3900a44c639c4ea59f6ebe015c22",
+      "bytes": 7248,
+      "changed_at": "2026-12-11T23:39:06.610Z"
     },
     "sdk/javascript/api.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api.md",
       "title": "API reference",
       "description": "",
-      "raw_sha256": "fab1929f7a52214bcbac9c016654252ff06368658ad4dbd0fad508d3050ea1a0",
-      "clean_sha256": "c729c6294b88a6703f5f18f6e7c286a63cfcf2a7b1e2cec7036736c07aa9019d",
-      "bytes": 5685,
-      "changed_at": "2026-10-24T11:09:30.167Z"
+      "raw_sha256": "e5546c074eb5a85b0b1476e946a71f3a34746757e28d4a8c396f1f183e00c00e",
+      "clean_sha256": "a670a9dad756ae25c1839e4c65e78b118cec5fa6f4fb609950aff771529e041c",
+      "bytes": 6061,
+      "changed_at": "2026-12-11T23:39:06.612Z"
     },
     "sdk/javascript/api/classes/APIConnectionError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/APIConnectionError.md",
       "title": "Class: APIConnectionError",
       "description": "",
-      "raw_sha256": "8612ee0dd0f71409e944cdd39b477b0c0ac5c8bbf1dc61c62491258414b0aead",
-      "clean_sha256": "d6fc138211a8571ca0ef4eee2ec25ff172ca7dd0eec494b5593f10ce7f07028f",
-      "bytes": 1069,
-      "changed_at": "2026-10-24T11:09:30.168Z"
+      "raw_sha256": "147de332473e4633cfcd0c839025a106a7d6bf6f6c6e93ebcbc201f8fc42ede4",
+      "clean_sha256": "c74617693ff50f9db15ed8b5abd4a277142b95e09bda7fa8a868d20080c8490d",
+      "bytes": 1445,
+      "changed_at": "2026-12-11T23:39:06.612Z"
     },
     "sdk/javascript/api/classes/APIError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/APIError.md",
       "title": "Class: APIError",
       "description": "",
-      "raw_sha256": "b548fa2da68f257b24379541229ba40fcd9fde687f2f262d1318dc6fa82f6144",
-      "clean_sha256": "561da3cac23f8ffa63475c49aae2cb5006db8235f258d1e6e4c5a72c872e4a32",
-      "bytes": 2392,
-      "changed_at": "2026-10-24T11:09:30.169Z"
+      "raw_sha256": "49029aec5a952c991211743ea2f2d244bc0e5e4a830a707d536ce1bf9097ed7a",
+      "clean_sha256": "4c02b5b06b37df407345ba2b35a67e0839532bc58e3249048cbdf49895e481c4",
+      "bytes": 2768,
+      "changed_at": "2026-12-11T23:39:06.613Z"
     },
     "sdk/javascript/api/classes/APIPromise.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/APIPromise.md",
       "title": "Class: APIPromise<T>",
       "description": "",
-      "raw_sha256": "f05b5606c7f4f1272f1fbb47169e953c6c28c4ad84824469fcab91ad14b1261b",
-      "clean_sha256": "acc82f70690660e7865d2984ac836e59247f09ffacf22e8f5fc9a9c88660e1dc",
-      "bytes": 3539,
-      "changed_at": "2026-10-24T11:09:30.170Z"
+      "raw_sha256": "48ed0200a4e8c386f62b0fd4eb72b7c2e0b3d1c1f840b87123430c051c30872b",
+      "clean_sha256": "6ee0c31c36025f3001a77557485f8cdaeae6b0aaf10a1ff3aca7e6fa458a23a0",
+      "bytes": 3915,
+      "changed_at": "2026-12-11T23:39:06.614Z"
     },
     "sdk/javascript/api/classes/APITimeoutError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/APITimeoutError.md",
       "title": "Class: APITimeoutError",
       "description": "",
-      "raw_sha256": "c9cee34b5e36dccefe8af77c806e45d2865e491fd22a9b92b6f04dc06764c3c8",
-      "clean_sha256": "2cc4efa0fed58cf82f366c9b5e47475dbc643e0054288474054da528363bb09e",
-      "bytes": 1074,
-      "changed_at": "2026-10-24T11:09:30.171Z"
+      "raw_sha256": "5980f0e274945aa5ec46fa4b34a281bb2bac1bafc05aff49f30e37872cb38d8e",
+      "clean_sha256": "f2ec1acfcc6f0f5448a7a44ed4db6d7a788111236c23b5d909e1ddcd755b9e0c",
+      "bytes": 1450,
+      "changed_at": "2026-12-11T23:39:06.615Z"
     },
     "sdk/javascript/api/classes/APIUserAbortError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/APIUserAbortError.md",
       "title": "Class: APIUserAbortError",
       "description": "",
-      "raw_sha256": "5a1c20d36ddab96a3a45848caa5dd275bdea3c90c2ab3ca9505175fa166ebf19",
-      "clean_sha256": "b303a64135ee131d0ee7ab8a2ed506aa01083e23dedab2d3eaf20f84a7d16307",
-      "bytes": 937,
-      "changed_at": "2026-10-24T11:09:30.171Z"
+      "raw_sha256": "0552a1205f4551c215255454b9e9fc669db1452fbc07520dceef09ef80d8a8fe",
+      "clean_sha256": "1e28c46f72df1e6e78c32fc43c9f04bd779f86bb72096e6e8165dbbe54f607c1",
+      "bytes": 1313,
+      "changed_at": "2026-12-11T23:39:06.615Z"
     },
     "sdk/javascript/api/classes/AuthenticationError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/AuthenticationError.md",
       "title": "Class: AuthenticationError",
       "description": "",
-      "raw_sha256": "59695b1e5a86816d9308b665113772b7da949fb8501ee2415e784b7a53408c6e",
-      "clean_sha256": "0a788ad2cf8d2810d21715ebef1076d112115fcc91a325ea729840c507601ac7",
-      "bytes": 2696,
-      "changed_at": "2026-10-24T11:09:30.172Z"
+      "raw_sha256": "ca4992a5227e30cf0078b636e8c58cea86972a4e5323ee52df45724f6622676c",
+      "clean_sha256": "f7e58ce63dd75108a12d7c95e8b36a01e17220d64c304e125f7c88e39af43baa",
+      "bytes": 3072,
+      "changed_at": "2026-12-11T23:39:06.616Z"
     },
     "sdk/javascript/api/classes/BadRequestError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/BadRequestError.md",
       "title": "Class: BadRequestError",
       "description": "",
-      "raw_sha256": "e4b57c0076978e052d964a1e1e827ff785b09ecc0310a4f249ed1667da496b75",
-      "clean_sha256": "136ad042f865418628774feb23696c1b8016ed25eefa3b5835be177e2c9fb01d",
-      "bytes": 2681,
-      "changed_at": "2026-10-24T11:09:30.173Z"
+      "raw_sha256": "8ff7c18c040bf6ca135aafe0b9b5172ef09ad2f23328a77846457cde54e7f129",
+      "clean_sha256": "d75685d04c0cd88346d3f39f202b3c3e3f98b62acd14daf9e4d8635dab29bd55",
+      "bytes": 3057,
+      "changed_at": "2026-12-11T23:39:06.617Z"
     },
     "sdk/javascript/api/classes/Image.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/Image.md",
       "title": "Class: Image",
       "description": "",
-      "raw_sha256": "5fc16be4f5f01c171befb614e79a17509961deb10b78ed1ecffa1a2d01963e6f",
-      "clean_sha256": "85dbbe9de1657bf736109721099d2dac1541dd924409b3e12cf5750b0c6427d5",
-      "bytes": 1655,
-      "changed_at": "2026-10-21T11:57:41.052Z"
+      "raw_sha256": "fb0897bcb0c101b29917a32e52f17ff7e83b3cf47180f1a53ead34ed8a463894",
+      "clean_sha256": "05586674f7ca5be5dc34ef03a385c6d5dad15286eff616cc292987c7ae48d6bb",
+      "bytes": 2031,
+      "changed_at": "2026-12-11T23:39:06.618Z"
     },
     "sdk/javascript/api/classes/InternalServerError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/InternalServerError.md",
       "title": "Class: InternalServerError",
       "description": "",
-      "raw_sha256": "50965ede3a5c0b7d982f1ad13caa90fd6d62b01cc2d0481e05703273c30e7a21",
-      "clean_sha256": "d958fac0e8bf5c0d58ef16e5b3015b86a1b42951a4f9a40d4674a649fcedf04c",
-      "bytes": 2714,
-      "changed_at": "2026-10-24T11:09:30.174Z"
+      "raw_sha256": "3870c446248dfdd3712e039246a21146de6a92ad1860540824e57322c891ae3f",
+      "clean_sha256": "6328c92f56ab53d679358bed9a7eeb8576040d7962225a82d662573317dc28eb",
+      "bytes": 3090,
+      "changed_at": "2026-12-11T23:39:06.619Z"
     },
     "sdk/javascript/api/classes/NotFoundError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/NotFoundError.md",
       "title": "Class: NotFoundError",
       "description": "",
-      "raw_sha256": "dece8f70664cb9c66717bff8f7ccd6342ff062b28967fbde2f13ac659ab482e1",
-      "clean_sha256": "4af438f0424c4df9bfdfc56e1cbd5a87fee1a8e1ba56ea3e180f9334d0751c0d",
-      "bytes": 2677,
-      "changed_at": "2026-10-24T11:09:30.175Z"
+      "raw_sha256": "9439a3eb84408395df8ffd477988a7b77dadccb3b0b58b5c69ee9418cae30a47",
+      "clean_sha256": "d2e59a6dbc1b46e62ed8821fe5dc041aad2a4110ffdd94e30dd1f9022b5b44bd",
+      "bytes": 3053,
+      "changed_at": "2026-12-11T23:39:06.619Z"
     },
     "sdk/javascript/api/classes/PermissionDeniedError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/PermissionDeniedError.md",
       "title": "Class: PermissionDeniedError",
       "description": "",
-      "raw_sha256": "dce39d44a732ed6d3464b6e4777a4410db926a80e7dd0940552af8c1c127ac14",
-      "clean_sha256": "8abc1be45df3d1e9d10e14ee58a9e6d53f9990347956cf528afc83ee0c33ccc1",
-      "bytes": 2699,
-      "changed_at": "2026-10-24T11:09:30.176Z"
+      "raw_sha256": "608849919700628f685e3e74ecce0ef8abdd88ea563183b17eb35ad28cc2f1b9",
+      "clean_sha256": "01222f80b4b840239bca4b1f4de2c43dfd050285296dbe92820850e1613ac46f",
+      "bytes": 3075,
+      "changed_at": "2026-12-11T23:39:06.620Z"
     },
     "sdk/javascript/api/classes/RateLimitError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/RateLimitError.md",
       "title": "Class: RateLimitError",
       "description": "",
-      "raw_sha256": "70c0975a84e4199a00642414ec341c87f83cf368466e1deb258042b075682233",
-      "clean_sha256": "fc0237338e9af4a03e68eda31a5dcbf9a2d48338a0aca0485868c47f6f9f222f",
-      "bytes": 2848,
-      "changed_at": "2026-10-24T11:09:30.177Z"
+      "raw_sha256": "190368d4520dc631731bd7ffdd4324a738ae314cf383e277e9876e28e881d111",
+      "clean_sha256": "8073a7fff2b9d5b53225adb134071a6b60b765df07bce6e78439084d23e51d4f",
+      "bytes": 3224,
+      "changed_at": "2026-12-11T23:39:06.621Z"
     },
     "sdk/javascript/api/classes/TypeSafeClient.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/TypeSafeClient.md",
       "title": "Class: TypeSafeClient",
       "description": "",
-      "raw_sha256": "bd7b2ba0fd1cd1974f1a6938ff8a87126c874d8a981afb7da64c2ae0d9fd26ab",
-      "clean_sha256": "03c819974f665a862998068f5945851f008dbc0e2326d88c02903c0436f98341",
-      "bytes": 4036,
-      "changed_at": "2026-10-24T11:09:30.178Z"
+      "raw_sha256": "24ca8f3d8f36348254d82cc8b88fb6281fed7739989501f2783a83d2c08074fc",
+      "clean_sha256": "d7ada606cd5f9dff08244ba7615dc021c2760b7cec2fe372086aa8eab8e66b26",
+      "bytes": 4412,
+      "changed_at": "2026-12-11T23:39:06.622Z"
     },
     "sdk/javascript/api/classes/TypeSafeError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/TypeSafeError.md",
       "title": "Class: TypeSafeError",
       "description": "",
-      "raw_sha256": "bd5e606a7deb8bb42ca1466843415875b92126571a92cffc00d7739dcdf9e1bb",
-      "clean_sha256": "aaa600e7df8fc768d3a13698035fc361cfaf46e5963b69ac8ca9023011d0666b",
-      "bytes": 926,
-      "changed_at": "2026-10-24T11:09:30.179Z"
+      "raw_sha256": "844778c37344f9ecf6e6be24a0ea78fbd415e7be092adb453aaef97818cce949",
+      "clean_sha256": "e52b64e774de8747dd245eb6a62d000b2c5d82932e4fcda1142e27fd259547a9",
+      "bytes": 1302,
+      "changed_at": "2026-12-11T23:39:06.622Z"
     },
     "sdk/javascript/api/classes/UnprocessableEntityError.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/classes/UnprocessableEntityError.md",
       "title": "Class: UnprocessableEntityError",
       "description": "",
-      "raw_sha256": "b4f00c05621f5e0f460332816c956a1a59ad465cff057551b576d91afd7664a8",
-      "clean_sha256": "30c344387e656500fa49c65b80d2448042ac3d9ac00b60ff55ced5f56e5b7d9a",
-      "bytes": 2720,
-      "changed_at": "2026-10-24T11:09:30.180Z"
+      "raw_sha256": "16d2845731f7e2de9a5cc07dd58a9f23e2a1132fb606495e0ab567b9a1cd29c9",
+      "clean_sha256": "35429585505f4e3a85a3f0222599c3c713e43fe503304fa618e77eb216a5e822",
+      "bytes": 3096,
+      "changed_at": "2026-12-11T23:39:06.623Z"
     },
     "sdk/javascript/api/functions/box.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/functions/box.md",
       "title": "Function: box()",
       "description": "",
-      "raw_sha256": "0057a2ae14d2a4eaa6d5e7062c3c83a93ddab7f90ac9da36e5159ba648013f3a",
-      "clean_sha256": "46d596629abb8bc47360e0ae82fe3375172a91f11ccce6dac3a7b8d5f30a8b75",
-      "bytes": 1063,
-      "changed_at": "2026-10-24T11:09:30.196Z"
+      "raw_sha256": "8f69eb6529b93bf6bbae422258106cedf15005de93a7aa7608a251c3c5b7d287",
+      "clean_sha256": "e1d660872791b03c7b5e8860fbc08a94be53668c4cbe6913a54170b04a850181",
+      "bytes": 1439,
+      "changed_at": "2026-12-11T23:39:06.648Z"
     },
     "sdk/javascript/api/functions/choice.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/functions/choice.md",
       "title": "Function: choice()",
       "description": "",
-      "raw_sha256": "392a54b35ed1e32ceb5037312ec44f00a8ab8680778f266fcd82ec0c79f6144d",
-      "clean_sha256": "82a69b7af00183e6014233468e05ef55948c607fbe8c22b12020809361cc3c3d",
-      "bytes": 962,
-      "changed_at": "2026-10-24T11:09:30.197Z"
+      "raw_sha256": "7c38ad29d4f5c40fe3984422ce856dc3da23e027bbca1dfea8b3e1665f966fa6",
+      "clean_sha256": "7a1a0d20784354ea15fc4a3ff1d6a99efa5983ac7036103e86674bc98df4cf30",
+      "bytes": 1338,
+      "changed_at": "2026-12-11T23:39:06.649Z"
     },
     "sdk/javascript/api/functions/image.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/functions/image.md",
       "title": "Function: image()",
       "description": "",
-      "raw_sha256": "959bf509e5197808554807d066b2cc05cebc49b2f8ddfb2a34877671b512333e",
-      "clean_sha256": "0f1b0a79fc9cc9d733978c308e9fc9cf5f6d490550c91fbc6fed8a75a2ba4ac8",
-      "bytes": 1438,
-      "changed_at": "2026-10-24T11:09:30.198Z"
+      "raw_sha256": "28f19a0351fbe21d009cbfeb86920501ec64f8f2a400ed6f87b008a720d4ce8c",
+      "clean_sha256": "4843345da6e9781a7537da32f5f51a0ab3cc50e3620ff665a8a0480f18362757",
+      "bytes": 1814,
+      "changed_at": "2026-12-11T23:39:06.650Z"
     },
     "sdk/javascript/api/functions/noul.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/functions/noul.md",
@@ -870,145 +888,145 @@
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/BoxCoordinates.md",
       "title": "Interface: BoxCoordinates",
       "description": "",
-      "raw_sha256": "0b4f84c4681c659212c56ef4dfc68bdb0cd5c928dd9619d5a6a5415f2cec23aa",
-      "clean_sha256": "dc3d3a1fb729f4bb490afa6108a80a31f67cd8071c70855f8a8dbfabf436bc84",
-      "bytes": 977,
-      "changed_at": "2026-10-21T11:57:41.058Z"
+      "raw_sha256": "54bf988f91d1f25ffb7f17a469df281eab18f391f4d8bbd1dfc382696176d8fc",
+      "clean_sha256": "f9ac9e3913a81ee7b422156bb2a08dc633425c7376ad92bddc60d4cfcb34103c",
+      "bytes": 1353,
+      "changed_at": "2026-12-11T23:39:06.624Z"
     },
     "sdk/javascript/api/interfaces/BoxQuestion.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/BoxQuestion.md",
       "title": "Interface: BoxQuestion",
       "description": "",
-      "raw_sha256": "698a0ce3b7a7143fe950437be33ee315b47fea80c8d30cc7277cea322217664d",
-      "clean_sha256": "93a25f31469f92578377f0c7b117cfc5f4a6c9d0a25ec0070755d87bfd4cfab4",
-      "bytes": 626,
-      "changed_at": "2026-10-21T11:57:41.059Z"
+      "raw_sha256": "038c9e9243fa3085f588772a1ab38c7e46717c81b2d16109e386b7a34f7ce11d",
+      "clean_sha256": "fc8e70cc3c898bf62aa748f503d59eefb5fd7943e03d7a986142810f5eedace9",
+      "bytes": 1002,
+      "changed_at": "2026-12-11T23:39:06.624Z"
     },
     "sdk/javascript/api/interfaces/BoxResponse.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/BoxResponse.md",
       "title": "Interface: BoxResponse",
       "description": "",
-      "raw_sha256": "d770a3dffc086ec62931034e51fab007691bf4e37e6e84e2864ac5902f2a5769",
-      "clean_sha256": "c605b0cdd0ca52ef864b86e22e72448b08158f533fabd386be1681911e39df59",
-      "bytes": 703,
-      "changed_at": "2026-10-21T11:57:41.060Z"
+      "raw_sha256": "daa9662cb5b09591777bbdc5691e0b87872861656719defd4a0418af35f710ce",
+      "clean_sha256": "72523a30354c81b8f88a41ecfd5425e4a63e49c6ddb3c0b8c920b5847ba8b00a",
+      "bytes": 1079,
+      "changed_at": "2026-12-11T23:39:06.625Z"
     },
     "sdk/javascript/api/interfaces/ChoiceQuestion.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/ChoiceQuestion.md",
       "title": "Interface: ChoiceQuestion<T>",
       "description": "",
-      "raw_sha256": "8eb6af4c47a5150775d7e249ddc8f073e9ea9cd12d8198c129758b3af26ad83e",
-      "clean_sha256": "4d298e0cb320f05b76f7e514bbbd7283ebebbdd2d1a80ecdc84df8c81aeec06d",
-      "bytes": 952,
-      "changed_at": "2026-10-24T11:09:30.181Z"
+      "raw_sha256": "e304ca4526cc84503e0b5a546548b3d9a6bd1c9cbf0fb8d75f45b65f75e51ea5",
+      "clean_sha256": "cc60712b9f97e76884ad73e17d212154f3c34582d12033f43e0986732158d0a7",
+      "bytes": 1328,
+      "changed_at": "2026-12-11T23:39:06.626Z"
     },
     "sdk/javascript/api/interfaces/ChoiceResponse.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/ChoiceResponse.md",
       "title": "Interface: ChoiceResponse<T>",
       "description": "",
-      "raw_sha256": "48e45ae2aba038ae58abfde5dc8100b15d608f2cdefab053c829cf656b93d48e",
-      "clean_sha256": "c238461fa0701174603288b222cab8d83a8027ecdf1b915e4ccd7de61c3300ac",
-      "bytes": 1042,
-      "changed_at": "2026-10-24T11:09:30.182Z"
+      "raw_sha256": "8c658bc6bfdcf851008474c185a10af868663b301f3ad6a78a5817fca83f2a5a",
+      "clean_sha256": "07930331c536645a48a58311cdbbcf337fdeea2475f8bde9502662b862fd5112",
+      "bytes": 1418,
+      "changed_at": "2026-12-11T23:39:06.626Z"
     },
     "sdk/javascript/api/interfaces/Logger.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/Logger.md",
       "title": "Interface: Logger",
       "description": "",
-      "raw_sha256": "558eeb22c883984bddd8ab1c2ef659e0e008afd584f857e72ff2108d2902968a",
-      "clean_sha256": "5d63ff7656ba4ac24dd0fa7dc8025814a8e3fa5ef972e56fa37921151b21f23b",
-      "bytes": 1062,
-      "changed_at": "2026-10-21T11:57:41.062Z"
+      "raw_sha256": "21dd7209b1f4e8184efd1d60cea61af46fee2e55b6b3582d7bf24d2fbf35846c",
+      "clean_sha256": "300e798a9ffb9aff9c941f73220ff17d363d61fa4a8bf864c188081610168903",
+      "bytes": 1438,
+      "changed_at": "2026-12-11T23:39:06.627Z"
     },
     "sdk/javascript/api/interfaces/ModelCard.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/ModelCard.md",
       "title": "Interface: ModelCard",
       "description": "",
-      "raw_sha256": "998e445327f895b7a8d9017cd8fbc268034248ddaf7cfea85dde90e62422b3b1",
-      "clean_sha256": "8903c69cb125beefcc8d973ecc188c9f051cd682c3bd7a6d3cb608d0036bd7d1",
-      "bytes": 576,
-      "changed_at": "2026-10-21T11:57:41.062Z"
+      "raw_sha256": "7424608866166267daf9133e10e91462d6fad89b1abf70746d35777b7ae09493",
+      "clean_sha256": "fb2cacdb6949b382f8f06afaa93aae10786e3d17931e5e429cb6f04dbb28f466",
+      "bytes": 952,
+      "changed_at": "2026-12-11T23:39:06.627Z"
     },
     "sdk/javascript/api/interfaces/Models.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/Models.md",
       "title": "Interface: Models",
       "description": "",
-      "raw_sha256": "36fb7bede81d708598f9ba4e766ab253014c97c5304649205a30830850cf0812",
-      "clean_sha256": "2d9baa158d03ddb692196a1016289c5502b854997c91fac0a5110a23eea328b9",
-      "bytes": 790,
-      "changed_at": "2026-10-24T11:09:30.183Z"
+      "raw_sha256": "261095b4c0f7dc4c1613411019edd78b7d771a1dbb81aac2d3fbf82b2dd399db",
+      "clean_sha256": "80408630f969c08335192dde02810fc6f8abdb087239f251f91c5fb24ac7c35a",
+      "bytes": 1166,
+      "changed_at": "2026-12-11T23:39:06.628Z"
     },
     "sdk/javascript/api/interfaces/NoulQuestion.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/NoulQuestion.md",
       "title": "Interface: NoulQuestion",
       "description": "",
-      "raw_sha256": "c46885c18a34c0b48e941da22b9fa5878ffdde30a6c0be50e7b16e242dfebbd7",
-      "clean_sha256": "869fdd31eaa6b2a9e6783c35c6128af5f89ea765f6ad1e6a0a336cd807b193e7",
-      "bytes": 1178,
-      "changed_at": "2026-10-21T11:57:41.064Z"
+      "raw_sha256": "5084c51ec4187bec686cb27fae08c2b11584b032207b1244f9c0ed4525b42da8",
+      "clean_sha256": "f0361bd5d4dbe9bd5b743f3287a702f6a01320fd0732d072d0c85970b197b113",
+      "bytes": 1554,
+      "changed_at": "2026-12-11T23:39:06.628Z"
     },
     "sdk/javascript/api/interfaces/NoulResponse.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/NoulResponse.md",
       "title": "Interface: NoulResponse",
       "description": "",
-      "raw_sha256": "4b0cabfd6ed4b3d60279d20b036636e3bf82986adf479a87cb8a12706697dc0a",
-      "clean_sha256": "3d5ccbb51346e47b2c0ddaf63e20b5a07e2d883975eca4378cbb1c0fdbb18b96",
-      "bytes": 518,
-      "changed_at": "2026-10-21T11:57:41.064Z"
+      "raw_sha256": "10ad848346d120e2d57c328de48822a30c66fa17d81651c723a2711535b5bcac",
+      "clean_sha256": "ec74ae4883b3ea44355d87e7f09f9ed2666a16d8c5118027b781506249299377",
+      "bytes": 894,
+      "changed_at": "2026-12-11T23:39:06.629Z"
     },
     "sdk/javascript/api/interfaces/Questions.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/Questions.md",
       "title": "Interface: Questions",
       "description": "",
-      "raw_sha256": "508f221b34597ac915ae94cabfe6daa829156142fcee2b20b5c9e07c47cd0512",
-      "clean_sha256": "f18da5c343e43c4dba70adc862cbd9d4c1e2de4f03474aabb7655d9da3a3c77a",
-      "bytes": 440,
-      "changed_at": "2026-10-02T12:43:50.552Z"
+      "raw_sha256": "0eac50e01e4ef4d5e122eef9dfd48e401cd85ca35db58c1f7164d9ff3e956de2",
+      "clean_sha256": "3a3ae04edb69e87440552bf2b641a2e861e3f7134f346361ec3b51664bec343e",
+      "bytes": 816,
+      "changed_at": "2026-12-11T23:39:06.630Z"
     },
     "sdk/javascript/api/interfaces/RequestOptions.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/RequestOptions.md",
       "title": "Interface: RequestOptions",
       "description": "",
-      "raw_sha256": "9aaabc0e481ecd41e43aff113c6ef9bf938a0e2534b51299f9cd0a6f8c25746a",
-      "clean_sha256": "1bce42587bd5fab8d2ec2ba6e84b39c7c769519f9a6d95ceb4e55d67fc6a4209",
-      "bytes": 939,
-      "changed_at": "2026-10-21T11:57:41.065Z"
+      "raw_sha256": "73f15ed7b4ee30f7bdeccd9c63bfd80d3e1593e85dc02a77cf7f5fc4bb5c12f6",
+      "clean_sha256": "d05b0e5176503095b3ddf149cc48435d2f7b20075f7c84911f2ad4560d40e2de",
+      "bytes": 1315,
+      "changed_at": "2026-12-11T23:39:06.630Z"
     },
     "sdk/javascript/api/interfaces/RetryPolicy.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/RetryPolicy.md",
       "title": "Interface: RetryPolicy",
       "description": "",
-      "raw_sha256": "bdbf0755c6f5820cc2952270e1030c7c51f4f7e348c589cafdcea95fbc7efca7",
-      "clean_sha256": "218e8e4b8e08007050880002821c5b2171f8ce73feb7e1934048f2124285168c",
-      "bytes": 1865,
-      "changed_at": "2026-10-21T11:57:41.066Z"
+      "raw_sha256": "1b726454cbcb20a76b04cd76713f7a737a36a6931b0c7a659b1dce8bca0595d3",
+      "clean_sha256": "c9a3d4832ee63a4103d9b61772bc45d053ca398f9b98f125aa495168ea688e24",
+      "bytes": 2241,
+      "changed_at": "2026-12-11T23:39:06.631Z"
     },
     "sdk/javascript/api/interfaces/ScoreQuestion.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/ScoreQuestion.md",
       "title": "Interface: ScoreQuestion<T>",
       "description": "",
-      "raw_sha256": "7cc66638f033a02c5a6ca21e6ab2861fe15d6dcb6895b48d7f638038b056655e",
-      "clean_sha256": "9695bf5711e8432cf3c9ae217e60633911ef3a7066408052d17b739184864dc1",
-      "bytes": 919,
-      "changed_at": "2026-10-24T11:09:30.185Z"
+      "raw_sha256": "2ac9aa37599a8dcf41f61fb19e482f081b5ab54f90378c19acf1d6c7eff5cd35",
+      "clean_sha256": "a6488af6a955a8923f3e2cd6edfea105dfe5e9d498d2639ef834ac210aa21eba",
+      "bytes": 1295,
+      "changed_at": "2026-12-11T23:39:06.632Z"
     },
     "sdk/javascript/api/interfaces/ScoreResponse.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/ScoreResponse.md",
       "title": "Interface: ScoreResponse<T>",
       "description": "",
-      "raw_sha256": "a8176fcfdaf33a944a4eb3f7ac8c9da96b96310cf91dd59a0f988148c3e3e4b8",
-      "clean_sha256": "26571a6d3b8543ec0d705097cf1600f1e59b5073af135140d76982f9fccf1e49",
-      "bytes": 1177,
-      "changed_at": "2026-10-24T11:09:30.186Z"
+      "raw_sha256": "8e9d62467b0d76209433651e0a8ab6074518b5453d966df89a47d33c99d478f5",
+      "clean_sha256": "22460d847ea5eba7ca6a6c5388da97996a0645aaff7f1622a8de32201ea8ab58",
+      "bytes": 1553,
+      "changed_at": "2026-12-11T23:39:06.632Z"
     },
     "sdk/javascript/api/interfaces/SystemOneRequest.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/SystemOneRequest.md",
       "title": "Interface: SystemOneRequest<Q>",
       "description": "",
-      "raw_sha256": "04947227f5774ca39749819f840c346db48275e4e31e14c005dd2c31301775a5",
-      "clean_sha256": "2490b1da6f4b390908ffa9b561fac6dce3817c16009f4dfa8c5d3f80251232f4",
-      "bytes": 1570,
-      "changed_at": "2026-10-24T11:09:30.187Z"
+      "raw_sha256": "f4c773c3fd754161e1504781edf1102a1f616713cb68da03d765a13f42b298f4",
+      "clean_sha256": "04aeb9a13b83a0fe5e518db24d8a4092b3d2eb0beccfda75a76a1a41e0f6ecff",
+      "bytes": 1946,
+      "changed_at": "2026-12-11T23:39:06.633Z"
     },
     "sdk/javascript/api/interfaces/SystemOneRequestPayload.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/SystemOneRequestPayload.md",
@@ -1023,361 +1041,361 @@
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/SystemOneResult.md",
       "title": "Interface: SystemOneResult<Q>",
       "description": "",
-      "raw_sha256": "45e5e6126c0ca41a09d50403976bb1ec8990e084f6fd8c00e0cd3fdcc0f9a63a",
-      "clean_sha256": "c36c7ef4c2090c1e242eb44a171f176e1d720e4aefa8e6264e36001cd16a31c8",
-      "bytes": 897,
-      "changed_at": "2026-10-24T11:09:30.187Z"
+      "raw_sha256": "6015b7a6a587763fbc1b283b5635f01f0f95f159e4b8acb1c9a177257f576d9a",
+      "clean_sha256": "36ac972a2db2e08a3eb982e36690ef48a3c353eac17a9c2dd55e0baf46a12928",
+      "bytes": 1273,
+      "changed_at": "2026-12-11T23:39:06.633Z"
     },
     "sdk/javascript/api/interfaces/TextWithAssets.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/TextWithAssets.md",
       "title": "Interface: TextWithAssets",
       "description": "",
-      "raw_sha256": "65f373e3e8e831571b7d346fabcbfa0dab476d6e88a054bec57e33aaf642668e",
-      "clean_sha256": "13b8f0f9c85cc7e20094e35e24506aed636e94f402539d275f462801deecc7b4",
-      "bytes": 950,
-      "changed_at": "2026-10-21T11:57:41.070Z"
+      "raw_sha256": "d5e92faa59bcf9ff7f1aea5b3d7503454b50b892e095be1936d854a564d7c468",
+      "clean_sha256": "aa258709f0f33d5bdc920413744e29cb7645037b6aac4858b757b64b08e67c21",
+      "bytes": 1326,
+      "changed_at": "2026-12-11T23:39:06.634Z"
     },
     "sdk/javascript/api/interfaces/TypeSafeClientConfig.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/TypeSafeClientConfig.md",
       "title": "Interface: TypeSafeClientConfig",
       "description": "",
-      "raw_sha256": "b7c95829c8b9747861b1249b5aeea7600e8fff728cd01b4a962750f67028586f",
-      "clean_sha256": "05d1e343a2a3d2f0992b42d83bde9f4b7439ba88e90f8e192c7e80930b3cf69d",
-      "bytes": 2435,
-      "changed_at": "2026-10-21T11:57:41.071Z"
+      "raw_sha256": "359ce446ef941de47e48a0a2166c10a53b06dff223c1a264081ea8df146f60f3",
+      "clean_sha256": "4a7d2cea4cf2a9b53d481886911ff7f15dd3be440ec512d3d1dc52cfeeedbba9",
+      "bytes": 2811,
+      "changed_at": "2026-12-11T23:39:06.635Z"
     },
     "sdk/javascript/api/interfaces/Usage.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/Usage.md",
       "title": "Interface: Usage",
       "description": "",
-      "raw_sha256": "75116c3852ec2e4ecfba817813b4e70a44cdaea78dd591e581b6fc0ca7de996e",
-      "clean_sha256": "3a808289abf7dfd78bc494682475c7be30ab321995042e16dcc50cd11bdf5ae4",
-      "bytes": 668,
-      "changed_at": "2026-10-21T11:57:41.071Z"
+      "raw_sha256": "f0d2880356ac4349a9018b5177eeb00745cac1c541708a5b83871d54ad7f9a03",
+      "clean_sha256": "2d61e0792aec9990d0b7530035f62058d4feeb0674d7c7b6b5241925a78fdd68",
+      "bytes": 1044,
+      "changed_at": "2026-12-11T23:39:06.635Z"
     },
     "sdk/javascript/api/interfaces/WithResponse.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/interfaces/WithResponse.md",
       "title": "Interface: WithResponse<T>",
       "description": "",
-      "raw_sha256": "5888d3dc1c9c875775e5640f59c67845bc38341d5bf6c03fa431be2d44dd89d3",
-      "clean_sha256": "34ed3f27c191e9a3a5bb68e2e1d2019d124abf723ba714c0be8841875754dba5",
-      "bytes": 753,
-      "changed_at": "2026-10-21T11:57:41.072Z"
+      "raw_sha256": "8f3e14beabeb579acb3c5eebdf18da47de6fcf63e65777ae3f7523bee8fcd9de",
+      "clean_sha256": "9a8c6b344d60c1c0570604190a240b94160e41fcb072c3cbfffde13b2be48093",
+      "bytes": 1129,
+      "changed_at": "2026-12-11T23:39:06.636Z"
     },
     "sdk/javascript/api/type-aliases/Asset.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/Asset.md",
       "title": "Type Alias: Asset",
       "description": "",
-      "raw_sha256": "766723d162531aa3679ee754dfb6de89752e92bae551dd36b036573bb6177e10",
-      "clean_sha256": "974ea3139ec17f1947d379f92ec71f1ba0f9a4391ab213a8ee9217c9fdcfd91d",
-      "bytes": 405,
-      "changed_at": "2026-10-15T11:36:48.696Z"
+      "raw_sha256": "16d0db44e830cde0bae30bb2fc96e878bcf5842ec103b455ffe9d50b22f51319",
+      "clean_sha256": "34abfa40fc418b82de82d4972575419615de0adc6a125cb278a31db4f29303d7",
+      "bytes": 781,
+      "changed_at": "2026-12-11T23:39:06.636Z"
     },
     "sdk/javascript/api/type-aliases/ChoiceCriteria.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ChoiceCriteria.md",
       "title": "Type Alias: ChoiceCriteria",
       "description": "",
-      "raw_sha256": "a511eba6b5666eee2323e476bb126e868d498d0d486c743a06143c3642dae74d",
-      "clean_sha256": "afef0f48d895e34f8a93d641fb018855168baa6de54f770d2e2f4f7f6de404c1",
-      "bytes": 512,
-      "changed_at": "2026-10-02T12:43:50.558Z"
+      "raw_sha256": "c6b8be6b095c9cd277c78f33698a8cb1695777a34fb41ef013564e02a66c3f8a",
+      "clean_sha256": "5bafc087ef82075a093cf8bad51b7fcbf93b5fde5bd5b4d599827c3222d70f6d",
+      "bytes": 888,
+      "changed_at": "2026-12-11T23:39:06.637Z"
     },
     "sdk/javascript/api/type-aliases/Compression.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/Compression.md",
       "title": "Type Alias: Compression",
       "description": "",
-      "raw_sha256": "73bf0ef0266ed4b23c242ef0b5cbf805bfa3a94e7dcae5186ccce1d37510e325",
-      "clean_sha256": "0fd2aa22e5e6fb5acce6d4fac90712f0bea5d9fd330888dcc7c85f0b37bfe0a2",
-      "bytes": 454,
-      "changed_at": "2026-10-15T11:36:48.696Z"
+      "raw_sha256": "f402ebfe88649c4eb65e43ff69fb70d28b9d1ad4d42c1830e6ebb14227b92fa4",
+      "clean_sha256": "cb1a6400ed209964693e9cb28745ff937550e0b9203296cc4c50ec2a63a91fd2",
+      "bytes": 830,
+      "changed_at": "2026-12-11T23:39:06.637Z"
     },
     "sdk/javascript/api/type-aliases/ContentValue.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ContentValue.md",
       "title": "Type Alias: ContentValue",
       "description": "",
-      "raw_sha256": "4a817169dbeaff7b495fe22d7dc43f4b51c7185345348e2ee54ee491dba23ce3",
-      "clean_sha256": "c52db3a0e04847f49fa98b2d527a8e1696865ddae656dd12e1b39e70b84e8000",
-      "bytes": 609,
-      "changed_at": "2026-10-15T11:36:48.697Z"
+      "raw_sha256": "c2bfcae90a730a6677c68db95b889a274903d36b7e0f598b7cc4607c275145c0",
+      "clean_sha256": "560cbce49f6884e68900c09206c95a9a87505c2a5823708a46007abbb820612e",
+      "bytes": 985,
+      "changed_at": "2026-12-11T23:39:06.638Z"
     },
     "sdk/javascript/api/type-aliases/Description.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/Description.md",
       "title": "Type Alias: Description",
       "description": "",
-      "raw_sha256": "92052bd2c7a1bdcd0e837c5942f506800d4e7ebc61c798a3f6199eab7e9d4910",
-      "clean_sha256": "be87bfbde14879078051e34a2ab853cf300f287a1c668c68c3e280515c8b4eab",
-      "bytes": 435,
-      "changed_at": "2026-10-02T12:43:50.558Z"
+      "raw_sha256": "90d4df373d200dd1b597528e0a46d28e0014150b6393281d770faff3e7a5f49b",
+      "clean_sha256": "e1359c4e8f83b36ba702252a4deab48b46bc8aff599a3a1bc70b97b4105307da",
+      "bytes": 811,
+      "changed_at": "2026-12-11T23:39:06.638Z"
     },
     "sdk/javascript/api/type-aliases/EntryType.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/EntryType.md",
       "title": "Type Alias: EntryType",
       "description": "",
-      "raw_sha256": "2dea7fa515d8234f93d8b2e5a64c618c9ab969d93b8acdd9a204fa8e3b09e7c0",
-      "clean_sha256": "c30d54cd1aa1d8288dbe2a24d9ad755258d5676c5f451c5402d87963f50178d0",
-      "bytes": 653,
-      "changed_at": "2026-10-15T11:36:48.697Z"
+      "raw_sha256": "8f0013579386ab2a38f226b68f5dd41bf4c00369cf4ef020369f51c52bdfea31",
+      "clean_sha256": "944dcc55bedbb3810fa2958470fa5a57c0903a3884e6fb6f762dfba8e0b2079d",
+      "bytes": 1029,
+      "changed_at": "2026-12-11T23:39:06.639Z"
     },
     "sdk/javascript/api/type-aliases/EnvVar.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/EnvVar.md",
       "title": "Type Alias: EnvVar",
       "description": "",
-      "raw_sha256": "2c979f608bbbd3223980fe5e705dd154515caf5de40cfc66956503de4a0787fb",
-      "clean_sha256": "907deb8e50e4d03d5105e436bf51472b8150fd577507e3db7097a73789e5595a",
-      "bytes": 381,
-      "changed_at": "2026-10-02T12:43:50.559Z"
+      "raw_sha256": "542324a68cf81b4a7ffbab12465f697f4adab5e508dd9ae0fc856193c2aadec5",
+      "clean_sha256": "32d52a2579a95174342009b0814005425a91263ef13e5c8c461d2539b5a04be0",
+      "bytes": 757,
+      "changed_at": "2026-12-11T23:39:06.639Z"
     },
     "sdk/javascript/api/type-aliases/Fetch.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/Fetch.md",
       "title": "Type Alias: Fetch",
       "description": "",
-      "raw_sha256": "fa9814843bb1c0515d536cb494f866fff7621a5c4713335bd3c0291e0e374ac8",
-      "clean_sha256": "ccadbcacab32c9ce5b5140d5a44b22dd491f437aeb66bb904922bd4bd79bc389",
-      "bytes": 547,
-      "changed_at": "2026-10-02T12:43:50.559Z"
+      "raw_sha256": "4e89257280b9e5898a5a8574c0fb960a4410baa4cb0ca9fa7d11655a6b9ee29c",
+      "clean_sha256": "387976fa5544912fdf77ece98e7d88bda780c9bcb257b3cb18bdab743f20835a",
+      "bytes": 923,
+      "changed_at": "2026-12-11T23:39:06.640Z"
     },
     "sdk/javascript/api/type-aliases/JsonValue.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/JsonValue.md",
       "title": "Type Alias: JsonValue",
       "description": "",
-      "raw_sha256": "d8c50dd0f6e64e149ef77c4f6ec84f646e705175a4a8fa7636b5d36c375b0d66",
-      "clean_sha256": "680dc845b40df0373bdf653120029e2484be726d53da8ae493538f5366d98b93",
-      "bytes": 478,
-      "changed_at": "2026-10-02T12:43:50.560Z"
+      "raw_sha256": "13ad6de6fa693da700c4884cd299f0b855e3d4fdd532042cd3741c0a9f922d73",
+      "clean_sha256": "7065a837e8dea2eded64e7bef734a996cee66fd6f8c589c3b9f727cdd989acef",
+      "bytes": 854,
+      "changed_at": "2026-12-11T23:39:06.640Z"
     },
     "sdk/javascript/api/type-aliases/LogLevel.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/LogLevel.md",
       "title": "Type Alias: LogLevel",
       "description": "",
-      "raw_sha256": "df1424fcfc1ce91f694150312ff6b2935ca8ab7a81ffe9571a0aa179e3b2b227",
-      "clean_sha256": "ef15134c31b3361d8a896d1ab5685e00e30fb76a62908110e88ee0c4de2fa59b",
-      "bytes": 440,
-      "changed_at": "2026-10-02T12:43:50.560Z"
+      "raw_sha256": "d872c0038dcdb39a6b1219f5db2db3f07bbcf4f230d55afc3a8f4f0bcbbd27af",
+      "clean_sha256": "aadd4c94559de15b46d4e8d6bc5db8fdb422cfe615940889f8ace0deda352115",
+      "bytes": 816,
+      "changed_at": "2026-12-11T23:39:06.641Z"
     },
     "sdk/javascript/api/type-aliases/Question.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/Question.md",
       "title": "Type Alias: Question",
       "description": "",
-      "raw_sha256": "e0f6967b59a8a6cedd774edbb7d8033a9a17c3a6cc07488cbfa79511c24efba2",
-      "clean_sha256": "99549763b3b9231e42b3e5ad7842df14c141cc9a28fe00fbd8adf0fd4680afe3",
-      "bytes": 471,
-      "changed_at": "2026-10-15T11:36:48.698Z"
+      "raw_sha256": "125fac90fe2fef300ebdc2c55bbbc35c981dad7269af0802fb66f0cfb524e0b0",
+      "clean_sha256": "9e4bba828bbf65c1d021c7c8ba78f9647bad57e6a5eefd76a1a2a63aa88d894c",
+      "bytes": 847,
+      "changed_at": "2026-12-11T23:39:06.641Z"
     },
     "sdk/javascript/api/type-aliases/ResultFor.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ResultFor.md",
       "title": "Type Alias: ResultFor<T>",
       "description": "",
-      "raw_sha256": "1770ece11716756e85083b753f17631bb0f97d3a4af334ffe958227f639d905b",
-      "clean_sha256": "35e4c821a9af0a82a75f9b7e0126c60b719af2f984b1ff622422b65ee0053002",
-      "bytes": 743,
-      "changed_at": "2026-10-24T11:09:30.190Z"
+      "raw_sha256": "51648fe0c0f2d721655f9c0d33360cfc35b1ca326725ac8b5906b6b7df958374",
+      "clean_sha256": "f85903542bef719e683aee1eb04567327fb288a9a46096ee7fce281ac9e34cef",
+      "bytes": 1119,
+      "changed_at": "2026-12-11T23:39:06.642Z"
     },
     "sdk/javascript/api/type-aliases/ScoreCriteria.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ScoreCriteria.md",
       "title": "Type Alias: ScoreCriteria",
       "description": "",
-      "raw_sha256": "3599c4a136502d17c03f817cdd886cb72fa4475696b43b88abe94c6ddab5504c",
-      "clean_sha256": "1825dc98b10b4ca573fbc82f572a784abce8f9de363cf1476c55751063df92a2",
-      "bytes": 504,
-      "changed_at": "2026-10-02T12:43:50.562Z"
+      "raw_sha256": "657caa3814a61a0fa05027afa74d622ddf4e1ba4f76a503cf19371718a8cd564",
+      "clean_sha256": "9cbfba53188f156b58cfecf31508e80d47184edb15982854b9f2f8b4dcb70ce2",
+      "bytes": 880,
+      "changed_at": "2026-12-11T23:39:06.642Z"
     },
     "sdk/javascript/api/type-aliases/ScoreLegend.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ScoreLegend.md",
       "title": "Type Alias: ScoreLegend<T>",
       "description": "",
-      "raw_sha256": "87d696ef153ac804eb64f74969dd1c3943654329451f48b1d69b63d07fcc10e4",
-      "clean_sha256": "3e482ecc576787b0e15fc28816e9f63d3456a3d0f0471f8aa0b37d14b528c175",
-      "bytes": 595,
-      "changed_at": "2026-10-24T11:09:30.191Z"
+      "raw_sha256": "bd53dfbf3d1c47b27784f6bff40b97e4f3578e0c8ea7ddab8ce666115142ba8b",
+      "clean_sha256": "5c189ff171220a38cb92af652401fd5add1d7dd255b065b159cb439ab99b0abd",
+      "bytes": 971,
+      "changed_at": "2026-12-11T23:39:06.643Z"
     },
     "sdk/javascript/api/type-aliases/ScoreOf.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/ScoreOf.md",
       "title": "Type Alias: ScoreOf<T>",
       "description": "",
-      "raw_sha256": "4d48845ef08022c23ac175619380b6d151386bf0376f94993805f0547a945301",
-      "clean_sha256": "47b33f0cfdb7890bda8f3cc3d4ccbe8fae7b45394b8e907ecc40b051573c4ec4",
-      "bytes": 659,
-      "changed_at": "2026-10-24T11:09:30.192Z"
+      "raw_sha256": "188360a44f0dbb618a989178304171e73525f1fb2055a2efc1f23827fd1cb78b",
+      "clean_sha256": "9d45f2db01188327b486ccb64fbfc138c18d80c62f11ea512f22792c6ea5526d",
+      "bytes": 1035,
+      "changed_at": "2026-12-11T23:39:06.643Z"
     },
     "sdk/javascript/api/type-aliases/SentContent.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/type-aliases/SentContent.md",
       "title": "Type Alias: SentContent<T>",
       "description": "",
-      "raw_sha256": "22f902c37ab3df1befc8b35fb1c52f8e2483f6b18b78c0057369dd678a8ac668",
-      "clean_sha256": "ee689e43ea4d4bce7bb9320e1cc77a68e9ae212343bcd8b09eede5256347dc4d",
-      "bytes": 604,
-      "changed_at": "2026-10-15T11:36:48.700Z"
+      "raw_sha256": "99936e68faa8e2bac1554eedc2115aad21af17701d7b4258d3a4dccfda3b1f98",
+      "clean_sha256": "48199aba8874127edb7a804705a7a1f7ed4dc0e1ad6150718ae96530b9d760fd",
+      "bytes": 980,
+      "changed_at": "2026-12-11T23:39:06.644Z"
     },
     "sdk/javascript/api/variables/ENV.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/ENV.md",
       "title": "Variable: ENV",
       "description": "",
-      "raw_sha256": "91efdb5191eaa019d4bc2f778df33863ebe195cdda5b08c66d560f38d1fcfcac",
-      "clean_sha256": "c0bf0c0ae54048cf352ac440199ebfc17af89775e6595cad7c4cc2e9698bceb0",
-      "bytes": 1051,
-      "changed_at": "2026-10-21T11:57:41.075Z"
+      "raw_sha256": "95c09223deef406e5939ae11cb0c7e019bf9e16e528ee2871c3890826d5d01a5",
+      "clean_sha256": "8eb54533c16d25a29f29927e7f51f76df987b5ab73aaa65f77ac8d716fdb5490",
+      "bytes": 1427,
+      "changed_at": "2026-12-11T23:39:06.645Z"
     },
     "sdk/javascript/api/variables/LOG_LEVELS.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/LOG_LEVELS.md",
       "title": "Variable: LOG_LEVELS",
       "description": "",
-      "raw_sha256": "8625f9eae048383a30915bc0585a494605d706d43a6bfd8574c737311b0540f2",
-      "clean_sha256": "515949f8b4476b1a75ef401da3db1e3d75c2953ae4a7e4169866ac792272dd3e",
-      "bytes": 429,
-      "changed_at": "2026-10-02T12:43:50.564Z"
+      "raw_sha256": "1d37b5c95ed95ba0fd2afba318000120a525b70d96b3ac7a884b28371b9b4fb1",
+      "clean_sha256": "3a0552d87c742c3f663be1f6bff696864c8086054f472678e831f52578ecc9cd",
+      "bytes": 805,
+      "changed_at": "2026-12-11T23:39:06.645Z"
     },
     "sdk/javascript/api/variables/VERSION.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/VERSION.md",
       "title": "Variable: VERSION",
       "description": "",
-      "raw_sha256": "7ae45d20ede9189a99c57ec22a49b692797f29af4c3a0c50058f57308823571f",
-      "clean_sha256": "64c666127e5c457ded0caea1bb434e842b0f6fa3199a594396f4084fddb548d8",
-      "bytes": 370,
-      "changed_at": "2026-10-15T11:36:48.701Z"
+      "raw_sha256": "70de67ad59a02c058376b005cd58f0997a27340c059d40038df460a5d56659f1",
+      "clean_sha256": "3a1ca69e133a88604f6762b791393d5f465900fc0f9c188b411f6e00a64bb227",
+      "bytes": 746,
+      "changed_at": "2026-12-11T23:39:06.647Z"
     },
     "sdk/javascript/api/variables/noul.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/noul.md",
       "title": "Variable: noul",
       "description": "",
-      "raw_sha256": "92d59b910d19e694f0c79e68a9d8d3c9732ee27c0863556f63fe4ba8dc2b460f",
-      "clean_sha256": "b4ee5690975db64e513bfa4cc9c907cf6d0df018f4ea5b030cbfeb7e175b0322",
-      "bytes": 2490,
-      "changed_at": "2026-10-24T11:09:30.193Z"
+      "raw_sha256": "d43dcc60abba59f3f41d790917620ea59b8e80c8c6de77bceac2893343e43cfe",
+      "clean_sha256": "043dd79b5f7552b48daee6a31d61f5a59d46103c0af74a62640927aafdd51777",
+      "bytes": 2866,
+      "changed_at": "2026-12-11T23:39:06.646Z"
     },
     "sdk/javascript/api/variables/score.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/score.md",
       "title": "Variable: score",
       "description": "",
-      "raw_sha256": "64c357591c3c8de5f1ff1bf37f88992daf9011985cf4db526165322f4e3cc028",
-      "clean_sha256": "49b63e0a0a3a7ee484909e771498b5b869af29c2ec919150f0481bec2b7dfffd",
-      "bytes": 1952,
-      "changed_at": "2026-10-24T11:09:30.194Z"
+      "raw_sha256": "603f60ab0fc45652868cc055a019b361baf60df4c13270e484c6b52cd0d1d17d",
+      "clean_sha256": "776442b889f8e77aafe7b7e7ad99acfa096f18ac52500b4752d19e3cccdebcce",
+      "bytes": 2328,
+      "changed_at": "2026-12-11T23:39:06.647Z"
     },
     "sdk/javascript/api/variables/withAssets.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/api/variables/withAssets.md",
       "title": "Variable: withAssets",
       "description": "",
-      "raw_sha256": "24fbc04777344f79d5cdd501da93a112a9e49f0a512176496d74c85699c1e528",
-      "clean_sha256": "5326306d431935682352787a107ba41c42798a3410b003711b487cdbc2328723",
-      "bytes": 1850,
-      "changed_at": "2026-10-24T11:09:30.196Z"
+      "raw_sha256": "62765b2c3445681e555c68f28c4204a7801430696d9c2e3872ef08fb6fa0e070",
+      "clean_sha256": "ae41cc81830f2444fc40b4aa57a4e71d48ab95e805562678afcb4c852abaa129",
+      "bytes": 2226,
+      "changed_at": "2026-12-11T23:39:06.648Z"
     },
     "sdk/javascript/changelog.md": {
       "url": "https://docs.typesafe.ai/sdk/javascript/changelog.md",
       "title": "Changelog",
       "description": "",
-      "raw_sha256": "ad91a2445d50a5f449282d508abe64ea5194feb0ba2daedb9f4615383efe1835",
-      "clean_sha256": "f5f2680aa5602d42ae4a50d169e99745a33847f8e5bcac21dd74792b048f5f7d",
-      "bytes": 1634,
-      "changed_at": "2026-10-23T11:45:21.844Z"
+      "raw_sha256": "e09c1a1489704ba23d2960fd7fcd3b3b376edd29ec8c85d3d31985b84f365991",
+      "clean_sha256": "82e82976205f77857d950035161421587705ee51b778f176f7a7546b6311ac0b",
+      "bytes": 2010,
+      "changed_at": "2026-12-11T23:39:06.610Z"
     },
     "sdk/python.md": {
       "url": "https://docs.typesafe.ai/sdk/python.md",
       "title": "TypeSafe Python SDK",
       "description": "Install the TypeSafe Python SDK and get started with asynchronous or synchronous API calls.",
-      "raw_sha256": "062643b66b1145bce944f30ba8737013950562db174b944c6ac1f51e0a762d49",
-      "clean_sha256": "b0cfe06d97d30928b9d10b3184a093b9a2fca8f5b0da0a6b863386c266c7d981",
-      "bytes": 4181,
-      "changed_at": "2026-11-13T14:39:56.596Z"
+      "raw_sha256": "0c126a7e5a0314d518554c32344338442177ed67a3b0633b0114206762082a3c",
+      "clean_sha256": "ca03bc1aa15d0a962821111520900e7fcb480681372244c5d57c3b5f792abfa7",
+      "bytes": 4557,
+      "changed_at": "2026-12-11T23:39:06.584Z"
     },
     "sdk/python/api.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api.md",
       "title": "API reference",
       "description": "Python clients for the TypeSafe AI API",
-      "raw_sha256": "2aec412055b96fcdc6a6dd04ac72833618aa96f35cbe42f7a706732aca8a2835",
-      "clean_sha256": "c84e91d8893c60b3b73f4029ea5c83eb3ce27d5a85d3752c04b82310d4b3f822",
-      "bytes": 926,
-      "changed_at": "2026-10-24T11:09:30.152Z"
+      "raw_sha256": "a90139d0e527051555338a25e115721b357b04fd5638a6cc019118476cddb1af",
+      "clean_sha256": "0bcd4da6ff4608aa73fade95d3d96919b25e0a63acc03d2691738e2e2f688719",
+      "bytes": 1302,
+      "changed_at": "2026-12-11T23:39:06.588Z"
     },
     "sdk/python/api/clients/async.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/clients/async.md",
       "title": "Asynchronous client",
       "description": "Use AsyncTypeSafeClient to ask questions, list models, and configure asynchronous TypeSafe API requests.",
-      "raw_sha256": "f64dfe403cafaf47e6366a071fc36f5f2a8a57d95d20f1d772fa16aeee639bbb",
-      "clean_sha256": "0654da5072f5ee14f8b63d9d1ee004c74a3f710f0e52bbe69130120c37ef7f8f",
-      "bytes": 18426,
-      "changed_at": "2026-10-31T12:40:52.900Z"
+      "raw_sha256": "3cdfd4bfccfe89cc25374d4a9c4bfd7f37d48cd5b116c7c0cfedfd76732b9efa",
+      "clean_sha256": "5e675516b83f88b7219c31828f3896f11eb89a7df2d68e87f0f50bc5b3ea3ddf",
+      "bytes": 18802,
+      "changed_at": "2026-12-11T23:39:06.591Z"
     },
     "sdk/python/api/clients/sync.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/clients/sync.md",
       "title": "Synchronous client",
       "description": "Use TypeSafeClient to ask questions, list models, and configure synchronous TypeSafe API requests.",
-      "raw_sha256": "54dcc4ac9e561414df0d7fa5c037e0dc73073133d85054940701a7dddecc9ebb",
-      "clean_sha256": "6e48477f2b1bad6191b9cf326db9ecccd79d1e126d3b3a5848bcd22272c25928",
-      "bytes": 17833,
-      "changed_at": "2026-10-31T12:40:52.902Z"
+      "raw_sha256": "f91f397d70103853bb40656abcf7be30e1e914538f5e5981563ddc1e4f4e180b",
+      "clean_sha256": "2c22a2778752a8ce2ca7b270b691081ac81f983e6edf2d480b86ce78ba6028b7",
+      "bytes": 18209,
+      "changed_at": "2026-12-11T23:39:06.593Z"
     },
     "sdk/python/api/constants.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/constants.md",
       "title": "Constants",
       "description": "Default settings and environment variable names for the TypeSafe Python SDK.",
-      "raw_sha256": "a589efc998840cae4c78d60d2ca452dae64d1285dd63e100017b0ef9363aabba",
-      "clean_sha256": "161ba5fe3c81b00d4af44cc94e2bcab27cc87fed29f6189be7b43f0c481fe6d4",
-      "bytes": 1472,
-      "changed_at": "2026-10-21T11:57:41.044Z"
+      "raw_sha256": "8c579508dc6872a9eafac116101d97492bef7c944250fc8516998ebca7d10ffe",
+      "clean_sha256": "b3413f49b0806c485b2f76dfaf6c6da718710654b882f48af58100cbe6510d72",
+      "bytes": 1848,
+      "changed_at": "2026-12-11T23:39:06.609Z"
     },
     "sdk/python/api/exceptions.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/exceptions.md",
       "title": "Exceptions",
       "description": "Handle TypeSafe API errors, rate limits, connection failures, and timeouts.",
-      "raw_sha256": "5f7fa99b80679b71791540d260bf6d803ae2cd72c88bcb91cccd50283a3df342",
-      "clean_sha256": "6a0d20c53ab7f55e8d51a088f9e57d93ae5046d8889b689245e98d39cbff1179",
-      "bytes": 3363,
-      "changed_at": "2026-10-22T11:59:42.622Z"
+      "raw_sha256": "35248aba16b917ed6a5bfeb8ba82f2e5b9c02f1b44b32cf2250564533ad75ce2",
+      "clean_sha256": "5ab815b4472bb5bc13166f48fd072947d6aa2b68c008f39b62e1ef9c6cb46f33",
+      "bytes": 3739,
+      "changed_at": "2026-12-11T23:39:06.608Z"
     },
     "sdk/python/api/retries.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/retries.md",
       "title": "Retries",
       "description": "Configure retries with RetryPolicy — attempt count, retryable statuses, backoff, and retry headers handling.",
-      "raw_sha256": "6ef903204ee1bfd976e443027d6c27278898574f51df4592c4e3fdc076204305",
-      "clean_sha256": "400b184b6229e5ec3766862dd00576c521767098761093c72eca16ea802d91fa",
-      "bytes": 7121,
-      "changed_at": "2026-10-22T11:59:42.620Z"
+      "raw_sha256": "2a46f082aaed6a13167265d818d75a27167ca0f64a159c251ca6c1dcdd9398e2",
+      "clean_sha256": "c892f140720318c43c84985f0c162e840531884c706a6f83faaad42aff6718c3",
+      "bytes": 7497,
+      "changed_at": "2026-12-11T23:39:06.605Z"
     },
     "sdk/python/api/types/assets.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/types/assets.md",
       "title": "Assets",
       "description": "Attach assets to System One requests and reference them from request content.",
-      "raw_sha256": "7096594f14e77d4d839851c2505e0365813a5f2eaa0a5cf91fa89a81c7ee1df5",
-      "clean_sha256": "6985c9d292443472c8747aa70f0ce1fc0ea010216488caf8d603b8a1a7248c9f",
-      "bytes": 5541,
-      "changed_at": "2026-11-13T14:39:56.604Z"
+      "raw_sha256": "eb802e7fea2e45c0660031b732709f2ef6a4fcecf28f63e5165de65c963f1ee1",
+      "clean_sha256": "89e9ba870251a217bcdc79b5389b840206fb23db5ed5c43c417c5f25a78d387c",
+      "bytes": 5917,
+      "changed_at": "2026-12-11T23:39:06.599Z"
     },
     "sdk/python/api/types/common.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/types/common.md",
       "title": "Common types",
       "description": "Common types for TypeSafe API SDK.",
-      "raw_sha256": "55e6fba34e01bcbcd708af2e290939a6b294caa91b060b5eb5be3ecaabd4198b",
-      "clean_sha256": "6c5cdc6c72f1b098c70525c542161600415e475535469a604ca5225328eb6da5",
-      "bytes": 2475,
-      "changed_at": "2026-10-24T11:09:30.165Z"
+      "raw_sha256": "b94da427d6865044a7b99978b1d14b0b87946952288300725b83f66522ac520b",
+      "clean_sha256": "0dc924e6c520afa2cfbb213bafec8f220f1f6c559b9c80373817b898c6c57bb3",
+      "bytes": 2851,
+      "changed_at": "2026-12-11T23:39:06.607Z"
     },
     "sdk/python/api/types/questions.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/types/questions.md",
       "title": "Questions",
       "description": "Provide state and ask yes/no, choice, and score questions using objects or dictionaries.",
-      "raw_sha256": "84b3760a3b8e88e8a250e4245546dd76db7218f50738a872cb0e9e0aecd4d145",
-      "clean_sha256": "0b88890874f2c3e51dae520229f6bbb00a577ac6a2162f37f21d1f8ec211a7b4",
-      "bytes": 26149,
-      "changed_at": "2026-11-13T14:39:56.603Z"
+      "raw_sha256": "c3358d7f2d9ad2169ffd65fccc6b55c23279d5477a033025ac7905e5d4c3b02a",
+      "clean_sha256": "a8016f9c25960100efc1a7e0dc3fddd8486b141b36ef347118ccb2e33e54181f",
+      "bytes": 26525,
+      "changed_at": "2026-12-11T23:39:06.597Z"
     },
     "sdk/python/api/types/responses.md": {
       "url": "https://docs.typesafe.ai/sdk/python/api/types/responses.md",
       "title": "Answers and responses",
       "description": "Read answers, confidence scores, token usage, and available models returned by the TypeSafe API.",
-      "raw_sha256": "95cc38e26e4b85531537fbc6b71b8f6a903d92bcf9a41c7e0825f0bedd39ab81",
-      "clean_sha256": "f678a54b1b2ea734e194082d841b78b4a69084e0a6452e00000aa751fe929185",
-      "bytes": 34894,
-      "changed_at": "2026-10-31T12:40:52.909Z"
+      "raw_sha256": "b1834705440e44ce4ffae1c8676ded23e61357fa4d5b5d7b613d662ef1174f7e",
+      "clean_sha256": "7404bf6c436ac7833c3b60e3fb9df2abec6ab52ba0fe1ced6849862770da3590",
+      "bytes": 35270,
+      "changed_at": "2026-12-11T23:39:06.603Z"
     },
     "sdk/python/changelog.md": {
       "url": "https://docs.typesafe.ai/sdk/python/changelog.md",
       "title": "Changelog",
       "description": "Python clients for the TypeSafe AI API",
-      "raw_sha256": "818e944094658293ddf4741015e4be7854b266a013ea2ff0f687f1ee46a22753",
-      "clean_sha256": "06c4411df92530d0698f0d1faf4e9709be3c01868ab23a2b694985248ec32980",
-      "bytes": 2739,
-      "changed_at": "2026-11-25T17:19:21.065Z"
+      "raw_sha256": "26226f767934e2392c44e8cd9d2e1354d3102bc427aa2d999b6c3ba7586343d4",
+      "clean_sha256": "974dcda391e51887544803ffbf8245934380b6b03c7bb6d743181dfa0f058842",
+      "bytes": 3115,
+      "changed_at": "2026-12-11T23:39:06.588Z"
     },
     "sdk/python/usage.md": {
       "url": "https://docs.typesafe.ai/sdk/python/usage.md",
@@ -1392,19 +1410,19 @@
       "url": "https://docs.typesafe.ai/sdk/python/usage/advanced.md",
       "title": "Advanced usage",
       "description": "Performance tuning, logging, and forward compatibility for the TypeSafe Python SDK.",
-      "raw_sha256": "cc596a1526b7a779172264449418b245f16b155823c1af4cd9299c641b218b33",
-      "clean_sha256": "12c9d02e88d3a872a3142b886fff16070e6aa60b7fdbb8fef5c8f8f28d3877d4",
-      "bytes": 8115,
-      "changed_at": "2026-10-31T12:40:52.898Z"
+      "raw_sha256": "3b8017ab2b4ac0fdd75bf209f745ec426424a7ca052ef56cb12e6e401e9efd64",
+      "clean_sha256": "7ff6bcf7acf1d84ef3f57d66bbc97237760c2debeff1e5244cbf9a4857d21966",
+      "bytes": 8491,
+      "changed_at": "2026-12-11T23:39:06.587Z"
     },
     "sdk/python/usage/basic.md": {
       "url": "https://docs.typesafe.ai/sdk/python/usage/basic.md",
       "title": "Basic usage",
       "description": "Guides and patterns for working with the TypeSafe Python SDK.",
-      "raw_sha256": "940ad66c7f7048d07070a0b891883b2ab8be7ddcb8192658e133206d074f8f0d",
-      "clean_sha256": "e9a8ceb40103a70ed98822d94bc4841d7a71ab7284c7fc71c53fc6cdf0abddb3",
-      "bytes": 18625,
-      "changed_at": "2026-10-31T12:40:52.896Z"
+      "raw_sha256": "78081cdc83393516403e98c5ae9608bece2f45873e57c75352c71326f0016a4c",
+      "clean_sha256": "1dc0bc2d54bbbb6e57d4e2dbf6367401500963d91dda2fdcbe021039fdcb5dd0",
+      "bytes": 19001,
+      "changed_at": "2026-12-11T23:39:06.586Z"
     }
   }
 }

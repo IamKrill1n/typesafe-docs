@@ -233,7 +233,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/demos</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-12T17:31:58.388Z</lastmod>
   </url>
 
   <url>
@@ -244,6 +244,11 @@
   <url>
     <loc>https://docs.typesafe.ai/demos/content-audit</loc>
     <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.typesafe.ai/demos/generative-ui</loc>
+    <lastmod>2026-12-12T17:31:58.388Z</lastmod>
   </url>
 
   <url>

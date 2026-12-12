@@ -66,6 +66,7 @@
 - [Airbnb listing search in Google Sheets](https://docs.typesafe.ai/demos/airbnb-listing-search.md): Describe a stay in plain English and get the 10 best of 1,000 Cape Town Airbnb listings, scored out of 10, in about a second, from a formula in Google Sheets.
 - [Smart home assistant demo](https://docs.typesafe.ai/demos/smart-home.md): Demo code: a smart home assistant that uses Jev to evaluate user requests.
 - [Content audits with Jev](https://docs.typesafe.ai/demos/content-audit.md): Audit all of the Django documentation in under 5 seconds for $0.10. Get an overview of what kind of content you have, what needs fixing, and where to spend effort.
+- [Generative UI with Jev](https://docs.typesafe.ai/demos/generative-ui.md): Type a message into an HR portal, and the forms and information the message calls for appear as you type. Each time you stop typing, the app sends one Jev request. For each UI component, Jev gives the probability that the message needs it. For each form field, Jev picks a value from options that the…
 - [Models](https://docs.typesafe.ai/models.md)
 - [Agent skill](https://docs.typesafe.ai/agent-skill.md): Drop-in skill for Claude Code, Codex, and other agent environments.
 - [Legal](https://docs.typesafe.ai/legal.md): Legal documents and policies for TypeSafe.

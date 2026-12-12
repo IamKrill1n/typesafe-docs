@@ -1,6 +1,6 @@
 {
   "source": "https://docs.typesafe.ai",
-  "page_count": 158,
+  "page_count": 159,
   "pages": {
     "agent-skill.md": {
       "url": "https://docs.typesafe.ai/agent-skill.md",
@@ -429,10 +429,10 @@
       "url": "https://docs.typesafe.ai/demos.md",
       "title": "Made with Jev",
       "description": "Working projects built on Jev, and how each one works.",
-      "raw_sha256": "5e19ffeac40b27413a7c020f8a2e7a28efd9bf9b796400fd0091d943e7a9b5af",
-      "clean_sha256": "04c0d9308b6d850a1d6afab6337d1a38fbb7101bdd8e186aaa83239384f77f13",
-      "bytes": 2136,
-      "changed_at": "2026-12-11T23:39:06.575Z"
+      "raw_sha256": "0d5e4270f852db7f4e0d0363896c39222fc8360b4aaa854949080c1cf5aad239",
+      "clean_sha256": "d7e2297624c6cd9011f3b17ea342827eb456faed62509055730f0f32172c9b50",
+      "bytes": 2557,
+      "changed_at": "2026-12-12T22:19:50.295Z"
     },
     "demos/airbnb-listing-search.md": {
       "url": "https://docs.typesafe.ai/demos/airbnb-listing-search.md",
@@ -451,6 +451,15 @@
       "clean_sha256": "da1dbb9417be64d8893eaf14e857b31186c1e7bc76083098dcb8377c25b98db1",
       "bytes": 11295,
       "changed_at": "2026-12-11T23:39:06.577Z"
+    },
+    "demos/generative-ui.md": {
+      "url": "https://docs.typesafe.ai/demos/generative-ui.md",
+      "title": "Generative UI with Jev",
+      "description": "Type a message into an HR portal, and the forms and information the message calls for appear as you type. Each time you stop typing, the app sends one Jev request. For each UI component, Jev gives the probability that the message needs it. For each form field, Jev picks a value from options that the…",
+      "raw_sha256": "d03fc14ff075b49187a4676bcacef282ea8cc30d34747f457eefc0aaa053932d",
+      "clean_sha256": "c22e3142bd99520740e3fc577a7c2f21d17ec676725878a335b2f381812bc88d",
+      "bytes": 15919,
+      "changed_at": "2026-12-12T22:19:50.297Z"
     },
     "demos/smart-home.md": {
       "url": "https://docs.typesafe.ai/demos/smart-home.md",

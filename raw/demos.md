@@ -28,6 +28,10 @@ Each page shows a project running, then explains how it works: the questions it 
 >
 > Score all 279 pages of the Django docs on 45 questions each in about 4 seconds, then turn the answers into a fix-first list, quick wins, and Divio types. A deep scan finds typos down to the sentence.
 
+> [card] [Generative UI](https://docs.typesafe.ai/demos/generative-ui.md)
+>
+> An HR portal that shows the forms and information a message calls for as you type it. Each time you stop typing, the app sends one Jev request with 23 questions. They ask how likely it is that the message needs each of the portal's components, and which value goes in each form field. Jev picks each value from options that the app supplies.
+
 To build your own project step by step, with code you can run, see the [cookbooks](https://docs.typesafe.ai/cookbooks.md).
 
 > [!TIP]

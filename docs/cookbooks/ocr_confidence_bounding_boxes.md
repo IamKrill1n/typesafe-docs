@@ -78,11 +78,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
 >
 > This page as one .py file, to run locally.
 
@@ -146,7 +146,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -423,7 +423,8 @@ def check_crops(
 
 ## Flag the fields a person should check
 
-A field goes to review when either check scores below `BAR` (0.25).
+A field goes to review when either check scores below `BAR` (0.25), following the
+[screen with a Noul first](https://docs.typesafe.ai/patterns/noul-screen.md) pattern.
 
 ```python
 def check_invoice(photo: str, values: dict) -> dict:

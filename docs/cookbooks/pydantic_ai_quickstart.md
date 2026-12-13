@@ -33,11 +33,11 @@ code whether the `fraud` probability is high enough to send the message to the f
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -96,7 +96,7 @@ os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -275,7 +275,8 @@ each field as a Python value. In `provider_details`:
 ## Act on the probability in code
 
 Jev's answer for `fraud` is a probability, so you decide in code how high it has to be
-before a message goes to the fraud team.
+before a message goes to the fraud team. This is the
+[routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) pattern.
 
 ```python
 message = (

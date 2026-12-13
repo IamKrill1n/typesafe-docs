@@ -91,7 +91,7 @@ Browse the [System One patterns](https://docs.typesafe.ai/patterns.md) for bound
 
 ### 2. Decompose the input state
 
-Include only the context relevant to the current questions. This helps the model avoid distractions and context rot. Do not rely on knowledge stored in model weights when current information can come from your own knowledge base.
+Include only the context relevant to the current questions. This helps the model avoid distractions and context rot. Do not rely on knowledge stored in model weights when current information can come from your own knowledge base. When an answer depends on a fact, send that fact in the state.
 
 > [accordion] Example: send only relevant context
 >

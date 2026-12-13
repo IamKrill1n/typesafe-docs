@@ -270,7 +270,7 @@ Browse the [System One patterns](/patterns) for bounded ways to compose model de
 
 ### 2. Decompose the input state
 
-Include only the context relevant to the current questions. This helps the model avoid distractions and context rot. Do not rely on knowledge stored in model weights when current information can come from your own knowledge base.
+Include only the context relevant to the current questions. This helps the model avoid distractions and context rot. Do not rely on knowledge stored in model weights when current information can come from your own knowledge base. When an answer depends on a fact, send that fact in the state.
 
 > [accordion] Example: send only relevant context
 >
@@ -1317,6 +1317,7 @@ Find the lines, passages, or records that match a query or each other.
 | [Re-ranking](/cookbooks/rerank_typesafe) | Builds 30-passage BM25 shortlists for 40 CLERC legal queries, then uses one System One question per query-candidate pair to raise top-1 accuracy from 5% to 30% and top-10 accuracy from 38% to 65%. | Beginner |
 | [Infinite cardinality choice](/cookbooks/infinite_cardinality_choice) | From someone's own description, find the film they half-remember among 5,000: one Noul per film on a short plot, again on a long plot for the top eighty, and one Choice over the top twenty. The right film comes first 78% of the time, against 33% when embedding search builds the shortlist. | Intermediate |
 | [Line-by-line search](/cookbooks/semantic_find) | Build semantic search for GitHub's Terms of Service. In one request, score 218 line ids against a plain-language query with a Choice question, and use a Noul question to check whether the document contains an answer. | Beginner |
+| [Answers from web search](/cookbooks/web_search_answers) | Answer questions from any web search API, with Jev making each decision along the way: whether to search, which results to read, when a question has two meanings, and when to stop reading. | Intermediate |
 | [Knowledge graph entity alignment](/cookbooks/entity_alignment) | Route candidate record pairs from two sources to a merge recommendation, manual review, or no link, using one Score question. Three Noul questions check individual fields. The worked example uses 450 album pairs from Wikidata and MusicBrainz. | Beginner |
 | [Intelliprompter](/cookbooks/intelliprompter) | Tick off a presenter's notes as they speak: Jev scores the live transcript against each note not yet covered, and a note stays ticked once its score passes the threshold. | Beginner |
 
@@ -1381,11 +1382,11 @@ The whole pipeline is two API requests per document, run in sequence:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/autoformat/autoformat.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/autoformat/autoformat.py)
 >
 > This page as one .py file, to run locally.
 
@@ -1436,7 +1437,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/autoformat"
 )
 
@@ -1683,10 +1684,10 @@ CALLOUT_CRITERIA = {
 If the type comes back `heading`, the renderer needs a heading level; if `list_item`,
 whether order matters; if `callout`, which kind. The types are not known yet, and waiting
 for them would mean a third round trip, so the companion questions are asked up front in
-the same request. Most of these answers are never read: the step probability of a
-paragraph goes unused. An extra question adds little, since the state is most of the
-tokens and is sent once either way, while an extra round trip adds a full request of
-latency.
+the same request. This is the [speculative fan-out](/patterns/fan-out) pattern. Most of
+these answers are never read: the step probability of a paragraph goes unused. An extra
+question adds little, since the state is most of the tokens and is sent once either way,
+while an extra round trip adds a full request of latency.
 
 ```python expandable theme={null}
 HEADING_MAX_CHARS = 90  # longer blocks can't render as headings, so don't ask
@@ -4841,11 +4842,11 @@ and returns one of four verdicts: `verified`, `unsupported`, `contradicted`, or
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/citation_check/citation_check.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/citation_check/citation_check.py)
 >
 > This page as one .py file, to run locally.
 
@@ -4902,7 +4903,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/citation_check"
 )
 
@@ -5058,6 +5059,7 @@ code above) decides what happens to it:
 * confidence at or above 0.8: the verdict stands on its own;
 * below 0.8: a human confirms the verdict before anything acts on it.
 
+This is the [routing by confidence](/patterns/confidence-routing) pattern.
 Start high, and lower the threshold as you see how the model does on your own documents.
 
 ```python expandable theme={null}
@@ -5238,11 +5240,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5301,7 +5303,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -5485,6 +5487,7 @@ def ask(text: str, group: Choice, model: str) -> dict:
 
 At 0.9 confidence or above, the answer is reported as an industry group; below that, the
 same answer is reported as the division that group sits in.
+This is the [routing by confidence](/patterns/confidence-routing) pattern.
 
 Every filing still comes back with a usable label. One the model could not classify
 confidently comes back one level up instead of being dropped or sent on. If a division is
@@ -5735,11 +5738,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classifying_rag_passages/classifying_rag_passages.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classifying_rag_passages/classifying_rag_passages.py)
 >
 > This page as one .py file, to run locally.
 
@@ -5819,7 +5822,7 @@ embedder = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/classifying_rag_passages"
 )
 
@@ -6066,6 +6069,7 @@ them into one decision. A plain run of comparisons worked here. Test the four
 probabilities against their thresholds in a fixed order and stop at the first match. That
 match labels the passage, and the label decides what happens to it: evidence in the
 prompt, a conflict in the prompt, or dropped.
+This is the [routing by probability](/patterns/probability-routing) pattern.
 
 The tests, in order:
 
@@ -8521,11 +8525,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -8586,7 +8590,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -8640,7 +8644,8 @@ when the document does not state the date at all.
 The other six read the pieces. An absolute date needs `month`, `day`, and `year`. A
 relative one needs `day_anchor`: today, tomorrow, the day after, or a named weekday. When
 it names a weekday, `weekday` and `week_offset` say which one and which week. Code reads
-only the pieces `mode` calls for.
+only the pieces `mode` calls for, following the
+[speculative fan-out](/patterns/fan-out) pattern.
 
 `year` lists one option per year from 1900 to 2050, plus two escapes. `none` means the text
 states no year and code fills one in. `out_of_range` means the text states a year outside
@@ -8716,6 +8721,7 @@ when the text states none and a named weekday resolved to the day it points at. 
 those count from `TODAY`, which is pinned so relative dates come out the same on every run.
 A date's confidence is the lowest among the parts it used, so a weak answer on any one part
 can send the whole date to review.
+This is the [routing by confidence](/patterns/confidence-routing) pattern.
 
 "next Thursday" can mean two different days, so code decides which. A weekday with no
 qualifier means the next one on or after today. `next` means the following calendar week,
@@ -9901,11 +9907,11 @@ sightings.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/feeder_watch.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/feeder_watch.py)
 >
 > This page as one .py file, to run locally.
 
@@ -9986,15 +9992,15 @@ on disk, and reads the frames from the zip into memory.
 
 [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
 
-[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/DATA_LICENSE.md
+[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/DATA_LICENSE.md
 
-[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_frames.zip
+[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_frames.zip
 
-[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_labels.json
+[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_labels.json
 
 ```python theme={null}
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -10042,6 +10048,7 @@ about it. All five share the one request, so the image is sent once.
 * The `bird_present` question is a `Noul`. Below 0.5, the frame counts as empty and the
   code ignores the other answers. A Box question always returns a box, even when there is
   nothing to find, so this answer is what tells the code whether to use the box.
+  This is the [companion Noul](/patterns/companion-noul) pattern.
 * The `how_many` question is a `Choice` over `none`, `one`, and `several`. The code asks
   for a second box only when the answer is `several`.
 * The `bird` question is a `Box` around the most prominent bird. Frames with one bird use
@@ -10721,11 +10728,11 @@ you add is a spec that says in plain words what each argument means. By the end 
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/function_calling/function_calling.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/function_calling/function_calling.py)
 >
 > This page as one .py file, to run locally.
 
@@ -10745,7 +10752,7 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 from
-[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-7893ae/cookbooks/function_calling)
+[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261213-b20456/cookbooks/function_calling)
 unless they are already on disk. The code that reads a signature and a spec and makes the
 call is all on this page.
 
@@ -10768,7 +10775,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-7893ae/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -10961,6 +10968,7 @@ The option keys are the strings the function takes, so nothing has to map a labe
 an argument afterwards. `stated` makes an argument optional. It is a second yes/no question
 asking whether the command says anything about that argument at all. When the answer is no,
 the call leaves that argument out and the function's own default applies.
+A `stated` question follows the [companion Noul](/patterns/companion-noul) pattern.
 
 A set argument gets its question once per member, with `{}` standing in for the member
 name. `"Does the user want {} in the comparison?"` becomes one question per ticker.
@@ -10979,6 +10987,7 @@ function's arguments, each question id prefixed with its function's name. A choi
 becomes a `Choice` question over its `Literal`'s values, a set becomes one `Noul` question
 per member, and a flag becomes one `Noul` question. An argument with a `stated` question
 asks it as a second `Noul` question, whose id ends in `?`.
+This is the [speculative fan-out](/patterns/fan-out) pattern.
 
 ```python expandable theme={null}
 ROUTE = "__tool__"
@@ -12283,11 +12292,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-36c5f4/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-36c5f4/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
 >
 > This page as one .py file, to run locally.
 
@@ -12355,7 +12364,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-36c5f4/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -12742,8 +12751,9 @@ for i, (_, _, band) in enumerate(BANDS):
     print(f"  {band:<14}{cells}")
 
 THRESHOLD = 0.8
-sure = [(r, f) for r, f in zip(REQUESTS, via_long) if f["confidence"] >= THRESHOLD]
-rest = [(r, f) for r, f in zip(REQUESTS, via_long) if f["confidence"] < THRESHOLD]
+top = [top_answer(f["probabilities"])[1] for f in via_long]
+sure = [(r, f) for r, f, p in zip(REQUESTS, via_long, top) if p >= THRESHOLD]
+rest = [(r, f) for r, f, p in zip(REQUESTS, via_long, top) if p < THRESHOLD]
 print(f"\nChoice at {THRESHOLD} or more: {len(sure)} requests, "
       f"right for {sum(f['film'] == r['film'] for r, f in sure)}")
 print(f"below {THRESHOLD}: {len(rest)} requests, the film in the top 3 for "
@@ -13270,11 +13280,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -13322,7 +13332,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/langchain/quickstart"
 )
 
@@ -13553,8 +13563,9 @@ print(outcome(response))
 review
 ```
 
-A higher threshold sends more tool calls to a person. To choose a threshold, try a few
-values on your own proposed tool calls, each labeled with the outcome you expect.
+This is the [routing by confidence](/patterns/confidence-routing) pattern. A higher
+threshold sends more tool calls to a person. To choose a threshold, try a few values on
+your own proposed tool calls, each labeled with the outcome you expect.
 
 We ask Jev about three more proposed tool calls, all refunds. We call `decide()` once per
 state, so each answer goes into the cache. The classifier's `batch` method would save no
@@ -13717,11 +13728,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/safety_gate/langchain_safety_gate.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/langchain_safety_gate.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/safety_gate/langchain_safety_gate.py)
 >
 > This page as one .py file, to run locally.
 
@@ -13738,7 +13749,7 @@ pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.
 With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 
 The code downloads
-[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/requests.json),
+[`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/safety_gate/requests.json),
 which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 already on disk.
 
@@ -13796,7 +13807,7 @@ LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/langchain/safety_gate"
 )
 
@@ -14358,9 +14369,10 @@ fact is the customer's account, which we read from `requests.json`. In your own 
 fetch the account from your customer database when the conversation starts.
 
 The gate does what Jev picks, with one exception. When Jev's confidence is under the
-threshold, the gate sends the tool call to a support agent. The same middleware works with
-any model that returns one of the three labels. Jev's answer also has a probability for
-each outcome and a confidence, and the gate acts on the confidence.
+threshold, the gate sends the tool call to a support agent. This is the
+[routing by confidence](/patterns/confidence-routing) pattern. The same middleware
+works with any model that returns one of the three labels. Jev's answer also has a
+probability for each outcome and a confidence, and the gate acts on the confidence.
 
 ```python theme={null}
 CONFIDENCE_THRESHOLD = 0.4  # with three options, a top probability under 0.6
@@ -14793,11 +14805,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/llm_guardrails/llm_guardrails.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/llm_guardrails/llm_guardrails.py)
 >
 > This page as one .py file, to run locally.
 
@@ -14851,7 +14863,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/llm_guardrails"
 )
 
@@ -15011,7 +15023,8 @@ BATTERIES = {"input": INPUT_BATTERY, "output": OUTPUT_BATTERY}
 ## Turn the assessment into a decision
 
 Jev supplies the assessment; your application owns the decision. Each `Noul`
-question is compared against two thresholds:
+question is compared against two thresholds, following the
+[routing by probability](/patterns/probability-routing) pattern:
 
 * at or above the **action threshold**, the hazard triggers its configured action;
 * at or above the lower **review threshold**, the message goes to a human;
@@ -15414,7 +15427,7 @@ value, plus a confidence for a Choice or Score question. Turn it off to also get
 request's token `usage` and a `probabilities` field with Jev's probability for every
 option of a Choice or every level of a Score. You need `probabilities` when each option
 has its own threshold, which is the lowest probability at which the workflow acts on that
-option. [Confidence-gated routing](/patterns/confidence-routing) works that way.
+option. [Routing by probability](/patterns/probability-routing) works that way.
 
 ## Act on the fraud probability
 
@@ -15453,7 +15466,8 @@ never says so, though the message implies it, and `fraud` is 0.37, which is abov
 threshold and well under 0.5. With a threshold of 0.3, the message goes to the fraud
 team. With 0.5, it would go to the payments queue, because `topic` is `payments`. The
 bank loses more by missing a fraud report than by checking a payment that turns out to be
-fine, so we use the lower threshold here.
+fine, so we use the lower threshold here. Sending a message down a path when a
+probability reaches a threshold is the routing by probability pattern.
 
 A customer who doesn't recognize a payment, but gives no sign that someone else made it,
 can stay below the threshold. This message goes to the payments queue:
@@ -15572,7 +15586,7 @@ quickstart](/cookbooks/n8n_quickstart#setup) covers both. The steps use the labe
 workflow**.
 
 To import the workflow, download
-[`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/support_triage.json)
+[`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/support_triage.json)
 from the TypeSafe public examples. In n8n, open a new workflow, open its **...** menu,
 choose **Import JSON**, and select the file. Then open each of the two TypeSafe AI nodes
 and select your credential.
@@ -15627,8 +15641,9 @@ The node has one output per route, in that order. The Confidence Handling settin
 **Fallback** output. Each pick comes with a confidence from 0 to 1, worked out from how
 Jev's probabilities spread across the five teams. It's 1 when all the probability is on
 one team. When the confidence is 0.8 or more, the message goes to the team Jev picked.
-Below that, it goes to Fallback and is held for a person. The node's default threshold is
-0.5.
+Below that, it goes to Fallback and is held for a person. This is the
+[routing by confidence](/patterns/confidence-routing) pattern. The node's default
+threshold is 0.5.
 
 With **Simplify** off, the `route` field the node adds to each message has the probability
 of every route as well as the pick and its confidence.
@@ -15657,7 +15672,8 @@ that asks a Noul question:
 
 A Noul answer has no separate confidence, so the node compares the probability of yes
 against the two thresholds. A message goes to the **At risk** output at 0.7 or more, to
-**Not at risk** at 0.3 or less, and to **Uncertain** in between. With both thresholds at
+**Not at risk** at 0.3 or less, and to **Uncertain** in between. This is the
+[routing by probability](/patterns/probability-routing) pattern. With both thresholds at
 the default of 0.5, there would be no Uncertain output.
 
 We ask about two risks, money and account access, in one question, because the workflow
@@ -15685,7 +15701,7 @@ threshold](https://mintcdn.com/ts-docs/_fnSRRmZfI-lu3Ot/cookbooks/n8n_support_tr
 ## Test the workflow with 50 labeled messages
 
 The rest of this page is a Python script. It posts each message in
-[`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/messages.json)
+[`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/messages.json)
 to the workflow's webhook, reads the reply, and compares the queue the message reached
 with its label. None of it runs inside n8n.
 
@@ -15700,11 +15716,11 @@ messages. We wrote some of them to fit more than one team:
 
 ### Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/n8n_support_triage.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/n8n_support_triage.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/n8n_support_triage.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/n8n_support_triage.py)
 >
 > This page as one .py file, to run locally.
 
@@ -15756,7 +15772,7 @@ RUNNING_AS_SCRIPT = __name__ == "__main__" and "__file__" in globals()
 TYPESAFE_MODEL = "jev-1.14.0"  # the direct risk check's model; "jev-latest" runs the newest, live
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-aea37a/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/n8n/support_triage"
 )
 
@@ -16214,11 +16230,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/ocr_confidence_bounding_boxes/ocr_confidence_bounding_boxes.py)
 >
 > This page as one .py file, to run locally.
 
@@ -16283,7 +16299,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -16572,7 +16588,8 @@ def check_crops(
 
 ## Flag the fields a person should check
 
-A field goes to review when either check scores below `BAR` (0.25).
+A field goes to review when either check scores below `BAR` (0.25), following the
+[screen with a Noul first](/patterns/noul-screen) pattern.
 
 ```python theme={null}
 def check_invoice(photo: str, values: dict) -> dict:
@@ -17471,7 +17488,8 @@ model, through Pydantic AI's
 [`TypeSafeModel`](https://pydantic.dev/docs/ai/models/typesafe/). When the probability of
 Jev's pick is 0.8 or more, the app acts on it. When it is lower, Pydantic AI raises
 `UnsureRoute`, and the app asks the customer to choose among the routes to which Jev gave a
-probability of 0.1 or more.
+probability of 0.1 or more. This is the
+[routing by probability](/patterns/probability-routing) pattern.
 
 On 600 labeled requests from [CLINC150](https://github.com/clinc/oos-eval) (Larson et al.,
 CC BY 3.0), the app asked the customer on 35, about 1 in 17. Jev's pick matched the label
@@ -17512,11 +17530,11 @@ flowchart TB
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/pydantic_ai_banking_assistant.py)
 >
 > This page as one .py file, to run locally.
 
@@ -17535,10 +17553,10 @@ With uv, `uv run pydantic_ai_banking_assistant.py` installs the dependencies for
 The code replays saved answers, so it runs as published without an API key. To change a
 request, set `TYPESAFE_API_KEY` and `OPENAI_API_KEY`; in Colab, add them in the Secrets
 panel. The script downloads
-[`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/samples.json)
+[`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/samples.json)
 from the typesafe-public-examples repository if it isn't already on disk. The file holds
 CLINC150 requests, used under CC BY 3.0. The attribution and a list of our changes are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
 
 A live run makes about 600 agent runs on Jev, and three on gpt-5.5, which reads a
 transfer's amount. The latencies shown are the ones recorded when the answers were saved.
@@ -17617,7 +17635,7 @@ def llm_model(name: str) -> OpenAIResponsesModel:
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/pydantic-ai/banking_assistant"
 )
 
@@ -18597,11 +18615,11 @@ code whether the `fraud` probability is high enough to send the message to the f
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/quickstart/pydantic_ai_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -18660,7 +18678,7 @@ os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -18849,7 +18867,8 @@ each field as a Python value. In `provider_details`:
 ## Act on the probability in code
 
 Jev's answer for `fraud` is a probability, so you decide in code how high it has to be
-before a message goes to the fraud team.
+before a message goes to the fraud team. This is the
+[routing by probability](/patterns/probability-routing) pattern.
 
 ```python theme={null}
 message = (
@@ -20173,11 +20192,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -20240,7 +20259,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -20401,7 +20420,8 @@ question about an unlisted vaccine scores 0.02, so there isn't one.
 > [!NOTE]
 >
 > &#x20;A `Box` always returns a box, even for a vaccine that isn't on the page. Only use
-> the box when the `Noul` says the vaccine is there.&#x20;
+> the box when the `Noul` says the vaccine is there. This is the
+> [companion Noul](/patterns/companion-noul) pattern.&#x20;
 
 Sixteen vaccines make 33 questions. With a list of thousands, the questions may not
 fit in one request (see [context length](/models#context-length)). A bigger version of
@@ -20604,16 +20624,19 @@ or more. Rabies has no score because its year couldn't be read.
 A row gets up to two flags:
 
 * **Check the reading** if an answer about finding or reading the row is below 0.90, the
-  legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`.
+  legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`. Flagging
+  a year the model isn't confident in is the
+  [routing by confidence](/patterns/confidence-routing) pattern.
 * **Check the dose** if the in-date score is below 0.50.
 
 The whole page is flagged if the question about an unlisted vaccine scores 0.5 or more,
 since that vaccine has no row of its own.
 
 A high in-date score doesn't cancel a doubtful reading, because it was judged on a year
-that might be wrong. The cutoffs (`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and
-`IN_DATE_CUTOFF` at 0.50) are a starting point. Tune them on records a person has
-already checked.
+that might be wrong. Each check has its own cutoff, following the
+[routing by probability](/patterns/probability-routing) pattern. The cutoffs
+(`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and `IN_DATE_CUTOFF` at 0.50) are a starting
+point. Tune them on records a person has already checked.
 
 ```python expandable theme={null}
 def reading_score(row: dict) -> float:
@@ -21361,11 +21384,11 @@ Extracts structured data with a cheap model, checks each field with Jev, and esc
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/sde_cascade/cascade_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/cascade_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/sde_cascade/cascade_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -21440,7 +21463,7 @@ ts = TypeSafeClient(
 ```python theme={null}
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
@@ -21496,7 +21519,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/sde_cascade"
 )
 
@@ -21630,6 +21653,8 @@ outside_hours             0.04
 
 * escalate if the answer failed the schema check, or if *any* rule's probability exceeds
   `FIRE_T`
+* this is the [screen with a Noul first](/patterns/noul-screen) pattern: the reasoning
+  model runs only on answers that fail a check
 * this is a `max`-style check, not a mean, so one confident red flag is enough instead of
   being averaged into silence
 * one threshold works only if the questions separate, scoring high on broken rules and low
@@ -21695,7 +21720,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
     the task's valid times. Some tasks admit more than one valid time, which we added to
     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
     scores answers and plays no part in the cascade
-* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/sde_cascade/calendar_sweep.py)
+* [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/sde_cascade/calendar_sweep.py)
   made these calls and wrote one row per task to `calendar_results.csv`. The code below
   draws the chart from that file and calls nothing
 * Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -21703,7 +21728,7 @@ reasoning : {"day": "Monday", "start_time": "14:00", "end_time": "15:00"}
 ```python expandable theme={null}
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():
@@ -21843,11 +21868,11 @@ The search has three parts:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/semantic_find/semantic_find.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/semantic_find/semantic_find.py)
 >
 > This page as one .py file, to run locally.
 
@@ -21900,7 +21925,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/semantic_find"
 )
 
@@ -21976,7 +22001,9 @@ ID. The query goes in `instructions`; the state stays unchanged between searches
 ## Step 3: check whether an answer exists
 
 Choice probabilities always add up to 1, so some line ranks first even when the document
-doesn't answer the question.
+doesn't answer the question. A second question, following the
+[companion Noul](/patterns/companion-noul) pattern, asks whether the document has an
+answer at all.
 
 ```python theme={null}
 def exists_question(query: str) -> Noul:
@@ -22240,11 +22267,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/skill_suggestion.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/skill_suggestion/skill_suggestion.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/skill_suggestion.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/skill_suggestion/skill_suggestion.py)
 >
 > This page as one .py file, to run locally.
 
@@ -22336,7 +22363,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/skill_suggestion"
 )
 
@@ -22365,7 +22392,7 @@ json_cache = JsonCache(CACHE)
 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 commit. Each record holds a skill's name and category, the description as the index shows
 it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/DATA_LICENSE.md).
+[`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/skill_suggestion/DATA_LICENSE.md).
 
 The index below, and the instructions above it in the prompt, are copied from Hermes.
 
@@ -22658,6 +22685,8 @@ One request carries two kinds of question:
   format, template, or method?
 
 Both kinds go out in one request, so the ranking and the check cost one round trip.
+When the check says no skill is needed, the code ignores the ranking. This is the
+[speculative fan-out](/patterns/fan-out) pattern.
 
 Write the three action questions to ask whether an action is wanted. A question about
 subject matter will not separate *explain what a monad is* from a request that needs a
@@ -22936,11 +22965,14 @@ with a deck. They decide a different thing from the `Choice` question, which set
 *which* skill, while the nouls settle *whether* to say anything at all. The
 [Line-by-line search cookbook](/cookbooks/semantic_find) pairs a `Choice` question and a
 `Noul` question the same way, to tell whether a document answers a query at all.
+Both pairings use the [companion Noul](/patterns/companion-noul) pattern.
 
 The Mastodon request stops at the second pass. None of its three near-misses does what it
 asks, so even its best `fits` noul comes back under the threshold and nothing is suggested.
 
 The whole recipe is two requests and two thresholds, and it returns at most one skill name.
+The second request runs only when the first says a skill is needed. This is the
+[screen with a Noul first](/patterns/noul-screen) pattern.
 
 To point it at your own roster, replace `hermes_roster.json`. Every question above reads
 `name`, `description`, `description_full`, and `body` out of that file, and nothing else
@@ -23247,11 +23279,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -23306,7 +23338,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -23508,7 +23540,9 @@ three checks in order:
 2. A message whose category has the rule `hide` is hidden.
 3. A message at or above `SPOILER_AT` is blurred.
 
-Any message left gets the rule for its category.
+Any message left gets the rule for its category. The toxic and spoiler checks each have
+their own threshold, `TOXIC_AT` and `SPOILER_AT`, following the
+[routing by probability](/patterns/probability-routing) pattern.
 
 On the sample messages, every toxic probability is either at least 0.97 or at most 0.38,
 and every spoiler probability either at least 0.95 or at most 0.38. Any threshold above
@@ -23753,11 +23787,11 @@ returns the three probabilities, the risk, and `pass` or `review`.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
 >
 > This page as one .py file, to run locally.
 
@@ -23825,7 +23859,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -23942,7 +23976,9 @@ On what team was the player who hit the first home run at the new location of NY
 ## Ask Jev three questions about each answer
 
 Each answer gets one Jev request. Its state holds the question, the instruction the LLM was
-given, the paragraphs, and the LLM's answer. The three questions go in the same request.
+given, the paragraphs, and the LLM's answer. The three questions go in the same request,
+and the code reads `declines` first and then only one of the other two. This is the
+[speculative fan-out](/patterns/fan-out) pattern.
 
 ```python expandable theme={null}
 def noul(instructions: str, yes: str, no: str) -> Noul:
@@ -24081,7 +24117,8 @@ question a reference answer. A separate Jev request with one `Noul` question com
 LLM's answer with the reference. It doesn't see the paragraphs, and it accepts the same
 answer in different words. An answer that matches counts as right. One that doesn't goes to
 `gpt-6.1-sol`, which reads the paragraphs and labels the answer right, wrong or unclear.
-That second step is there because the reference is sometimes wrong about the paragraphs.
+This is the [screen with a Noul first](/patterns/noul-screen) pattern. The second step is
+there because the reference is sometimes wrong about the paragraphs.
 
 ```python expandable theme={null}
 REFERENCE_QUESTIONS = {
@@ -24325,6 +24362,932 @@ display(Markdown(f"🔗 [Open in the TypeSafe playground]({playground_link})"))
 [Open in the TypeSafe playground ↑](#run-it)
 
 
+# Answers from web search
+Source: https://docs.typesafe.ai/cookbooks/web_search_answers
+
+Answer questions from any web search API, with Jev making each decision along the way: whether to search, which results to read, when a question has two meanings, and when to stop reading.
+
+Ask a web search assistant "Can a jaguar reach 200 km/h?". A basic one searches, gives
+the top five results to a model, and returns the model's answer. All five results are
+about the animal, so the answer is no. The Jaguar F-Type car can reach 300 km/h, so for
+the car the answer is yes.
+
+Here we build a pipeline that answers questions from the results of a web search API,
+with Jev making the small decisions around the search: whether to search at all, which
+results to read, and when to stop reading. Each decision is a yes/no or pick-one
+question, and Jev answers it with a probability that your code acts on. For the jaguar
+question, Jev spots that "jaguar" could be an animal or a car, and the pipeline returns
+an answer for each meaning.
+
+Each of the seven steps adds one of these decisions to the pipeline:
+
+1. Does the question need a search? "Is 2 + 2 equal to 4?" goes straight to an answer.
+2. Which results help answer the question? A page on where jaguars live answers a
+   different question.
+3. Which results copy a result the pipeline already kept? One page can come back at two
+   addresses.
+4. Which results come from low-quality sites? A unit-converter site can rank next to
+   an encyclopedia.
+5. Can the answer change, and which results are out of date? A January status report
+   says little about today.
+6. Does the question name something with two meanings? "Jaguar" is a cat and a car.
+7. Is the answer clear, or should the pipeline read the next page of results? An answer
+   still in doubt after five results reads five more.
+
+```mermaid actions={true} theme={null}
+  %%{init: {"fontFamily": "Inter, sans-serif", "flowchart": {"rankSpacing": 40, "nodeSpacing": 22, "wrappingWidth": 300, "curve": "linear", "subGraphTitleMargin": {"top": 12, "bottom": 36}}}}%%
+flowchart LR
+    Q["question"]
+
+    subgraph PLAN["Jev, before<br/>searching"]
+        P["search?<br/>can it change?<br/>two meanings?"]
+    end
+
+    subgraph PAGE["Jev, for each<br/>page of results"]
+        S["relevant? low quality?<br/>out of date? a copy?"]
+    end
+
+    Q --> PLAN
+    PLAN -- "no search<br/>needed" --> M["answer without<br/>searching"]
+    PLAN -- "search, once<br/>per meaning" --> PAGE
+    PAGE --> A{"<b>answer<br/>settled?</b>"}
+    A -- "no" --> NEXT["read the<br/>next page"]
+    NEXT --> S
+    A -- "yes" --> OUT["answer and<br/>probability"]
+```
+
+Each step uses one of the [patterns](/patterns), so you can take any step into your own
+pipeline. You end up with `answer()`, which takes a question and returns one answer per
+meaning, each with its probability and the results it read. Then you run every version
+of the pipeline on 16 test questions. The full pipeline gets all 16 right, against 13 for
+the basic pipeline, and sends 75 requests to Jev instead of 16.
+
+## Setup
+
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261201-22cf86/cookbooks/web_search_answers/web_search_answers.ipynb)
+>
+> Runs as published without an API key.
+
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261201-22cf86/cookbooks/web_search_answers/web_search_answers.py)
+>
+> This page as one .py file, to run locally.
+
+> [card] [Open in playground](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiChGAIYCepBpATAAwMBsAtAIyftukA0+UgEcYCAM4oAlhCR0hIAMKUk+SvgBWlAOYxKAJ3z6ElKAAt8zJvgDWcAPRmA-KQC+IQSAAO+iHC8o4hjYeIQkIEgQAPriJvrmUUgICGAp8uEo1F4I8qSRMAA2AgpSSJL6MFDSsuK5IAAGohLVSPX4UCr4AEYIamUA7gjGYO0Q+sZVBdT4AGa+cPjayEOUBbaR-QUpS4L9UigWkfhJKfjk+AUQEDZ91Ael2vgwXsWkUPr7Q1KU6aQoFTlQqQAIIfA6IaRQQTqVIzUr7GRIQRjNT4QYFArsGwbVQzUwoM5mSgEyASY4QAnmFRLV4gPEFWJ1YH4cTZKBSOFQWZSXTGQRUFC9FFISiIQnE-BScT4EziabnOBS4yIOA9fTQ2b4tRdCAwAkTZAEhAAN0N4mRhhUdzMD3FlM6VKQNJArlcgjeRKdEl+ZCygPoIHMECkUEB7pApXKlRatSBIAAEhB+prJO1OgdelAxhMCSpxINDOdGmJJIi2o6li4PAp3p8Pj9QuEkqb9HUAHImoYEAz7MwQkOCcTs5ChwRLCDafSULxmagW1FwzCnPFVbW6gkZ-BeSiSWnUOKxgMAeRb+H3BnE3aMCCz+jAGqnSBsDw1XggXkKxMRgk3KFWW1TFECgMJZd2rUhBgQGxDwUAB1XtSjRZJoPwFE4FkA5L0JXpgMFVNjC2HcEB-MxenQ-Cb0NNFSiSdVsPaGBxioswIAKVJDAgGZUTfSRoVUZ4s0VJ0ZVNVA3DdBREDzKIVCkOBVh9TJsjqfIinAiMyn+aNERgkFr0odjRkKEY-xsXpi2aMszggbpekoHU9T6Po5IU9Ta0FetFIBOo0FI-AmlLWRjlFMlxD8BB7idPiRk6WT5LWbQIDJLp5SJAkRUQABuejjEArjNwClp8FJaVIn1Qpen2VC9VpelGTjNsKRtYSDglKUnLi1ZFiS6UUvojLKtUAqSxaedhss2QAHJpX6MYwFteSzOlKBCMMKr2vs9cWXCyLHgQBlAVdcMpLKKJTRtFb-XwDI-RU3U1PDSMtKqHSmX0wys2Ms5KDM-ALMC1prNstdHPUDo6LBgx8EWoZ5xUJqhnwc6Qy2Wl3K+BsCAyby4183pCsRYLEGlMKIWa7RotRcGNXB6Gfth1DLTK0jDGRy7uuS1KJQG7LN1yglOPogmgpK8lyq2SUBZq9S6qu0hGt2u1JWlSGIbTQwYbolF4YzVmEAuiXEs5-qQslIa-OFpFGaFkbEWmtE5oW+nltWyXlZBglSYi8mZQO8TjpMU6vGA0NFNuuNVNpJ6Khemo3uMAzEc+tjvt+-6Wjac4eg97iQ+IllKgsHcqd1VB9DnZXgKQEYUXZTI0bBDGvLEHyLdtoKBpJnbycp9Rg9MfPxELtQVaMsuK6lKua8MOvpiN3qufSkLeb8-nUPytuJtUUWyqMCq3fXWrVnqgMFZ91qCQ2rc88HYfi7B0v-gn8Qp+t2eOYXk2xUQ8aAbGzeAb21mneJ2S12iu3WirByntu62n2vVI6klA7iBiJxFA-QDBXRuspCO90o6aRjjGeOJgPr3RMvTP6ltM42WzptUGW5fCTlFEJR4VddA6CFBxXW20ZjoMwQ3Os3xm5yxAHjfy7dVCd22mTF8fQYoMInFOOALCLjUj0Esa2CNDBhV4Rg4wH9uiLyJggFevQ16C1-kVHeFI94SyqofGWx8RFn1tBfd2fdGFKJUWw9RnDULcJ0Xw-R89DFf0GjbLe-98YSKAY7YSMMXZxDdhtaB0jvZwL9i6CSpATooKHl0SQKhQ6Nj+OHAMkd1LR20nHOMzIE6kK+qZcyVCga0NSWDUiioOhrH2ggRAqBNEBJgAUv8SBinhnRp5EpZAcYBjEZbYxXcZFRTkVTTpIYuq9P6QLLhLMC4jKKb0EJfU3E8xys0deESAbFR6mLWxlUpYoCPpk0+TVXFpXce0dZ3TfZ9KoiiLR+zCljKObck5fkBpmyuaNa2li7YzTiY8BJ4CkmQJzl7RW8DDrZJALkmI25QxRAgF0DQN4nnTKUiIipj0CHVLKMQxOM8yGp2aRI6hwM6G5mvioCKgh0JBQBdw4lpLVyIVZAPARHkhEUtmQoeZEjFlpN2r3blSQUB8quKoQVezhVkqheK0MBjwXc2XucvK0LCbWPFg86q5Lwyy3bG8lqHyr79zVRqgVuzEa6tFaoA1oLjabkhT-ABMKURwqmgikB8TnYoqhmizlSqfZYvEu4Tw04pAADUhjiERKEEAxpOAuiAA)
+>
+> Edit one request and run it live. Needs a TypeSafe account.
+
+To run it on your own machine instead:
+
+```bash theme={null}
+pip install ipython 'cooksafe>=0.4.0,<0.5.0'
+```
+
+With uv, `uv run web_search_answers.py` installs the dependencies for you.
+
+The code replays saved answers and saved search results, so it runs as published without
+an API key. To send a changed request, set `TYPESAFE_API_KEY`; in Colab, add it in the
+Secrets panel.
+
+The numbers on this page came from `jev-1.14.0` on 2026-11-26.
+
+```python expandable theme={null}
+import json
+import os
+import urllib.request
+from pathlib import Path
+
+from cooksafe import JsonCache, make_playground_link
+from IPython.display import Markdown, display
+from typesafe_sdk import Choice, Noul, NoulCriteria, TypeSafeClient
+
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TODAY = "2026-11-26"  # the day the search results were saved; "latest" is judged against it
+
+# The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
+KEYS = ["TYPESAFE_API_KEY"]
+try:
+    from google.colab import userdata
+except ImportError:  # not in Colab
+    userdata = None
+for key in KEYS:
+    if userdata is not None and key not in os.environ:
+        try:
+            os.environ[key] = userdata.get(key)
+        except (userdata.SecretNotFoundError, userdata.NotebookAccessError):
+            pass  # not saved, or this notebook may not read it
+
+client = TypeSafeClient(
+    api_key=os.environ.get("TYPESAFE_API_KEY", "cache-only"),  # keyless kernels replay the cache
+    base_url=os.environ.get("TYPESAFE_ENDPOINT"),
+    timeout=120.0,
+)
+
+EXAMPLES = (
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261201-22cf86/"
+    "cookbooks/web_search_answers"
+)
+
+
+def download(name: str) -> Path:
+    """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
+    path = Path(name)
+    if not path.exists():
+        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+    return path
+
+
+CACHE = Path("web_search_answers_cache.json")
+# True fills CACHE with the published answers, so the run makes no requests. To run
+# live, set it to False and delete CACHE; a CACHE already on disk is never overwritten.
+DOWNLOAD_CACHE = True
+if DOWNLOAD_CACHE:
+    download(CACHE.name)
+json_cache = JsonCache(CACHE)
+```
+
+## Load the questions and the search results
+
+We wrote the 16 questions in `questions.json` so that each step has something to handle:
+sums and textbook facts, figures that are easy to misremember, answers that changed this
+year, and three names with two meanings. Each question has a type, and the type sets the
+form of its answer:
+
+* A `yes_no` question gets yes or no.
+* A `which` question picks one of its options.
+* A `how_much` question picks one of its ranges, such as "between 0.3 kg and 0.5 kg".
+  With ranges, a number becomes a pick-one answer, so it gets a probability like the
+  other types.
+
+Each question also records the right answer on 2026-11-26, the day we saved the search
+results.
+
+The top 15 results for every query on this page are in `search_results.json`, saved from
+a commercial web search API. Each result is a title, an address, and an extract of up to
+a few hundred words from the page. The API ranks results well. The 13 questions that go
+to search read 65 results on their first pages, and the relevance check in step 2 drops
+only two of them. So most of the steps choose between results that are on topic.
+
+```python theme={null}
+QUESTIONS = {q["id"]: q for q in json.loads(download("questions.json").read_text())}
+SAVED_RESULTS = json.loads(download("search_results.json").read_text())
+
+PAGE_SIZE = 5  # results per search
+MAX_PAGES = 3  # so no answer reads more than 15 results
+
+
+def web_search(query: str) -> list[dict]:
+    """Return ranked results as [{"title", "url", "text"}], at least 15 of them."""
+    raise NotImplementedError(f"No saved results for {query!r}: call your search API here")
+
+
+def search(query: str, page: int) -> list[dict]:
+    """One page of results. Each result gets an id from its rank, such as r1 or r12."""
+    if query not in SAVED_RESULTS:
+        SAVED_RESULTS[query] = web_search(query)
+    ranked = SAVED_RESULTS[query]
+    start = page * PAGE_SIZE
+    return [
+        {"id": f"r{start + i + 1}", **result}
+        for i, result in enumerate(ranked[start : start + PAGE_SIZE])
+    ]
+
+
+for result in search(QUESTIONS["shard_height"]["text"], 0):
+    print(f"{result['id']:<4}{' '.join(result['title'].split())[:40]:<42}{result['url'][:46]}")
+```
+
+```
+r1  About The Shard | History of The Shard    https://www.the-shard.com/about/
+r2  The Shard                                 https://en.wikipedia.org/wiki/The_Shard
+r3  The Shard - The Skyscraper Center         https://www.skyscrapercenter.com/london/the-sh
+r4  The View from The Shard tickets | The Sh  https://www.visitlondon.com/things-to-do/place
+r5  Shard Quarter | The Shard                 https://www.the-shard.com/shard-quarter/
+```
+
+To answer from your own search API, put the call in `web_search()`. The rest of the code
+gets results only through `search()`, so nothing else needs to change.
+
+## Ask Jev for the answer
+
+Getting the answer takes one request. The state holds today's date, the question, and
+the sources, which are the search results the pipeline kept. A `yes_no` question becomes
+a `Noul` question, and a `which` or `how_much` question becomes a `Choice` question with
+the same options. With no sources in the state, Jev answers from what it knows.
+
+```python expandable theme={null}
+@json_cache
+def ask(state: dict, questions: dict, model: str) -> dict:
+    """One System One request. Returns each Noul's P(yes) and each Choice's probabilities."""
+    response = client.system_one(state=state, questions=questions, model=model)
+    return {
+        qid: answer.noul if answer.type == "noul" else answer.probabilities
+        for qid, answer in response.answers.items()
+    }
+
+
+REQUESTS = []  # one entry per request, so answer() can count them
+
+
+def jev(state: dict, questions: dict) -> dict:
+    REQUESTS.append(1)
+    return ask(state, questions, model=TYPESAFE_MODEL)
+
+
+def answer_question(question: dict, meaning: str | None) -> Noul | Choice:
+    about = " Read `question` as being about `meaning`." if meaning else ""
+    if question["type"] == "yes_no":
+        return Noul(
+            instructions=f"The correct answer to `question` is yes.{about}",
+            criteria=NoulCriteria(
+                true="Yes is the correct answer, as of `today`",
+                false="No is the correct answer, as of `today`",
+            ),
+        )
+    return Choice(
+        instructions=f"Which option is the correct answer to `question`, as of `today`?{about}",
+        criteria=question["options"],
+    )
+
+
+def read_answer(question: dict, raw) -> tuple[str, float]:
+    """The answer and its probability: P(yes) or P(no), or the top option's probability."""
+    if question["type"] == "yes_no":
+        return ("yes", raw) if raw >= 0.5 else ("no", 1 - raw)
+    best = max(raw, key=raw.get)
+    return best, raw[best]
+
+
+def text_of(result: dict) -> dict:
+    return {k: result[k] for k in ("title", "url", "text")}
+
+
+def answer_from(question: dict, sources: list[dict], meaning: str | None = None):
+    state = {"today": TODAY, "question": question["text"]}
+    if meaning:
+        state["meaning"] = meaning
+    if sources:
+        state["sources"] = [text_of(s) for s in sources]
+    raw = jev(state, {"answer": answer_question(question, meaning)})["answer"]
+    return read_answer(question, raw)
+
+
+for qid in ("two_plus_two", "voyager_order", "jaguar_speed"):
+    question = QUESTIONS[qid]
+    label, p = answer_from(question, search(question["text"], 0))
+    print(f"{question['text']:<44}{label:>4}  {p:.2f}")
+```
+
+```
+Is 2 + 2 equal to 4?                         yes  0.99
+Did Voyager 1 launch before Voyager 2?        no  0.98
+Can a jaguar reach 200 km/h?                  no  0.97
+```
+
+That is the top-five pipeline: one search and one request per question. All three
+answers are right, and the jaguar answer is only about the cat.
+
+## Step 1: decide whether to search
+
+Before searching, send a request with only the user's question in the state, and ask one
+`Noul` question: can the question be answered from general knowledge, with no need to
+look anything up? On a clear yes, skip the search, and Jev answers the question with no
+search results in the state. This is the
+[screen with a Noul first](/patterns/noul-screen) pattern. An answer given without a
+search has no results to check it against, so the code skips the search only when
+P(yes) is 0.9 or higher (`NO_SEARCH_NEEDED`). Choosing a path by comparing a probability
+to a threshold is [routing by probability](/patterns/probability-routing).
+
+> [!NOTE]
+>
+> Here we have Jev answer the question itself, which suits one as simple as 2 + 2. A
+> question that needs no search could go anywhere else, such as to an LLM. When a Jev
+> request depends on a fact you can look up, [send that fact in the
+> state](/concepts/how-to-build-with-system-one#decompose-the-input-state).
+
+```python expandable theme={null}
+NO_SEARCH_NEEDED = 0.9  # nothing checks an answer given without a search, so it needs a clear yes
+
+NO_SEARCH_QUESTION = Noul(
+    instructions="`question` can be answered correctly from general knowledge, "
+    "with no need to look anything up",
+    criteria=NoulCriteria(
+        true="Arithmetic, a definition, or a well-known fact that does not change",
+        false="A specific figure, date or name that is easy to misremember, a fact "
+        "about recent events, or anything that can change",
+    ),
+)
+
+
+def plan_questions(steps: set) -> dict:
+    """The questions about the question alone, asked in one request before any search."""
+    questions = {"no_search_needed": NO_SEARCH_QUESTION}
+    if "freshness" in steps:
+        questions["changes"] = CHANGES_QUESTION
+    if "meanings" in steps:
+        questions.update(meaning_questions())
+    return questions
+
+
+def plan(question: dict, steps: set) -> dict:
+    return jev({"today": TODAY, "question": question["text"]}, plan_questions(steps))
+
+
+for qid in ("two_plus_two", "kg_in_pound", "voyager_order", "jaguar_speed"):
+    p = plan(QUESTIONS[qid], {"route"})["no_search_needed"]
+    verdict = "answer now" if p >= NO_SEARCH_NEEDED else "search"
+    print(f"{QUESTIONS[qid]['text']:<56}{p:.2f}  {verdict}")
+```
+
+```
+Is 2 + 2 equal to 4?                                    0.99  answer now
+How many kilograms are in one pound?                    0.87  search
+Did Voyager 1 launch before Voyager 2?                  0.47  search
+Can a jaguar reach 200 km/h?                            0.65  search
+```
+
+"Is 2 + 2 equal to 4?" reads 0.99 and skips the search. The kilograms question reads
+0.87. That leans towards yes, but it is under 0.9, so the pipeline searches. The Voyager
+question reads 0.47 and searches. Voyager 2 launched 16 days before Voyager 1, which is
+the kind of easy-to-misremember fact that needs a search. The jaguar question reads 0.65
+and searches too.
+
+Over all 16 questions, three skip the search, and all three answers are right.
+
+## Step 2: keep the results that answer the question
+
+Ask one `Noul` question per result: does this result help answer the question? Put the
+five results of a page in the state together, keyed by their ids. Each question points
+at one result by its id, so one request, the screening request, checks a whole page.
+Drop a result whose P(yes) is under 0.5 (`RELEVANT`) before the answer request. This is
+[screen with a Noul first](/patterns/noul-screen), applied to each result. The
+[classifying RAG passages](/cookbooks/classifying_rag_passages) cookbook filters
+passages from a document store the same way.
+
+```python expandable theme={null}
+RELEVANT = 0.5  # keep a result unless Jev leans towards no
+
+
+def relevant_question(result_id: str, meaning: str | None) -> Noul:
+    about = " about `meaning`" if meaning else ""
+    return Noul(
+        instructions=f"`results.{result_id}` helps answer `question`{about}",
+        criteria=NoulCriteria(
+            true="The result states or directly supports an answer to the question",
+            false="The result is about something else, or mentions the topic without "
+            "saying anything that answers the question",
+        ),
+    )
+
+
+def screen_questions(page: list[dict], steps: set, meaning: str | None) -> dict:
+    """One Noul per result for each check the enabled steps add."""
+    questions = {}
+    for r in page:
+        questions[f"{r['id']}_relevant"] = relevant_question(r["id"], meaning)
+        if "quality" in steps:
+            questions[f"{r['id']}_low_quality"] = low_quality_question(r["id"])
+        if "freshness" in steps:
+            questions[f"{r['id']}_out_of_date"] = out_of_date_question(r["id"])
+    return questions
+
+
+def screen(question: dict, page: list[dict], steps: set, meaning=None, changes=None):
+    """Split a page into kept and dropped results, with the reason for each drop."""
+    state = {"today": TODAY, "question": question["text"]}
+    if meaning:
+        state["meaning"] = meaning
+    state["results"] = {r["id"]: text_of(r) for r in page}
+    answers = jev(state, screen_questions(page, steps, meaning))
+    kept, dropped = [], []
+    for r in page:
+        # Steps 4 and 5 add the low_quality and out_of_date answers.
+        low_quality = answers.get(f"{r['id']}_low_quality")
+        out_of_date = answers.get(f"{r['id']}_out_of_date")
+        if answers[f"{r['id']}_relevant"] < RELEVANT:
+            dropped.append((r, "not relevant"))
+        elif low_quality is not None and low_quality >= LOW_QUALITY:
+            dropped.append((r, "low quality"))
+        elif out_of_date is not None and changes != "never" and out_of_date >= OUT_OF_DATE:
+            dropped.append((r, "out of date"))
+        else:
+            kept.append(r)
+    return kept, dropped
+
+
+def show_screen(qid: str, steps: set, page_number: int = 0, changes=None):
+    question = QUESTIONS[qid]
+    page = search(question["text"], page_number)
+    kept, dropped = screen(question, page, steps, None, changes)
+    print(question["text"])
+    for r in kept:
+        print(f"  keep  {r['id']:<4}{' '.join(r['title'].split())[:60]}")
+    for r, why in dropped:
+        print(f"  drop  {r['id']:<4}{' '.join(r['title'].split())[:44]:<46}{why}")
+
+
+show_screen("jaguar_speed", {"relevance"}, page_number=1)
+```
+
+```
+Can a jaguar reach 200 km/h?
+  keep  r6  How Fast Can Jaguars Run? Unveiling the Speed of the America
+  drop  r7  A jaguar doesn’t mind getting its feet wet—o  not relevant
+  drop  r8  Jaguar                                        not relevant
+  drop  r9  Jaguar (Panthera onca) | U.S. Fish & Wildlif  not relevant
+  drop  r10 Movement ecology of jaguars and predator-pre  not relevant
+```
+
+This is the second page of results for the jaguar question. All five are about jaguars,
+and only `r6` gives a top speed, about 80 km/h. The other four describe how jaguars hunt
+and where they live, so the relevance check drops all four.
+
+## Step 3: collapse duplicate results
+
+The same page can come back twice under two addresses, and a news story can come back
+from the outlet that wrote it and again from each site that republished it. A copy adds
+no new facts. If the answer depends on how many sources agree, a copy makes one source
+count twice.
+
+Ask one `Noul` question per pair of results: is the new result a copy of one ranked
+above it? Each new result is checked against every result kept before it, and all the
+pairs for a page go in one request. A copy is dropped, and the higher-ranked result
+stays. This is the
+[collapse duplicates](/patterns/collapse-duplicates) pattern.
+
+```python expandable theme={null}
+DUPLICATE = 0.7  # drop a result only when it is clearly a copy
+
+
+def duplicate_question(new_id: str, earlier_id: str) -> Noul:
+    return Noul(
+        instructions=f"`results.{new_id}` is a copy of `results.{earlier_id}`",
+        criteria=NoulCriteria(
+            true="The same page or article: the same text at another address, a mirror, "
+            "a republished copy, or a page that repeats the other almost word for word",
+            false="Different pages, even if they agree on the facts or cover the same event",
+        ),
+    )
+
+
+def collapse_duplicates(kept_before: list[dict], new: list[dict]):
+    """Drop each new result that copies a result ranked above it."""
+    pool = kept_before + new
+    if not new or len(pool) < 2:
+        return new, []
+    questions = {
+        f"{n['id']}_copies_{e['id']}": duplicate_question(n["id"], e["id"])
+        for i, n in enumerate(pool)
+        if n in new
+        for e in pool[:i]
+    }
+    answers = jev({"results": {r["id"]: text_of(r) for r in pool}}, questions)
+    unique, copies = [], []
+    for n in new:
+        copy_of = [
+            e
+            for e in kept_before + unique
+            if answers.get(f"{n['id']}_copies_{e['id']}", 0) >= DUPLICATE
+        ]
+        if copy_of:
+            copies.append((n, copy_of[0]))
+        else:
+            unique.append(n)
+    return unique, copies
+
+
+for qid in ("shard_height", "world_cup_winner"):
+    question = QUESTIONS[qid]
+    first, _ = screen(question, search(question["text"], 0), {"relevance"})
+    second, _ = screen(question, search(question["text"], 1), {"relevance"})
+    unique, copies = collapse_duplicates(first, second)
+    print(f"{question['text']}  ({len(first) + len(second)} relevant results)")
+    for n, e in copies:
+        print(f"  {n['id']:<4}copies {e['id']:<4}{n['url'][:64]}")
+    if not copies:
+        print("  no copies")
+```
+
+```
+How tall is The Shard in London?  (10 relevant results)
+  r7  copies r3  https://www.skyscrapercenter.com/building/building/451
+Which country won the most recent FIFA men's World Cup?  (10 relevant results)
+  no copies
+```
+
+The Shard's `r7` is the same Skyscraper Center page as `r3`, at a second address, and
+the check drops it. The World Cup results include a BBC match report, a BBC live page
+and several FIFA pages about the same final. They agree on every fact, and none of them
+counts as a copy, because each is a separate page.
+
+In this run, every copy sits past the first page of five results. So this step drops
+results only once the pipeline reads past the first page.
+
+## Step 4: drop low-quality sources
+
+Some results answer the question but come from pages written to rank high in search
+rather than to inform: converter sites, homework-answer sites, fact lists with no author.
+Add a second `Noul` question per result to the same screening request. The pipeline
+already sends that request, so this step adds no requests. Putting extra questions in a
+request you already send, and letting the code decide which answers to use, is
+[speculative fan-out](/patterns/fan-out).
+
+```python theme={null}
+LOW_QUALITY = 0.7  # drop a source only on a clear yes
+
+
+def low_quality_question(result_id: str) -> Noul:
+    return Noul(
+        instructions=f"`results.{result_id}` is a low-quality source",
+        criteria=NoulCriteria(
+            true="A page written to rank in search: a content farm, a homework-answer or "
+            "quiz site, an unattributed fact list, or a page that copies other sites",
+            false="A primary, official, reference, news, academic or expert source",
+        ),
+    )
+
+
+show_screen("kg_in_pound", {"relevance", "quality"})
+print()
+show_screen("great_wall_orbit", {"relevance", "quality"})
+```
+
+```
+How many kilograms are in one pound?
+  keep  r1  Pound (mass)
+  keep  r2  SYB_z_Annex III_for pdf
+  drop  r3  Conversion list from Pounds to Kilograms (ve  low quality
+  drop  r4  Lbs to Kg Converter (Pounds to Kilograms) |   low quality
+  drop  r5  1 Pounds to Kilograms Converter (lb → kg) -   low quality
+
+Can you see the Great Wall of China with the naked eye from low Earth orbit?
+  keep  r1  Feature
+  keep  r2  Is the Great Wall of China visible from space?
+  keep  r4  No, You Can’t See the Great Wall of China from Space | Scien
+  keep  r5  Can You See the Great Wall of China from Space?
+  drop  r3  Is the Great Wall visible from space with th  low quality
+```
+
+For the kilograms question, the three converter sites are dropped, and the Wikipedia
+article and a UN statistical yearbook stay. For the Great Wall, a fact-check site is
+dropped, and pages from NASA and Scientific American stay. Neither answer changes. What
+changes is which results each answer reads.
+
+## Step 5: check that results are current
+
+Some answers change over time. "The most recent World Cup" had a different answer in
+June, and a page written before July can still rank high. Ask two more questions:
+
+* In the request before the search, a `Choice` question: how fast can the answer change?
+  On `years` or `weeks`, the question goes to search even when step 1 would skip it,
+  because what Jev remembers can be out of date.
+* In the screening request, one more `Noul` question per result: is this result out of
+  date as of today? The code drops a result for being out of date only when the
+  question's answer can change.
+
+Both questions go in requests the pipeline already sends, so this step is speculative
+fan-out too.
+
+```python expandable theme={null}
+OUT_OF_DATE = 0.7  # drop a result only when it is clearly out of date
+
+CHANGES_QUESTION = Choice(
+    instructions="How fast can the correct answer to `question` change?",
+    criteria={
+        "never": "Never: arithmetic, science, geography, or a fixed fact about the past",
+        "years": "Over years: a record, a ranking, a population, the tallest or largest",
+        "weeks": "Within weeks or months: the latest release, the most recent winner, "
+        "the current holder of a post, an upcoming event",
+    },
+)
+
+
+def out_of_date_question(result_id: str) -> Noul:
+    return Noul(
+        instructions=f"`results.{result_id}` is out of date for `question` as of `today`",
+        criteria=NoulCriteria(
+            true="It describes an earlier state of affairs: an older release, a previous "
+            "winner, or plans that have since happened",
+            false="What it says still holds on `today`",
+        ),
+    )
+
+
+def how_fast(question: dict) -> str:
+    changes = plan(question, {"route", "freshness"})["changes"]
+    return max(changes, key=changes.get)
+
+
+for qid in ("latest_python", "jwst_operating", "voyager_order"):
+    print(f"{QUESTIONS[qid]['text']:<56}{how_fast(QUESTIONS[qid])}")
+print()
+show_screen(
+    "jwst_operating",
+    {"relevance", "quality", "freshness"},
+    page_number=1,
+    changes=how_fast(QUESTIONS["jwst_operating"]),
+)
+```
+
+```
+What is the latest stable version of Python?            weeks
+Is the James Webb Space Telescope still operating?      weeks
+Did Voyager 1 launch before Voyager 2?                  never
+
+Is the James Webb Space Telescope still operating?
+  keep  r6  Press Releases | ESA/Webb
+  keep  r7  Webb FAQs - NASA Science
+  keep  r9  James Webb Space Telescope
+  drop  r8  Fact Sheet - NASA Science                     not relevant
+  drop  r10 James Webb Space Telescope status: Jan 2026   out of date
+```
+
+The questions about the latest Python version and about whether the telescope still
+works both come back `weeks`, so both go to search. On the second page of telescope
+results, the January 2026 status report is dropped as out of date: it is from ten months
+before `today`. The NASA fact sheet is dropped too, as not relevant: it describes the
+telescope but gives no status.
+
+## Step 6: split a question that has two meanings
+
+"Can a jaguar reach 200 km/h?" has one right answer for the cat and another for the car.
+A search API can return results for only one of them, and the pipeline then answers
+for that meaning alone.
+
+Add one `Noul` question per meaning to the request before the search: could a reader take
+the question to be about an animal, about a vehicle, about a place, and so on? You set
+the list of meanings; ours covers the kinds of things our questions ask about. Use one
+Noul question per meaning, rather than one Choice question over all of them, so that
+more than one meaning can come back yes. That is the "one Noul question per option"
+variant of the [companion Noul](/patterns/companion-noul) pattern.
+
+When two or more meanings reach 0.6 (`MEANING_FITS`), the pipeline runs once for each of
+the two most likely. Each run adds its meaning to the search query and to the state of
+every request, so the results, the screening and the answer are all about that meaning.
+
+```python expandable theme={null}
+MEANINGS = {
+    "animal": "an animal",
+    "vehicle": "a car, a car maker, or another vehicle",
+    "place": "a place, such as a country, island or city",
+    "software": "a programming language or other software",
+    "substance": "a chemical element or other substance",
+    "space_object": "a planet, moon or other object in space",
+}
+MEANING_FITS = 0.6  # a meaning counts when Jev leans clearly towards yes
+MAX_MEANINGS = 2  # each meaning is a whole run of the pipeline, so run the two most likely
+
+
+def meaning_questions() -> dict:
+    return {
+        f"means_{name}": Noul(
+            instructions=f"A reader could take `question` to be about {description}",
+            criteria=NoulCriteria(
+                true=f"The question names something, and {description} goes by that "
+                "name; the rest of the question does not rule it out",
+                false=f"Nothing that is {description} goes by the name in the question, "
+                "or the question's wording makes clear it is about something else",
+            ),
+        )
+        for name, description in MEANINGS.items()
+    }
+
+
+def meanings_of(plan_answers: dict) -> list[str]:
+    """The meanings that fit, most likely first, at most MAX_MEANINGS of them."""
+    fits = [m for m in MEANINGS if plan_answers[f"means_{m}"] >= MEANING_FITS]
+    return sorted(fits, key=lambda m: -plan_answers[f"means_{m}"])[:MAX_MEANINGS]
+
+
+for qid in ("jaguar_speed", "java_age", "mercury_liquid", "latest_python", "shard_height"):
+    answers = plan(QUESTIONS[qid], {"route", "freshness", "meanings"})
+    ranked = sorted(MEANINGS, key=lambda m: -answers[f"means_{m}"])[:3]
+    top = "  ".join(f"{m} {answers[f'means_{m}']:.2f}" for m in ranked)
+    print(f"{QUESTIONS[qid]['text']:<46}{top}")
+```
+
+```
+Can a jaguar reach 200 km/h?                  animal 0.98  vehicle 0.78  software 0.26
+Is Java more than 100 years old?              software 0.98  place 0.69  animal 0.58
+Is Mercury liquid at room temperature?        substance 0.98  space_object 0.69  software 0.57
+What is the latest stable version of Python?  software 1.00  animal 0.32  vehicle 0.20
+How tall is The Shard in London?              software 0.10  substance 0.10  animal 0.09
+```
+
+Jaguar, Java and Mercury each have two meanings above 0.6: the jaguar is an animal and
+a car, Java is a programming language and an island, and Mercury is a metal and a
+planet. "Python" comes back as software alone, because "stable version" rules out
+the snake. The Shard fits none of the six kinds, so it gets one run with no meaning
+added.
+
+The third meanings come close: an animal reads 0.58 for Java, and software reads 0.57
+for Mercury, both just under 0.6. If a third meaning passed, it would cost a third run
+with a third search, so `MAX_MEANINGS` keeps only the two most likely.
+
+## Step 7: read more results until the answer settles
+
+Five results can be too few for one question and more than enough for another. Read a
+page, answer, and decide whether to read the next page:
+
+* Stop when the answer's probability reaches `SETTLED` (0.95).
+* Stop when the last page kept the same answer and moved its probability by less than
+  `STEADY` (0.03): the answer has stopped moving.
+* Stop after `MAX_PAGES` (3) pages, and return the answer as it stands.
+
+The answer's probability decides whether to keep reading, so this is
+[routing by probability](/patterns/probability-routing) run in a loop.
+
+```python expandable theme={null}
+SETTLED = 0.95  # a clear answer: stop reading
+STEADY = 0.03  # the last page moved the answer less than this: stop reading
+
+
+def read_until_settled(question: dict, query: str, steps: set, meaning=None, changes=None):
+    kept, history, searches = [], [], 0
+    for page_number in range(MAX_PAGES if "loop" in steps else 1):
+        page = search(query, page_number)
+        searches += 1
+        new = page
+        if "relevance" in steps:
+            new, _ = screen(question, page, steps, meaning, changes)
+        if "duplicates" in steps:
+            new, _ = collapse_duplicates(kept, new)
+        kept += new
+        history.append(answer_from(question, kept, meaning))
+        if history[-1][1] >= SETTLED:
+            break
+        if len(history) > 1:
+            (before, p_before), (now, p_now) = history[-2:]
+            if now == before and abs(p_now - p_before) < STEADY:
+                break
+    return {"answer": history[-1], "history": history, "sources": kept, "searches": searches}
+
+
+LOOP_STEPS = {"relevance", "duplicates", "quality", "freshness", "loop"}
+for qid, meaning in (("jaguar_speed", "animal"), ("jaguar_speed", "vehicle")):
+    question = QUESTIONS[qid]
+    query = f"{question['text']} (meaning {MEANINGS[meaning]})"
+    run = read_until_settled(question, query, LOOP_STEPS, MEANINGS[meaning])
+    trail = "  ->  ".join(f"{label} {p:.2f}" for label, p in run["history"])
+    print(f"{meaning:<9}{trail}   ({len(run['sources'])} results kept)")
+```
+
+```
+animal   no 0.97   (2 results kept)
+vehicle  yes 0.90  ->  yes 0.92   (9 results kept)
+```
+
+The cat answer settled on the first page: two results passed the checks, and the answer
+was no at 0.97. The car answer took two pages. After the first page it was yes at 0.90,
+under `SETTLED`, so the pipeline read a second page. That page moved it by 0.02, to
+0.92. The move was smaller than `STEADY`, so the loop stopped there, with nine results
+kept.
+
+## Put the steps together
+
+The `answer()` function first sends the request before the search. Then it either
+answers without searching, or reads results until the answer settles, once per meaning.
+The `steps` argument lists the steps to switch on, so one function runs every version of
+the pipeline on this page. The [web search answers](/demos/web-search-answers) page takes
+the jaguar question through each version, one step at a time.
+
+```python expandable theme={null}
+def answer(question: dict, steps: set) -> dict:
+    REQUESTS.clear()
+    runs, searches, changes, meanings = [], 0, None, []
+    if steps & {"route", "freshness", "meanings"}:
+        planned = plan(question, steps)
+        if "freshness" in steps:
+            changes = max(planned["changes"], key=planned["changes"].get)
+        if "meanings" in steps:
+            meanings = meanings_of(planned)
+        may_skip = changes in (None, "never") and len(meanings) < 2
+        if "route" in steps and may_skip and planned["no_search_needed"] >= NO_SEARCH_NEEDED:
+            runs.append({"meaning": None, "answer": answer_from(question, []), "sources": []})
+    if not runs:
+        for meaning in meanings if len(meanings) > 1 else [None]:
+            query, about = question["text"], None
+            if meaning:
+                about = MEANINGS[meaning]
+                query = f"{query} (meaning {about})"
+            run = read_until_settled(question, query, steps, about, changes)
+            searches += run["searches"]
+            runs.append({"meaning": meaning, "answer": run["answer"], "sources": run["sources"]})
+    return {"runs": runs, "searches": searches, "requests": len(REQUESTS)}
+
+
+ALL_STEPS = {"route", "relevance", "duplicates", "quality", "freshness", "meanings", "loop"}
+for qid in ("two_plus_two", "java_age"):
+    result = answer(QUESTIONS[qid], ALL_STEPS)
+    print(QUESTIONS[qid]["text"])
+    for run in result["runs"]:
+        label, p = run["answer"]
+        print(f"  {run['meaning'] or '-':<10}{label:>4}  {p:.2f}  from {len(run['sources'])} results")
+    print(f"  {result['searches']} searches, {result['requests']} requests")
+```
+
+```
+Is 2 + 2 equal to 4?
+  -          yes  0.99  from 0 results
+  0 searches, 2 requests
+Is Java more than 100 years old?
+  software    no  0.98  from 5 results
+  place      yes  0.86  from 6 results
+  3 searches, 10 requests
+```
+
+"Is 2 + 2 equal to 4?" costs two requests and no search: the request before the search,
+and the answer request. The Java question splits into the language
+and the island, and costs three searches and ten requests. The island run read a second
+page, then stopped because its answer, yes at 0.86, moved by less than `STEADY`.
+
+## Measure each step
+
+Run all 16 questions through each version of the pipeline, adding one step at a time. A
+question with two meanings counts as right only when the pipeline answers both meanings
+and gets both right. In the table, "Results read" counts the results in each final
+answer request, added up over all 16 questions. "Requests" counts the requests sent to
+Jev.
+
+```python expandable theme={null}
+STAGES = [
+    ("Top five results", set()),
+    ("+ decide whether to search", {"route"}),
+    ("+ keep relevant results", {"route", "relevance"}),
+    ("+ collapse duplicates", {"route", "relevance", "duplicates"}),
+    ("+ drop low-quality sources", {"route", "relevance", "duplicates", "quality"}),
+    ("+ check results are current", ALL_STEPS - {"meanings", "loop"}),
+    ("+ split two meanings", ALL_STEPS - {"loop"}),
+    ("+ read until settled", ALL_STEPS),
+]
+
+
+def is_right(question: dict, result: dict) -> bool:
+    expected = question["answer"]
+    given = {run["meaning"]: run["answer"][0] for run in result["runs"]}
+    if isinstance(expected, dict):
+        return all(given.get(meaning) == label for meaning, label in expected.items())
+    return all(label == expected for label in given.values())
+
+
+rows = [
+    "| Pipeline | Right answers | Searches | Results read | Requests |",
+    "|---|---|---|---|---|",
+]
+for name, steps in STAGES:
+    right = searches = results_read = requests = 0
+    for question in QUESTIONS.values():
+        result = answer(question, steps)
+        right += is_right(question, result)
+        searches += result["searches"]
+        results_read += sum(len(run["sources"]) for run in result["runs"])
+        requests += result["requests"]
+    rows.append(
+        f"| {name} | {right} of {len(QUESTIONS)} | {searches} | {results_read} | {requests} |"
+    )
+display(Markdown("\n".join(rows)))
+```
+
+| Pipeline | Right answers | Searches | Results read | Requests |
+| - | - | - | - | - |
+| Top five results | 13 of 16 | 16 | 80 | 16 |
+| + decide whether to search | 13 of 16 | 13 | 65 | 32 |
+| + keep relevant results | 13 of 16 | 13 | 63 | 45 |
+| + collapse duplicates | 13 of 16 | 13 | 63 | 58 |
+| + drop low-quality sources | 13 of 16 | 13 | 56 | 57 |
+| + check results are current | 13 of 16 | 13 | 55 | 57 |
+| + split two meanings | 16 of 16 | 16 | 68 | 67 |
+| + read until settled | 16 of 16 | 19 | 74 | 75 |
+
+The first five steps keep 13 of 16 right and cut the results read from 80 to 55. The
+three questions that skip the search account for 15 of that cut. The low-quality check
+drops seven results, the relevance check two, and the freshness check one. The duplicate
+check drops none, because in this run every copy sits past the first page.
+
+Splitting the three names with two meanings takes the right answers to 16 of 16, and
+adds three searches. Reading until settled adds three more: a second page for each of
+the three answers still under `SETTLED` after the first page.
+
+The steps cost requests to Jev: 75 for the 16 questions, against 16 for the top-five
+pipeline. A question that goes to search sends the request before the search. Then, for
+each page it reads, it sends a screening request, a duplicate check and an answer
+request.
+
+## Open it in the playground
+
+The link opens the request the full pipeline sends for "Can a jaguar reach 200 km/h?"
+before it searches.
+
+```python theme={null}
+playground_link = make_playground_link(
+    {"today": TODAY, "question": QUESTIONS["jaguar_speed"]["text"]},
+    plan_questions(ALL_STEPS),
+)
+display(Markdown(f"🔗 [Open in the TypeSafe playground]({playground_link})"))
+```
+
+[Open in the TypeSafe playground →](https://console.typesafe.ai/playground#share/N4IgJg9gxgrgtgUwHYBcAqCAeKQC4AEIwAOiChGAIYCepBpATAAwMBsAtAIyftukA0+UgEcYCAM4oAlhCR0hIAMKUk+SvgBWlAOYxKAJ3z6ElKAAt8zJvgDWcAPRmA-KQC+IQSAAO+iHC8o4hjYeIQkIEgQAPriJvrmUUgICGAp8uEo1F4I8qSRMAA2AgpSSJL6MFDSsuK5IAAGohLVSPX4UCr4AEYIamUA7gjGYO0Q+sZVBdT4AGa+cPjayEOUBbaR-QUpS4L9UigWkfhJKfjk+AUQEDZ91Ael2vgwXsWkUPr7Q1KU6aQoFTlQqQAIIfA6IaRQQTqVIzUr7GRIQRjNT4QYFArsGwbVQzUwoM5mSgEyASY4QAnmFRLV4gPEFWJ1YH4cTZKBSOFQWZSXTGQRUFC9FFISiIQnE-BScT4EziabnOBS4yIOA9fTQ2b4tRdCAwAkTZAEhAAN0N4mRhhUdzMD3FlM6VKQNJArlcgjeRKdEl+ZCygPoIHMECkUEB7pApXKlRatSBIAAEhB+prJO1OgdelAxhMCSpxINDOdGmJJIi2o6li4PAp3p8Pj9QuEkqb9HUAHImoYEAz7MwQkOCcTs5ChwRLCDafSULxmagW1FwzCnPFVbW6gkZ-BeSiSWnUOKxgMAeRb+H3BnE3aMCCz+jAGqnSBsDw1XggXkKxMRgk3KFWW1TFECgMJZd2rUhBgQGxDwUAB1XtSjRZJoPwFE4FkA5L0JXpgMFVNjC2HcEB-MxenQ-Cb0NNFSiSdVsPaGBxioswIAKVJDAgGZUTfSRoVUZ4s0VJ0ZVNVA3DdBREDzKIVCkOBVh9TJsjqfIinAiMyn+aNERgkFr0odjRkKEY-xsXpi2aMszggbpekoHU9T6Po5IU9Ta0FetFIBOo0FI-AmlLWRjlFMlxD8BB7idPiRk6WT5LWbQIDJLp5SJAkRUQABuejjEArjNwClp8FJaVIn1Qpen2VC9VpelGTjNsKRtYSDglKUnLi1ZFiS6UUvojLKtUAqSxaedhss2QAHJpX6MYwFteSzOlKBCMMKr2vs9cWXCyLHgQBlAVdcMpLKKJTRtFb-XwDI-RU3U1PDSMtKqHSmX0wys2Ms5KDM-ALMC1prNstdHPUDo6LBgx8EWoZ5xUJqhnwc6Qy2Wl3K+BsCAyby4183pCsRYLEGlMKIWa7RotRcGNXB6Gfth1DLTK0jDGRy7uuS1KJQG7LN1yglOPogmgpK8lyq2SUBZq9S6qu0hGt2u1JWlSGIbTQwYbolF4YzVmEAuiXEs5-qQslIa-OFpFGaFkbEWmtE5oW+nltWyXlZBglSYi8mZQO8TjpMU6vGA0NFNuuNVNpJ6Khemo3uMAzEc+tjvt+-6Wjac4eg97iQ+IllKgsHcqd1VB9DnZXgKQEYUXZTI0bBDGvLEHyLdtoKBpJnbycp9Rg9MfPxELtQVaMsuK6lKua8MOvpiN3qufSkLeb8-nUPytuJtUUWyqMCq3fXWrVnqgMFZ91qCQ2rc88HYfi7B0v-gn8Qp+t2eOYXk2xUQ8aAbGzeAb21mneJ2S12iu3WirByntu62n2vVI6klA7iBiJxFA-QDBXRuspCO90o6aRjjGeOJgPr3RMvTP6ltM42WzptUGW5fCTlFEJR4VddA6CFBxXW20ZjoMwQ3Os3xm5yxAHjfy7dVCd22mTF8fQYoMInFOOALCLjUj0Esa2CNDBhV4Rg4wH9uiLyJggFevQ16C1-kVHeFI94SyqofGWx8RFn1tBfd2fdGFKJUWw9RnDULcJ0Xw-R89DFf0GjbLe-98YSKAY7YSMMXZxDdhtaB0jvZwL9i6CSpATooKHl0SQKhQ6Nj+OHAMkd1LR20nHOMzIE6kK+qZcyVCga0NSWDUiioOhrH2ggRAqBNEBJgAUv8SBinhnRp5EpZAcYBjEZbYxXcZFRTkVTTpIYuq9P6QLLhLMC4jKKb0EJfU3E8xys0deESAbFR6mLWxlUpYoCPpk0+TVXFpXce0dZ3TfZ9KoiiLR+zCljKObck5fkBpmyuaNa2li7YzTiY8BJ4CkmQJzl7RW8DDrZJALkmI25QxRAgF0DQN4nnTKUiIipj0CHVLKMQxOM8yGp2aRI6hwM6G5mvioCKgh0JBQBdw4lpLVyIVZAPARHkhEUtmQoeZEjFlpN2r3blSQUB8quKoQVezhVkqheK0MBjwXc2XucvK0LCbWPFg86q5Lwyy3bG8lqHyr79zVRqgVuzEa6tFaoA1oLjabkhT-ABMKURwqmgikB8TnYoqhmizlSqfZYvEu4Tw04pAADUhjiERKEEAxpOAuiAA)
+
+
 # Made with Jev
 Source: https://docs.typesafe.ai/demos
 
@@ -24339,6 +25302,10 @@ Each page shows a project running, then explains how it works: the questions it 
 > [card] [Smart home assistant](/demos/smart-home)
 >
 > An assistant for requests like "Turn off all of the lights in the house". It asks Jev every question it might need in one call, and code ignores the answers that don't apply. It calls an LLM to split a request that asks for several actions, and to reply to general questions or chat.
+
+> [card] [Web search answers](/demos/web-search-answers)
+>
+> Answer questions from a web search API with seven small Jev decisions in front of the answer: whether to search, which results to read, which are copies, when to stop, and when a name has two meanings.
 
 > [card] [Content audit](/demos/content-audit)
 >
@@ -24942,13 +25909,78 @@ This approach optimizes for a minimum number of questions, but it ends up being 
 
 The assistant calls an LLM in two cases, both where it needs generated text:
 
-**Splitting a compound user request:** One of the questions in this demo is a Noul question identifying if the user request is asking for more than one distinct action. If this is true, the system uses an LLM to split the request into a list of atomic commands. The split requests are then evaluated by Jev individually.
+**Splitting a compound user request:** One of the questions in this demo is a Noul question identifying if the user request is asking for more than one distinct action. If this is true, the system uses an LLM to split the request into a list of atomic commands. The split requests are then evaluated by Jev individually. Asking a yes/no question to decide whether the LLM runs is the [screen with a Noul first](/patterns/noul-screen) pattern.
 
 **Falling back to a conversational LLM:** When Jev determines that the user query is a request for general information or conversation, the system calls an LLM to generate a freeform response. This allows an interactive system to handle requests with known deterministic behavior in a fast and cost efficient way, while still allowing for the flexibility provided by a generative LLM when needed. Jev's initial response is so fast compared to the LLM response that it adds negligible latency to the overall system.
 
 ## The code
 
 This demo is a simple Vite/React single-page app that uses the TypeSafe API to evaluate user requests. We plan to open-source the code, and will link it here when it's published.
+
+
+# Answering from web search, one decision at a time
+Source: https://docs.typesafe.ai/demos/web-search-answers
+
+Build an assistant that answers questions from web search results, adding one Jev check at a time: whether to search, which results to read, when to stop reading, and when a question has two meanings.
+
+![Seven decisions, shown one at a time on example questions: whether to search at all; whether each result is relevant, a copy, low quality or out of date; whether the question has two meanings; and whether the answer is clear enough to stop reading. The last frame shows where each decision runs in the pipeline: before searching, on each page of results, or at the answer.](https://mintcdn.com/ts-docs/jZ-htcqUIbQ66O7B/demos/web-search-answers-hero-light.gif?s=04b6e15a54749d9ca3a09736dc1b9916)
+
+## The problem
+
+The simplest web search assistant searches, gives the top five results to a model, and returns the model's answer. Ask it "Can a jaguar reach 200 km/h?" and the top five results are all about the cat, so it answers no. The Jaguar F-Type car reaches 300 km/h, so for the car the answer is yes. The same assistant also searches the web to check that 2 + 2 is 4. It trusts a unit-converter site as much as an encyclopedia.
+
+## Why Jev fits
+
+Each of these problems comes down to one question about the user's question or about one result: does this question need a search, does this result answer it, is this result a copy of that one, could this name mean something else. You ask Jev each one as a yes/no (Noul) or pick-one (Choice) question, and get back a probability. Your pipeline reads the probabilities and decides what to search for, which results to read, and when to stop. For the jaguar question, Jev gives a high probability to both the animal and the car meanings, and the pipeline answers once for each.
+
+## Add seven steps
+
+The pipeline asks Jev the questions for the seven steps in four requests: one about the user's question before any search, one that checks each page of five results, one that checks each page for copies, and one for the answer itself.
+
+| Step | What Jev answers | Question type | What the pipeline does | Pattern |
+| - | - | - | - | - |
+| Decide whether to search | Can this be answered from general knowledge? | Noul | Answers without searching when Jev is confident | [Screen with a Noul first](/patterns/noul-screen) |
+| Keep relevant results | Does this result help answer the question? | Noul question per result | Keeps the results that help | [Screen with a Noul first](/patterns/noul-screen) |
+| Collapse duplicates | Is this result a copy of an earlier one? | Noul question per pair | Drops copies | [Collapse duplicates](/patterns/collapse-duplicates) |
+| Drop low-quality sources | Is this result a low-quality source? | Noul question per result | Drops low-quality results | [Speculative fan-out](/patterns/fan-out) |
+| Check results are current | How fast can the answer change? Is this result out of date? | Choice question, then Noul question per result | Searches when the answer can change, even if the first step would skip the search, and drops out-of-date results | [Speculative fan-out](/patterns/fan-out) |
+| Split two meanings | Could the question be about an animal? a vehicle? a place? | Noul question per meaning | Runs the pipeline once for each likely meaning, up to two | [Companion Noul](/patterns/companion-noul) |
+| Read until settled | The probability of the answer itself | Noul or Choice | Reads another page of five results until the answer is clear or stops changing | [Routing by probability](/patterns/probability-routing) |
+
+## Step through one question
+
+Pick a step to see what it changes for "Can a jaguar reach 200 km/h?".
+
+Can a jaguar reach 200 km/h?
+
+The pipeline at this step
+
+<pre />
+
+Recorded jev-1.14.0 answers on search results saved on 26 November 2026.
+
+## Measure each step
+
+We wrote 16 test questions. Three are about names with two meanings. On 26 November 2026 we saved the top 15 search results for each one. The [cookbook](/cookbooks/web_search_answers) runs the questions through each version of the pipeline, adding one step at a time. A question with two meanings counts as right only when the pipeline answers both meanings correctly.
+
+| Pipeline | Right answers | Searches | Results read | Requests |
+| - | - | - | - | - |
+| Top five results | 13 of 16 | 16 | 80 | 16 |
+| + decide whether to search | 13 of 16 | 13 | 65 | 32 |
+| + keep relevant results | 13 of 16 | 13 | 63 | 45 |
+| + collapse duplicates | 13 of 16 | 13 | 63 | 58 |
+| + drop low-quality sources | 13 of 16 | 13 | 56 | 57 |
+| + check results are current | 13 of 16 | 13 | 55 | 57 |
+| + split two meanings | 16 of 16 | 16 | 68 | 67 |
+| + read until settled | 16 of 16 | 19 | 74 | 75 |
+
+The first five steps keep every right answer and give the model fewer, better-chosen results: 55 instead of 80. Splitting two meanings fixes the three questions that the top-five pipeline answered for only one meaning. The cost is more requests to Jev.
+
+## Build it
+
+> [card] [Answers from web search](/cookbooks/web_search_answers)
+>
+> The cookbook has the code for every step, run on the 16 questions and their saved search results. It runs without an API key. To use your own search API, edit one function.
 
 
 # Images
@@ -25608,14 +26640,14 @@ The fastest way to add Jev to your project is to have your coding agent write th
 >
 > Run these two commands in your terminal:
 >
-> ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```bash theme={null}
 > claude plugin marketplace add typesafe-ai/skills
 > claude plugin install typesafe@typesafe-ai
 > ```
 
 > [tab] Other agents
 >
-> ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```bash theme={null}
 > npx skills add typesafe-ai/skills --skill typesafe-ai
 > ```
 >
@@ -25625,7 +26657,7 @@ The fastest way to add Jev to your project is to have your coding agent write th
 >
 > Paste this prompt into your coding agent:
 >
-> ```text wrap theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```text wrap theme={null}
 > Install the TypeSafe skill. If you're in Claude Code, run `claude plugin marketplace add typesafe-ai/skills`, then `claude plugin install typesafe@typesafe-ai`. If you're in another agent, run `npx skills add typesafe-ai/skills --skill typesafe-ai` and select your agent. Use one installation method. You can read the skill directly at https://github.com/typesafe-ai/skills/blob/main/skills/typesafe-ai/SKILL.md (raw: https://raw.githubusercontent.com/typesafe-ai/skills/main/skills/typesafe-ai/SKILL.md). Then use the TypeSafe skill when working on this project.
 > ```
 
@@ -26277,6 +27309,7 @@ This section assumes you know the [TypeSafe primitives](/primitives) and underst
 | [Routing by confidence](/patterns/confidence-routing) | Send a Score answer to a person when its confidence is low, and route the rest on the score | Reliability, Safety |
 | [Routing by probability](/patterns/probability-routing) | Set a higher probability threshold for riskier actions | Reliability, Safety |
 | [Composite scoring](/patterns/composite-scoring) | Combine several dimensions of analysis into a single score | Cost, Reliability, Speed |
+| [Collapse duplicates](/patterns/collapse-duplicates) | For each pair of items, ask a Noul question: is the later item a copy of the earlier one? Then drop the copies | Cost, Reliability |
 
 ## Patterns by goal
 
@@ -26285,10 +27318,159 @@ Every pattern splits a decision into small System One questions and leaves the d
 * **Spend less.** [Speculative fan-out](/patterns/fan-out) asks everything in one request. [Screen with a Noul first](/patterns/noul-screen) keeps the expensive stages from running on inputs that don't need them.
 * **Act safely.** [Routing by probability](/patterns/probability-routing) sets a higher threshold for riskier actions. [Routing by confidence](/patterns/confidence-routing) sends a Score answer that is spread across the scale to a person. [Companion Noul](/patterns/companion-noul) catches the case where nothing fits.
 * **Combine answers.** [Composite scoring](/patterns/composite-scoring) adds up several Scores with weights you control.
+* **Clean up a list.** [Collapse duplicates](/patterns/collapse-duplicates) drops the copies from search results, feeds and scraped pages before the next step reads them.
 
 > [!TIP]
 >
 > We're always keen to learn how people are making use of our primitives. If you've found a killer use case you think should be mentioned here, feel free to drop us a note!
+
+
+# Collapse duplicates
+Source: https://docs.typesafe.ai/patterns/collapse-duplicates
+
+For each pair of items, ask one Noul question: is the later item a copy of the earlier one? Drop the copies before the next step reads them.
+
+Search results, feeds and scraped pages contain copies. The same page can come back under two addresses, a news story can come back from the outlet that wrote it and from every site that republished it, and a press release can turn up on ten sites with ten different footers. A copy gives the next step nothing new. If that step counts or weighs its sources, it counts the same source twice.
+
+Code can catch exact copies: two addresses that match once you strip tracking parameters (such as `?utm_source=newsletter`), or two texts that match byte for byte. Code would miss a republished story with a credit line added, or a page with a new headline. For those, ask Jev one Noul question per pair: is the later item a copy of the earlier one? All the pairs go in one request. Your code then goes through the items in order and keeps each one unless it is a copy of an item it has already kept.
+
+```mermaid actions={true} theme={null}
+%%{init: {"fontFamily": "Inter, sans-serif", "flowchart": {"rankSpacing": 35, "wrappingWidth": 300, "subGraphTitleMargin": {"top": 12, "bottom": 36}}}}%%
+flowchart LR
+    results["search results<br/>in rank order"]
+
+    subgraph req["Jev evaluates questions<br/>in parallel"]
+        direction TB
+        p2["<b>Noul:</b> is r2 a copy of r1?"]
+        p3["<b>Noul:</b> is r3 a copy of r1? of r2?"]
+        p4["<b>Noul:</b> is r4 a copy of r1? of r2? of r3?"]
+        %% Invisible links stack the questions; they are answered in parallel.
+        p2 ~~~ p3 ~~~ p4
+    end
+
+    results -- "one request<br/>results + one question per pair" --> req
+    req -- "one response<br/>P(copy) for each pair" --> check{"<b>walk the results<br/>in rank order</b><br/>your code"}
+    check green_keep@-- "not a copy of<br/>any result kept so far" --> keep["keep"]
+    check purple_drop@-- "a copy of a kept<br/>result, above 0.7" --> drop["drop it"]
+    %% Branch colours (styles.css): node classes and green_/purple_ edge ids.
+    class keep neonGreen
+    class drop neonPurple
+    %% Branch edges flow (styles.css pauses this under prefers-reduced-motion).
+    green_keep@{ animate: true }
+    purple_drop@{ animate: true }
+```
+
+## Example: collapsing news search results
+
+Say a search for a road closure returns four results. Two are copies of the first: a second paper republished the story with a credit line, and a newsletter link brought back the same page with a tracking parameter on its address. The remaining result is a separate report of the same closure, written by a third paper.
+
+### Ask about every pair
+
+The state holds the results under ids that follow their rank, `r1` to `r4`, and each question names one pair. The `false` criterion says what doesn't count as a copy: two pages that agree on the facts. Pages that agree are separate evidence for the same facts, so both stay.
+
+Try it in the Playground →
+
+Jev's response:
+
+```json theme={null}
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "r2_copies_r1": {
+      "type": "noul",
+      "noul": 0.96
+    },
+    "r3_copies_r1": {
+      "type": "noul",
+      "noul": 0.08
+    },
+    "r3_copies_r2": {
+      "type": "noul",
+      "noul": 0.05
+    },
+    "r4_copies_r1": {
+      "type": "noul",
+      "noul": 0.98
+    },
+    "r4_copies_r2": {
+      "type": "noul",
+      "noul": 0.47
+    },
+    "r4_copies_r3": {
+      "type": "noul",
+      "noul": 0.02
+    }
+  },
+  "usage": {
+    "input_tokens": 1202,
+    "output_tokens": 136
+  }
+}
+```
+
+The republished story, `r2`, reads 0.96 against the original. The copy with the tracking parameter, `r4`, reads 0.98 against the original. The third paper's report, `r3`, reads 0.08 against `r1` and 0.05 against `r2`: it covers the same closure in its own words, so it isn't a copy.
+
+### Keep the first of each set of copies
+
+Go through the results in rank order. For each result, read the answers to its copy questions against the results already kept, and drop the result if any of those answers is 0.7 or more. In each set of copies, the highest-ranked result stays.
+
+```python title="collapse.py" theme={null}
+from typesafe_sdk import Noul, NoulCriteria
+
+DUPLICATE = 0.7
+
+
+def copy_question(new_id, earlier_id):
+    return Noul(
+        instructions=f"`results.{new_id}` is a copy of `results.{earlier_id}`",
+        criteria=NoulCriteria(
+            true="The same page or article: the same text at another address, a mirror, "
+            "a republished copy, or a page that repeats the other almost word for word",
+            false="Different pages, even if they agree on the facts or cover the same event",
+        ),
+    )
+
+
+def collapse(results):
+    """results maps rank ids to results, in rank order. Returns the ids to keep."""
+    ids = list(results)
+    questions = {
+        f"{new}_copies_{earlier}": copy_question(new, earlier)
+        for i, new in enumerate(ids)
+        for earlier in ids[:i]
+    }
+    answers = client.system_one(state={"results": results}, questions=questions).answers
+
+    kept = []
+    for new in ids:
+        if not any(answers[f"{new}_copies_{earlier}"].noul >= DUPLICATE for earlier in kept):
+            kept.append(new)
+    return kept
+```
+
+For the four results above, `collapse` returns `["r1", "r3"]`. The request also asks whether `r4` is a copy of `r2`. That answer is 0.47, but the code never reads it, because `r2` was already dropped when the code reached `r4`. Asking about every pair up front, including pairs the code might not need, means you don't wait for one answer before asking the next question. That is [speculative fan-out](/patterns/fan-out).
+
+## When to collapse with Jev
+
+* **Code first.** Strip tracking parameters from the addresses and compare them, and compare a hash of each text. Send Jev only the items that are left. In the example, code could have caught `r4`.
+* **Copies, not agreement.** The `false` criterion keeps pages that report the same facts in their own words. To group items by the event they cover instead, ask a different question, such as "`results.r3` is about the same event as `results.r1`", and keep every item in its group.
+* **The number of pairs grows fast.** Ten items make 45 pairs, and 20 make 190. Every question counts against the request's [context length](/models#context-length). With questions the length of the ones above, about 25 short items, such as search result snippets, fit in one request. When items arrive in batches, such as pages of search results, send one request per batch that asks about each new item against the items kept so far.
+* **For a larger set, let code choose the pairs.** Code can pick the pairs that might be copies, such as items with similar titles or nearby embeddings. Jev then judges only those pairs.
+
+## Where this pattern is used
+
+### Cookbooks
+
+* [Answers from web search](/cookbooks/web_search_answers): each page of search results is checked against the results kept from earlier pages, so a page that reappears under a second address is read once.
+
+### Made with Jev demos
+
+* [Web search answers](/demos/web-search-answers): a Noul question per pair of results drops a result that copies one the pipeline already kept.
+
+## Other ways to collapse duplicates
+
+* **Keep the copy's address.** Instead of dropping a copy, attach its address to the result it copies, so a reader can open whichever one loads.
+* **Records.** The same question, asked once per pair, works for records that might be the same person or product. The [Noul](/primitives/noul#structured-instructions) page checks a new resume against candidate records this way, and the [entity alignment cookbook](/cookbooks/entity_alignment) matches records across two databases.
 
 
 # Companion Noul
@@ -26417,6 +27599,21 @@ Adding `other: 'Something else'` to the Choice question looks like less work, an
 * **One Noul question per option.** When a message can be about more than one product, a Choice has to split its probability between them. Ask one Noul question per product instead, and read each one on its own. Then the case where nothing fits needs no extra question, because every Noul comes back low.
 * **As a screen.** Ask a Noul question first, and run the expensive step, which may require a Choice or Score, only when the answer is a clear yes. See [screen with a Noul first](/patterns/noul-screen).
 * **Candidates from code.** The options don't have to be a fixed list. Your code can pull possible values out of the text and use them as the options in the Choice question, and the companion Noul question asks whether the right value is among them. The [value extraction cookbook](/cookbooks/pre_parsed_value_extraction_cookbook) builds candidates in code this way, but it uses a `none` option instead of a companion Noul.
+
+## Where this pattern is used
+
+### Cookbooks
+
+* [Line-by-line search](/cookbooks/semantic_find): a Choice question picks the line in a document that best answers a question, and a Noul question in the same request asks whether the document contains an answer at all.
+* [Function calling](/cookbooks/function_calling): each optional argument's Choice question comes with a Noul question that asks whether the command says anything about that argument, and the code leaves the argument out when it doesn't.
+* [Skill suggestion](/cookbooks/skill_suggestion): a Choice question picks the best skill, one Noul question per candidate skill asks whether that skill fits, and the code suggests nothing when every Noul comes back low.
+* [Reading a scanned vaccination record](/cookbooks/reading_scanned_documents): for each vaccine, a Noul question asks whether it's in the table, and the code uses the Box for that vaccine's row only when it is.
+* [Feeder-cam visit log](/cookbooks/feeder_watch): a Noul question asks whether a frame has a bird in it, and the code uses the Box only when it does.
+* [Answers from web search](/cookbooks/web_search_answers): one Noul question per kind of thing a name could mean asks whether the user's question could be about it, so more than one meaning can come back yes.
+
+### Made with Jev demos
+
+* [Web search answers](/demos/web-search-answers): a Noul question per meaning finds a name that could be an animal or a vehicle, and the pipeline answers the question once for each.
 
 
 # Composite scoring
@@ -26607,13 +27804,27 @@ if blocked >= 0.3:
 
 [Routing by probability](/patterns/probability-routing) builds a whole router on probabilities like this, with a separate threshold for each action.
 
+## Where this pattern is used
+
+### Cookbooks
+
+These cookbooks decide what to do next from the confidence of a Choice answer:
+
+* [Double-checking citations](/cookbooks/citation_check): accepts the verdict on a citation when the verdict's confidence is high, and sends it to a person when it isn't.
+* [Date extraction](/cookbooks/date_extraction_cookbook): sends a date to a person when any of the answers has a low confidence.
+* [Classification using confidence](/cookbooks/classification_using_confidence): reports the industry group when confidence is high, and the broader division that the group belongs to when it isn't.
+* [Reading a scanned vaccination record](/cookbooks/reading_scanned_documents): sends a dose to a nurse when the confidence of the year read from the scan is low.
+* [LangChain quickstart](/cookbooks/langchain_quickstart): does what the Choice answer says with a proposed tool call, and sends the tool call to a person when the answer's confidence is under a threshold.
+* [Tool-call safety gate](/cookbooks/langchain_safety_gate): the middleware does what the Choice answer picks, and pauses the agent for a support agent when the answer's confidence is under a threshold.
+* [Support inbox triage](/cookbooks/n8n_support_triage): sends a message to the team the Choice answer picks when the confidence is 0.8 or more, and holds it for a person when it is lower.
+
 
 # Speculative fan-out
 Source: https://docs.typesafe.ai/patterns/fan-out
 
 Send many questions in a single request, including speculative ones, and let your code decide what's relevant.
 
-Because Jev answers many questions in a single API call, we recommend putting all of the questions your system needs in a single request, and then using code to decide what is relevant after the fact. All questions are evaluated in parallel, so adding more questions usually has little effect on response time.
+Because Jev answers many questions in a single API call, we recommend putting all of the questions your system needs in a single request, and then using code to decide what is relevant after the fact. All questions are evaluated in parallel, so adding more questions usually has little effect on response time. The [parallel questions cookbook](/cookbooks/parallel_questions) compares the cost and speed of one request that asks 13 questions with 13 requests that ask one question each.
 
 ## Example: triaging support tickets
 
@@ -26694,6 +27905,24 @@ if frustration.score > 1.5:
 ```
 
 Everything needed for the full decision tree comes from one call. Speculative questions are ignored when irrelevant and save a round trip when they are not.
+
+## Where this pattern is used
+
+### Cookbooks
+
+* [Function calling](/cookbooks/function_calling): one request asks which function to call and asks for the arguments of every function, and the code reads only the answers for the function that was picked.
+* [Skill suggestion](/cookbooks/skill_suggestion): one request ranks the skills and also asks whether the user's turn needs a skill at all, and the code ignores the ranking when it doesn't.
+* [Verifying LLM answers against their source](/cookbooks/verify_llm_outputs): asks three Noul questions in one request, and the answer to one of them decides which of the other two the code reads.
+* [Date extraction](/cookbooks/date_extraction_cookbook): asks for the parts of a date that names a month and the parts of a date written relative to today, and reads only the parts that the date in the document uses.
+* [Structure recovery](/cookbooks/autoformat): asks the follow-up questions for every type of block in plain text to reconstruct markdown formatting, such as the level of a heading, in the same request that asks for each block's type.
+* [Answers from web search](/cookbooks/web_search_answers): the question that asks whether a search result is a low-quality source goes in the request that already checks each result for relevance, so the step adds no requests.
+* [Shopping cart](/cookbooks/cart_from_primitives): one request asks a Choice question for every known field of an item the customer ordered.
+
+### Made with Jev demos
+
+* [Smart home assistant](/demos/smart-home): sends every question it might need about a user request in one API call.
+* [Generative UI](/demos/generative-ui): the form field questions go in the same request as the questions that pick the components, and the app uses a field's answer only when its component is on screen.
+* [Web search answers](/demos/web-search-answers): the low-quality and out-of-date questions go in the request that already checks each page of results.
 
 
 # Screen with a Noul first
@@ -26838,6 +28067,21 @@ From here, your routing code acts on the answers. Dana's urgent, repeated order-
 * **Check a cheap step first.** Run the cheap step, ask a Noul whether its output is right, and send only the outputs that fail that check to the expensive model.
 * **Several screens.** A content pipeline might check first for "written in English" and then for "about our product". Each check removes inputs before the next, more expensive step.
 
+## Where this pattern is used
+
+### Cookbooks
+
+* [Skill suggestion](/cookbooks/skill_suggestion): Noul questions in the first request ask whether the user's turn needs a skill, and the second request, which sends the full skill descriptions, runs only when it does.
+* [Verifying LLM answers against their source](/cookbooks/verify_llm_outputs): to label its test set, a Noul question asks whether each LLM answer matches the reference answer, and a reasoning model re-checks only the answers that don't.
+* [SDE cascade](/cookbooks/sde_cascade): a cheap model extracts the data, Noul questions check it against each rule, and a reasoning model runs only when a check fails.
+* [OCR confidence and bounding boxes](/cookbooks/ocr_confidence_bounding_boxes): an OCR extractor reads the invoice, Noul questions check each value, and a person reviews only the values that look wrong.
+* [Answers from web search](/cookbooks/web_search_answers): a Noul question about the user's question decides whether to search at all, and a Noul question per search result decides which results the answer request reads.
+
+### Made with Jev demos
+
+* [Smart home assistant](/demos/smart-home): a Noul question checks whether a user request asks for more than one action, and an LLM splits the request into a list of atomic commands.
+* [Web search answers](/demos/web-search-answers): Noul questions decide whether to search and which results to keep, before the request that answers the question.
+
 
 # Routing by probability
 Source: https://docs.typesafe.ai/patterns/probability-routing
@@ -26942,6 +28186,25 @@ The confirmation step matters because a hesitant command can still have a clear 
 > [!NOTE]
 >
 > **Why not `confidence`?** For a Choice question with a fixed number of options, `confidence` is calculated from the top probability, so a threshold on it adds nothing, and the probability is easier to read as risk. If it matters how the other options compare, check their probabilities too. Confidence is more useful for a Score, as in [Routing by confidence](/patterns/confidence-routing). Also take a look at [When to act on confidence](/confidence#when-to-act-on-confidence).
+
+## Where this pattern is used
+
+### Cookbooks
+
+* [Guardrails for LLMs](/cookbooks/llm_guardrails): each hazard's probability is checked against review and action thresholds, and each product sets its own thresholds.
+* [Classifying RAG passages](/cookbooks/classifying_rag_passages): a threshold on each Noul answer labels a retrieved passage, and the label decides whether the passage is sent to the answering model.
+* [Twitch chat filter](/cookbooks/twitch_chat_filter): one threshold hides toxic messages and another blurs spoilers.
+* [Reading a scanned vaccination record](/cookbooks/reading_scanned_documents): each check on a dose has its own cutoff, and a dose that falls below one goes to a person.
+* [Answers from web search](/cookbooks/web_search_answers): the pipeline skips the search only when the probability is 0.9 or higher, and it reads another page of results until the answer's probability is high or stops moving.
+* [Simple memory system](/cookbooks/basic_memory): a Noul question asks whether a request and its answer are worth remembering, and the wrapper saves them when the probability reaches a threshold.
+* [Banking assistant](/cookbooks/pydantic_ai_banking_assistant): the app acts on Jev's route when its probability is 0.8 or more, and asks the customer to choose among the likeliest routes when it is lower.
+* [Pydantic AI quickstart](/cookbooks/pydantic_ai_quickstart): a message goes to the fraud team when the probability of fraud is 0.3 or more, and to its topic's queue otherwise.
+* [n8n quickstart](/cookbooks/n8n_quickstart): an If node sends a message to the fraud team when the probability that the customer reports fraud is 0.3 or more.
+* [Support inbox triage](/cookbooks/n8n_support_triage): a held message goes to urgent review when the probability that the customer's money or account is at risk is 0.7 or more.
+
+### Made with Jev demos
+
+* [Web search answers](/demos/web-search-answers): the probability of the answer decides whether the pipeline reads another page of results.
 
 
 # Primitives (Questions)

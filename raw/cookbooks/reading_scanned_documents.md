@@ -67,11 +67,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/reading_scanned_documents/reading_scanned_documents.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/reading_scanned_documents/reading_scanned_documents.py)
 >
 > This page as one .py file, to run locally.
 
@@ -134,7 +134,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -295,7 +295,8 @@ question about an unlisted vaccine scores 0.02, so there isn't one.
 > [!NOTE]
 >
 > A `Box` always returns a box, even for a vaccine that isn't on the page. Only use
-> the box when the `Noul` says the vaccine is there.
+> the box when the `Noul` says the vaccine is there. This is the
+> [companion Noul](https://docs.typesafe.ai/patterns/companion-noul.md) pattern.
 
 Sixteen vaccines make 33 questions. With a list of thousands, the questions may not
 fit in one request (see [context length](https://docs.typesafe.ai/models.md#context-length)). A bigger version of
@@ -498,16 +499,19 @@ or more. Rabies has no score because its year couldn't be read.
 A row gets up to two flags:
 
 * **Check the reading** if an answer about finding or reading the row is below 0.90, the
-  legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`.
+  legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`. Flagging
+  a year the model isn't confident in is the
+  [routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) pattern.
 * **Check the dose** if the in-date score is below 0.50.
 
 The whole page is flagged if the question about an unlisted vaccine scores 0.5 or more,
 since that vaccine has no row of its own.
 
 A high in-date score doesn't cancel a doubtful reading, because it was judged on a year
-that might be wrong. The cutoffs (`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and
-`IN_DATE_CUTOFF` at 0.50) are a starting point. Tune them on records a person has
-already checked.
+that might be wrong. Each check has its own cutoff, following the
+[routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) pattern. The cutoffs
+(`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and `IN_DATE_CUTOFF` at 0.50) are a starting
+point. Tune them on records a person has already checked.
 
 ```python expandable theme={null}
 def reading_score(row: dict) -> float:

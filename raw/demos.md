@@ -24,6 +24,10 @@ Each page shows a project running, then explains how it works: the questions it 
 >
 > An assistant for requests like "Turn off all of the lights in the house". It asks Jev every question it might need in one call, and code ignores the answers that don't apply. It calls an LLM to split a request that asks for several actions, and to reply to general questions or chat.
 
+> [card] [Web search answers](https://docs.typesafe.ai/demos/web-search-answers.md)
+>
+> Answer questions from a web search API with seven small Jev decisions in front of the answer: whether to search, which results to read, which are copies, when to stop, and when a name has two meanings.
+
 > [card] [Content audit](https://docs.typesafe.ai/demos/content-audit.md)
 >
 > Score all 279 pages of the Django docs on 45 questions each in about 4 seconds, then turn the answers into a fix-first list, quick wins, and Divio types. A deep scan finds typos down to the sentence.

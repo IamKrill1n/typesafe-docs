@@ -57,11 +57,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -119,7 +119,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -295,6 +295,7 @@ def ask(text: str, group: Choice, model: str) -> dict:
 
 At 0.9 confidence or above, the answer is reported as an industry group; below that, the
 same answer is reported as the division that group sits in.
+This is the [routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) pattern.
 
 Every filing still comes back with a usable label. One the model could not classify
 confidently comes back one level up instead of being dropped or sent on. If a division is

@@ -135,4 +135,19 @@ Adding `other: 'Something else'` to the Choice question looks like less work, an
 * **As a screen.** Ask a Noul question first, and run the expensive step, which may require a Choice or Score, only when the answer is a clear yes. See [screen with a Noul first](https://docs.typesafe.ai/patterns/noul-screen.md).
 * **Candidates from code.** The options don't have to be a fixed list. Your code can pull possible values out of the text and use them as the options in the Choice question, and the companion Noul question asks whether the right value is among them. The [value extraction cookbook](https://docs.typesafe.ai/cookbooks/pre_parsed_value_extraction_cookbook.md) builds candidates in code this way, but it uses a `none` option instead of a companion Noul.
 
+## Where this pattern is used
+
+### Cookbooks
+
+* [Line-by-line search](https://docs.typesafe.ai/cookbooks/semantic_find.md): a Choice question picks the line in a document that best answers a question, and a Noul question in the same request asks whether the document contains an answer at all.
+* [Function calling](https://docs.typesafe.ai/cookbooks/function_calling.md): each optional argument's Choice question comes with a Noul question that asks whether the command says anything about that argument, and the code leaves the argument out when it doesn't.
+* [Skill suggestion](https://docs.typesafe.ai/cookbooks/skill_suggestion.md): a Choice question picks the best skill, one Noul question per candidate skill asks whether that skill fits, and the code suggests nothing when every Noul comes back low.
+* [Reading a scanned vaccination record](https://docs.typesafe.ai/cookbooks/reading_scanned_documents.md): for each vaccine, a Noul question asks whether it's in the table, and the code uses the Box for that vaccine's row only when it is.
+* [Feeder-cam visit log](https://docs.typesafe.ai/cookbooks/feeder_watch.md): a Noul question asks whether a frame has a bird in it, and the code uses the Box only when it does.
+* [Answers from web search](https://docs.typesafe.ai/cookbooks/web_search_answers.md): one Noul question per kind of thing a name could mean asks whether the user's question could be about it, so more than one meaning can come back yes.
+
+### Made with Jev demos
+
+* [Web search answers](https://docs.typesafe.ai/demos/web-search-answers.md): a Noul question per meaning finds a name that could be an animal or a vehicle, and the pipeline answers the question once for each.
+
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

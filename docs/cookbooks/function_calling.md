@@ -56,11 +56,11 @@ you add is a spec that says in plain words what each argument means. By the end 
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/function_calling/function_calling.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-7893ae/cookbooks/function_calling/function_calling.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/function_calling/function_calling.py)
 >
 > This page as one .py file, to run locally.
 
@@ -80,7 +80,7 @@ The code replays saved answers, so it runs as published without an API key. To c
 request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 from
-[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-7893ae/cookbooks/function_calling)
+[typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261213-b20456/cookbooks/function_calling)
 unless they are already on disk. The code that reads a signature and a spec and makes the
 call is all on this page.
 
@@ -103,7 +103,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-7893ae/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -288,6 +288,7 @@ The option keys are the strings the function takes, so nothing has to map a labe
 an argument afterwards. `stated` makes an argument optional. It is a second yes/no question
 asking whether the command says anything about that argument at all. When the answer is no,
 the call leaves that argument out and the function's own default applies.
+A `stated` question follows the [companion Noul](https://docs.typesafe.ai/patterns/companion-noul.md) pattern.
 
 A set argument gets its question once per member, with `{}` standing in for the member
 name. `"Does the user want {} in the comparison?"` becomes one question per ticker.
@@ -306,6 +307,7 @@ function's arguments, each question id prefixed with its function's name. A choi
 becomes a `Choice` question over its `Literal`'s values, a set becomes one `Noul` question
 per member, and a flag becomes one `Noul` question. An argument with a `stated` question
 asks it as a second `Noul` question, whose id ends in `?`.
+This is the [speculative fan-out](https://docs.typesafe.ai/patterns/fan-out.md) pattern.
 
 ```python expandable
 ROUTE = "__tool__"

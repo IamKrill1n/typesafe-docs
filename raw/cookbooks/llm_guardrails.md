@@ -63,11 +63,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/llm_guardrails/llm_guardrails.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/llm_guardrails/llm_guardrails.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/llm_guardrails/llm_guardrails.py)
 >
 > This page as one .py file, to run locally.
 
@@ -121,7 +121,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/llm_guardrails"
 )
 
@@ -281,7 +281,8 @@ BATTERIES = {"input": INPUT_BATTERY, "output": OUTPUT_BATTERY}
 ## Turn the assessment into a decision
 
 Jev supplies the assessment; your application owns the decision. Each `Noul`
-question is compared against two thresholds:
+question is compared against two thresholds, following the
+[routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) pattern:
 
 * at or above the **action threshold**, the hazard triggers its configured action;
 * at or above the lower **review threshold**, the message goes to a human;

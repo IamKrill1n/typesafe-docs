@@ -64,11 +64,11 @@ and returns one of four verdicts: `verified`, `unsupported`, `contradicted`, or
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/citation_check/citation_check.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/citation_check/citation_check.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/citation_check/citation_check.py)
 >
 > This page as one .py file, to run locally.
 
@@ -125,7 +125,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/citation_check"
 )
 
@@ -281,6 +281,7 @@ code above) decides what happens to it:
 * confidence at or above 0.8: the verdict stands on its own;
 * below 0.8: a human confirms the verdict before anything acts on it.
 
+This is the [routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) pattern.
 Start high, and lower the threshold as you see how the model does on your own documents.
 
 ```python expandable theme={null}

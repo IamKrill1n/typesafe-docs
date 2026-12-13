@@ -151,5 +151,20 @@ From here, your routing code acts on the answers. Dana's urgent, repeated order-
 * **Check a cheap step first.** Run the cheap step, ask a Noul whether its output is right, and send only the outputs that fail that check to the expensive model.
 * **Several screens.** A content pipeline might check first for "written in English" and then for "about our product". Each check removes inputs before the next, more expensive step.
 
+## Where this pattern is used
+
+### Cookbooks
+
+* [Skill suggestion](https://docs.typesafe.ai/cookbooks/skill_suggestion.md): Noul questions in the first request ask whether the user's turn needs a skill, and the second request, which sends the full skill descriptions, runs only when it does.
+* [Verifying LLM answers against their source](https://docs.typesafe.ai/cookbooks/verify_llm_outputs.md): to label its test set, a Noul question asks whether each LLM answer matches the reference answer, and a reasoning model re-checks only the answers that don't.
+* [SDE cascade](https://docs.typesafe.ai/cookbooks/sde_cascade.md): a cheap model extracts the data, Noul questions check it against each rule, and a reasoning model runs only when a check fails.
+* [OCR confidence and bounding boxes](https://docs.typesafe.ai/cookbooks/ocr_confidence_bounding_boxes.md): an OCR extractor reads the invoice, Noul questions check each value, and a person reviews only the values that look wrong.
+* [Answers from web search](https://docs.typesafe.ai/cookbooks/web_search_answers.md): a Noul question about the user's question decides whether to search at all, and a Noul question per search result decides which results the answer request reads.
+
+### Made with Jev demos
+
+* [Smart home assistant](https://docs.typesafe.ai/demos/smart-home.md): a Noul question checks whether a user request asks for more than one action, and an LLM splits the request into a list of atomic commands.
+* [Web search answers](https://docs.typesafe.ai/demos/web-search-answers.md): Noul questions decide whether to search and which results to keep, before the request that answers the question.
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

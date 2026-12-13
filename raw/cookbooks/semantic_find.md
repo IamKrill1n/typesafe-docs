@@ -31,11 +31,11 @@ The search has three parts:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/semantic_find/semantic_find.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/semantic_find/semantic_find.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/semantic_find/semantic_find.py)
 >
 > This page as one .py file, to run locally.
 
@@ -88,7 +88,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/semantic_find"
 )
 
@@ -164,7 +164,9 @@ ID. The query goes in `instructions`; the state stays unchanged between searches
 ## Step 3: check whether an answer exists
 
 Choice probabilities always add up to 1, so some line ranks first even when the document
-doesn't answer the question.
+doesn't answer the question. A second question, following the
+[companion Noul](https://docs.typesafe.ai/patterns/companion-noul.md) pattern, asks whether the document has an
+answer at all.
 
 ```python theme={null}
 def exists_question(query: str) -> Noul:

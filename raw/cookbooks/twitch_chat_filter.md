@@ -41,11 +41,11 @@ rule, such as hiding spam, you rerun only `decide()`, with no new request to Jev
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/twitch_chat_filter/twitch_chat_filter.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/twitch_chat_filter/twitch_chat_filter.py)
 >
 > This page as one .py file, to run locally.
 
@@ -100,7 +100,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -302,7 +302,9 @@ three checks in order:
 2. A message whose category has the rule `hide` is hidden.
 3. A message at or above `SPOILER_AT` is blurred.
 
-Any message left gets the rule for its category.
+Any message left gets the rule for its category. The toxic and spoiler checks each have
+their own threshold, `TOXIC_AT` and `SPOILER_AT`, following the
+[routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) pattern.
 
 On the sample messages, every toxic probability is either at least 0.97 or at most 0.38,
 and every spoiler probability either at least 0.95 or at most 0.38. Any threshold above

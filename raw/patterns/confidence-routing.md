@@ -134,5 +134,19 @@ if blocked >= 0.3:
 
 [Routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) builds a whole router on probabilities like this, with a separate threshold for each action.
 
+## Where this pattern is used
+
+### Cookbooks
+
+These cookbooks decide what to do next from the confidence of a Choice answer:
+
+* [Double-checking citations](https://docs.typesafe.ai/cookbooks/citation_check.md): accepts the verdict on a citation when the verdict's confidence is high, and sends it to a person when it isn't.
+* [Date extraction](https://docs.typesafe.ai/cookbooks/date_extraction_cookbook.md): sends a date to a person when any of the answers has a low confidence.
+* [Classification using confidence](https://docs.typesafe.ai/cookbooks/classification_using_confidence.md): reports the industry group when confidence is high, and the broader division that the group belongs to when it isn't.
+* [Reading a scanned vaccination record](https://docs.typesafe.ai/cookbooks/reading_scanned_documents.md): sends a dose to a nurse when the confidence of the year read from the scan is low.
+* [LangChain quickstart](https://docs.typesafe.ai/cookbooks/langchain_quickstart.md): does what the Choice answer says with a proposed tool call, and sends the tool call to a person when the answer's confidence is under a threshold.
+* [Tool-call safety gate](https://docs.typesafe.ai/cookbooks/langchain_safety_gate.md): the middleware does what the Choice answer picks, and pauses the agent for a support agent when the answer's confidence is under a threshold.
+* [Support inbox triage](https://docs.typesafe.ai/cookbooks/n8n_support_triage.md): sends a message to the team the Choice answer picks when the confidence is 0.8 or more, and holds it for a person when it is lower.
+
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

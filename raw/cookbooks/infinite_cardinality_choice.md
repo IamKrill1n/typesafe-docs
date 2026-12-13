@@ -66,11 +66,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-36c5f4/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-36c5f4/cookbooks/infinite_cardinality_choice/infinite_cardinality_choice.py)
 >
 > This page as one .py file, to run locally.
 
@@ -138,7 +138,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-36c5f4/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -525,8 +525,9 @@ for i, (_, _, band) in enumerate(BANDS):
     print(f"  {band:<14}{cells}")
 
 THRESHOLD = 0.8
-sure = [(r, f) for r, f in zip(REQUESTS, via_long) if f["confidence"] >= THRESHOLD]
-rest = [(r, f) for r, f in zip(REQUESTS, via_long) if f["confidence"] < THRESHOLD]
+top = [top_answer(f["probabilities"])[1] for f in via_long]
+sure = [(r, f) for r, f, p in zip(REQUESTS, via_long, top) if p >= THRESHOLD]
+rest = [(r, f) for r, f, p in zip(REQUESTS, via_long, top) if p < THRESHOLD]
 print(f"\nChoice at {THRESHOLD} or more: {len(sure)} requests, "
       f"right for {sum(f['film'] == r['film'] for r, f in sure)}")
 print(f"below {THRESHOLD}: {len(rest)} requests, the film in the top 3 for "

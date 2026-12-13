@@ -14,7 +14,7 @@ agent:
 
 > Send many questions in a single request, including speculative ones, and let your code decide what's relevant.
 
-Because Jev answers many questions in a single API call, we recommend putting all of the questions your system needs in a single request, and then using code to decide what is relevant after the fact. All questions are evaluated in parallel, so adding more questions usually has little effect on response time.
+Because Jev answers many questions in a single API call, we recommend putting all of the questions your system needs in a single request, and then using code to decide what is relevant after the fact. All questions are evaluated in parallel, so adding more questions usually has little effect on response time. The [parallel questions cookbook](https://docs.typesafe.ai/cookbooks/parallel_questions.md) compares the cost and speed of one request that asks 13 questions with 13 requests that ask one question each.
 
 ## Example: triaging support tickets
 
@@ -95,6 +95,24 @@ if frustration.score > 1.5:
 ```
 
 Everything needed for the full decision tree comes from one call. Speculative questions are ignored when irrelevant and save a round trip when they are not.
+
+## Where this pattern is used
+
+### Cookbooks
+
+* [Function calling](https://docs.typesafe.ai/cookbooks/function_calling.md): one request asks which function to call and asks for the arguments of every function, and the code reads only the answers for the function that was picked.
+* [Skill suggestion](https://docs.typesafe.ai/cookbooks/skill_suggestion.md): one request ranks the skills and also asks whether the user's turn needs a skill at all, and the code ignores the ranking when it doesn't.
+* [Verifying LLM answers against their source](https://docs.typesafe.ai/cookbooks/verify_llm_outputs.md): asks three Noul questions in one request, and the answer to one of them decides which of the other two the code reads.
+* [Date extraction](https://docs.typesafe.ai/cookbooks/date_extraction_cookbook.md): asks for the parts of a date that names a month and the parts of a date written relative to today, and reads only the parts that the date in the document uses.
+* [Structure recovery](https://docs.typesafe.ai/cookbooks/autoformat.md): asks the follow-up questions for every type of block in plain text to reconstruct markdown formatting, such as the level of a heading, in the same request that asks for each block's type.
+* [Answers from web search](https://docs.typesafe.ai/cookbooks/web_search_answers.md): the question that asks whether a search result is a low-quality source goes in the request that already checks each result for relevance, so the step adds no requests.
+* [Shopping cart](https://docs.typesafe.ai/cookbooks/cart_from_primitives.md): one request asks a Choice question for every known field of an item the customer ordered.
+
+### Made with Jev demos
+
+* [Smart home assistant](https://docs.typesafe.ai/demos/smart-home.md): sends every question it might need about a user request in one API call.
+* [Generative UI](https://docs.typesafe.ai/demos/generative-ui.md): the form field questions go in the same request as the questions that pick the components, and the app uses a field's answer only when its component is on screen.
+* [Web search answers](https://docs.typesafe.ai/demos/web-search-answers.md): the low-quality and out-of-date questions go in the request that already checks each page of results.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

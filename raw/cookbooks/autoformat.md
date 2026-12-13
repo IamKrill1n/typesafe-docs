@@ -44,11 +44,11 @@ The whole pipeline is two API requests per document, run in sequence:
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/autoformat/autoformat.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/autoformat/autoformat.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/autoformat/autoformat.py)
 >
 > This page as one .py file, to run locally.
 
@@ -99,7 +99,7 @@ client = TypeSafeClient(
 
 ```python theme={null}
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/autoformat"
 )
 
@@ -346,10 +346,10 @@ CALLOUT_CRITERIA = {
 If the type comes back `heading`, the renderer needs a heading level; if `list_item`,
 whether order matters; if `callout`, which kind. The types are not known yet, and waiting
 for them would mean a third round trip, so the companion questions are asked up front in
-the same request. Most of these answers are never read: the step probability of a
-paragraph goes unused. An extra question adds little, since the state is most of the
-tokens and is sent once either way, while an extra round trip adds a full request of
-latency.
+the same request. This is the [speculative fan-out](https://docs.typesafe.ai/patterns/fan-out.md) pattern. Most of
+these answers are never read: the step probability of a paragraph goes unused. An extra
+question adds little, since the state is most of the tokens and is sent once either way,
+while an extra round trip adds a full request of latency.
 
 ```python expandable theme={null}
 HEADING_MAX_CHARS = 90  # longer blocks can't render as headings, so don't ask

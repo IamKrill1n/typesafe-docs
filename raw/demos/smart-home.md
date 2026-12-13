@@ -54,7 +54,7 @@ This approach optimizes for a minimum number of questions, but it ends up being 
 
 The assistant calls an LLM in two cases, both where it needs generated text:
 
-**Splitting a compound user request:** One of the questions in this demo is a Noul question identifying if the user request is asking for more than one distinct action. If this is true, the system uses an LLM to split the request into a list of atomic commands. The split requests are then evaluated by Jev individually.
+**Splitting a compound user request:** One of the questions in this demo is a Noul question identifying if the user request is asking for more than one distinct action. If this is true, the system uses an LLM to split the request into a list of atomic commands. The split requests are then evaluated by Jev individually. Asking a yes/no question to decide whether the LLM runs is the [screen with a Noul first](https://docs.typesafe.ai/patterns/noul-screen.md) pattern.
 
 **Falling back to a conversational LLM:** When Jev determines that the user query is a request for general information or conversation, the system calls an LLM to generate a freeform response. This allows an interactive system to handle requests with known deterministic behavior in a fast and cost efficient way, while still allowing for the flexibility provided by a generative LLM when needed. Jev's initial response is so fast compared to the LLM response that it adds negligible latency to the overall system.
 

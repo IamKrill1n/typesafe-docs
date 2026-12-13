@@ -47,11 +47,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/date_extraction_cookbook/date_extraction_cookbook.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/date_extraction_cookbook/date_extraction_cookbook.py)
 >
 > This page as one .py file, to run locally.
 
@@ -112,7 +112,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -164,7 +164,8 @@ when the document does not state the date at all.
 The other six read the pieces. An absolute date needs `month`, `day`, and `year`. A
 relative one needs `day_anchor`: today, tomorrow, the day after, or a named weekday. When
 it names a weekday, `weekday` and `week_offset` say which one and which week. Code reads
-only the pieces `mode` calls for.
+only the pieces `mode` calls for, following the
+[speculative fan-out](https://docs.typesafe.ai/patterns/fan-out.md) pattern.
 
 `year` lists one option per year from 1900 to 2050, plus two escapes. `none` means the text
 states no year and code fills one in. `out_of_range` means the text states a year outside
@@ -240,6 +241,7 @@ when the text states none and a named weekday resolved to the day it points at. 
 those count from `TODAY`, which is pinned so relative dates come out the same on every run.
 A date's confidence is the lowest among the parts it used, so a weak answer on any one part
 can send the whole date to review.
+This is the [routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) pattern.
 
 "next Thursday" can mean two different days, so code decides which. A weekday with no
 qualifier means the next one on or after today. `next` means the following calendar week,

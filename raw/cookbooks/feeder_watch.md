@@ -47,11 +47,11 @@ sightings.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/feeder_watch.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/feeder_watch.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/feeder_watch.py)
 >
 > This page as one .py file, to run locally.
 
@@ -132,15 +132,15 @@ on disk, and reads the frames from the zip into memory.
 
 [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
 
-[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/DATA_LICENSE.md
+[data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/DATA_LICENSE.md
 
-[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_frames.zip
+[frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_frames.zip
 
-[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_labels.json
+[labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_labels.json
 
 ```python theme={null}
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -188,6 +188,7 @@ about it. All five share the one request, so the image is sent once.
 * The `bird_present` question is a `Noul`. Below 0.5, the frame counts as empty and the
   code ignores the other answers. A Box question always returns a box, even when there is
   nothing to find, so this answer is what tells the code whether to use the box.
+  This is the [companion Noul](https://docs.typesafe.ai/patterns/companion-noul.md) pattern.
 * The `how_many` question is a `Choice` over `none`, `one`, and `several`. The code asks
   for a second box only when the answer is `several`.
 * The `bird` question is a `Box` around the most prominent bird. Frames with one bird use

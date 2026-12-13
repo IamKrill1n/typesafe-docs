@@ -28,6 +28,7 @@ This section assumes you know the [TypeSafe primitives](https://docs.typesafe.ai
 | [Routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) | Send a Score answer to a person when its confidence is low, and route the rest on the score | Reliability, Safety |
 | [Routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) | Set a higher probability threshold for riskier actions | Reliability, Safety |
 | [Composite scoring](https://docs.typesafe.ai/patterns/composite-scoring.md) | Combine several dimensions of analysis into a single score | Cost, Reliability, Speed |
+| [Collapse duplicates](https://docs.typesafe.ai/patterns/collapse-duplicates.md) | For each pair of items, ask a Noul question: is the later item a copy of the earlier one? Then drop the copies | Cost, Reliability |
 
 ## Patterns by goal
 
@@ -36,6 +37,7 @@ Every pattern splits a decision into small System One questions and leaves the d
 * **Spend less.** [Speculative fan-out](https://docs.typesafe.ai/patterns/fan-out.md) asks everything in one request. [Screen with a Noul first](https://docs.typesafe.ai/patterns/noul-screen.md) keeps the expensive stages from running on inputs that don't need them.
 * **Act safely.** [Routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) sets a higher threshold for riskier actions. [Routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) sends a Score answer that is spread across the scale to a person. [Companion Noul](https://docs.typesafe.ai/patterns/companion-noul.md) catches the case where nothing fits.
 * **Combine answers.** [Composite scoring](https://docs.typesafe.ai/patterns/composite-scoring.md) adds up several Scores with weights you control.
+* **Clean up a list.** [Collapse duplicates](https://docs.typesafe.ai/patterns/collapse-duplicates.md) drops the copies from search results, feeds and scraped pages before the next step reads them.
 
 > [!TIP]
 >

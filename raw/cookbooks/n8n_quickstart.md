@@ -155,7 +155,7 @@ value, plus a confidence for a Choice or Score question. Turn it off to also get
 request's token `usage` and a `probabilities` field with Jev's probability for every
 option of a Choice or every level of a Score. You need `probabilities` when each option
 has its own threshold, which is the lowest probability at which the workflow acts on that
-option. [Confidence-gated routing](https://docs.typesafe.ai/patterns/confidence-routing.md) works that way.
+option. [Routing by probability](https://docs.typesafe.ai/patterns/probability-routing.md) works that way.
 
 ## Act on the fraud probability
 
@@ -194,7 +194,8 @@ never says so, though the message implies it, and `fraud` is 0.37, which is abov
 threshold and well under 0.5. With a threshold of 0.3, the message goes to the fraud
 team. With 0.5, it would go to the payments queue, because `topic` is `payments`. The
 bank loses more by missing a fraud report than by checking a payment that turns out to be
-fine, so we use the lower threshold here.
+fine, so we use the lower threshold here. Sending a message down a path when a
+probability reaches a threshold is the routing by probability pattern.
 
 A customer who doesn't recognize a payment, but gives no sign that someone else made it,
 can stay below the threshold. This message goes to the payments queue:

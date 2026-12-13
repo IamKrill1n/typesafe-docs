@@ -68,11 +68,11 @@ returns the three probabilities, the risk, and `pass` or `review`.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/verify_llm_outputs/verify_llm_outputs.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-65e3b4/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/verify_llm_outputs/verify_llm_outputs.py)
 >
 > This page as one .py file, to run locally.
 
@@ -140,7 +140,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -250,7 +250,9 @@ On what team was the player who hit the first home run at the new location of NY
 ## Ask Jev three questions about each answer
 
 Each answer gets one Jev request. Its state holds the question, the instruction the LLM was
-given, the paragraphs, and the LLM's answer. The three questions go in the same request.
+given, the paragraphs, and the LLM's answer. The three questions go in the same request,
+and the code reads `declines` first and then only one of the other two. This is the
+[speculative fan-out](https://docs.typesafe.ai/patterns/fan-out.md) pattern.
 
 ```python expandable
 def noul(instructions: str, yes: str, no: str) -> Noul:
@@ -382,7 +384,8 @@ question a reference answer. A separate Jev request with one `Noul` question com
 LLM's answer with the reference. It doesn't see the paragraphs, and it accepts the same
 answer in different words. An answer that matches counts as right. One that doesn't goes to
 `gpt-6.1-sol`, which reads the paragraphs and labels the answer right, wrong or unclear.
-That second step is there because the reference is sometimes wrong about the paragraphs.
+This is the [screen with a Noul first](https://docs.typesafe.ai/patterns/noul-screen.md) pattern. The second step is
+there because the reference is sometimes wrong about the paragraphs.
 
 ```python expandable
 REFERENCE_QUESTIONS = {

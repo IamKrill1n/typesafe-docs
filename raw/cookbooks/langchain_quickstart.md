@@ -38,11 +38,11 @@ before every tool call an agent makes.
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/quickstart/langchain_quickstart.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/quickstart/langchain_quickstart.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/quickstart/langchain_quickstart.py)
 >
 > This page as one .py file, to run locally.
 
@@ -90,7 +90,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/langchain/quickstart"
 )
 
@@ -321,8 +321,9 @@ print(outcome(response))
 review
 ```
 
-A higher threshold sends more tool calls to a person. To choose a threshold, try a few
-values on your own proposed tool calls, each labeled with the outcome you expect.
+This is the [routing by confidence](https://docs.typesafe.ai/patterns/confidence-routing.md) pattern. A higher
+threshold sends more tool calls to a person. To choose a threshold, try a few values on
+your own proposed tool calls, each labeled with the outcome you expect.
 
 We ask Jev about three more proposed tool calls, all refunds. We call `decide()` once per
 state, so each answer goes into the cache. The classifier's `batch` method would save no

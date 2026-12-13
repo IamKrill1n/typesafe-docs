@@ -28,7 +28,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/concepts/how-to-build-with-system-one</loc>
-    <lastmod>2026-11-23T19:00:29.586Z</lastmod>
+    <lastmod>2026-12-13T09:12:25.398Z</lastmod>
   </url>
 
   <url>
@@ -53,12 +53,12 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/autoformat</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -78,17 +78,17 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/citation_check</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/classification_using_confidence</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/classifying_rag_passages</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -103,7 +103,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/date_extraction_cookbook</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -118,12 +118,12 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/feeder_watch</loc>
-    <lastmod>2026-12-07T23:51:53.947Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/function_calling</loc>
-    <lastmod>2026-12-07T23:51:53.947Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -133,7 +133,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/infinite_cardinality_choice</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:46:54.808Z</lastmod>
   </url>
 
   <url>
@@ -143,32 +143,32 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/langchain_quickstart</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/langchain_safety_gate</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/llm_guardrails</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/n8n_quickstart</loc>
-    <lastmod>2026-12-11T00:52:18.079Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/n8n_support_triage</loc>
-    <lastmod>2026-12-11T00:52:18.079Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/ocr_confidence_bounding_boxes</loc>
-    <lastmod>2026-12-07T23:51:53.947Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -183,12 +183,12 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/pydantic_ai_banking_assistant</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/pydantic_ai_quickstart</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -198,7 +198,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/reading_scanned_documents</loc>
-    <lastmod>2026-12-08T03:13:34.474Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
@@ -208,32 +208,37 @@
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/sde_cascade</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/semantic_find</loc>
-    <lastmod>2026-12-08T03:13:34.474Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/skill_suggestion</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/twitch_chat_filter</loc>
-    <lastmod>2026-12-07T23:13:19.306Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/cookbooks/verify_llm_outputs</loc>
-    <lastmod>2026-12-08T03:13:34.474Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.typesafe.ai/cookbooks/web_search_answers</loc>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/demos</loc>
-    <lastmod>2026-12-12T17:31:58.388Z</lastmod>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
   </url>
 
   <url>
@@ -253,7 +258,12 @@
 
   <url>
     <loc>https://docs.typesafe.ai/demos/smart-home</loc>
-    <lastmod>2026-11-13T08:43:03.748Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.typesafe.ai/demos/web-search-answers</loc>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
   </url>
 
   <url>
@@ -283,7 +293,7 @@
 
   <url>
     <loc>https://docs.typesafe.ai/introduction/quickstart</loc>
-    <lastmod>2026-11-26T00:16:57.670Z</lastmod>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
   </url>
 
   <url>
@@ -303,12 +313,17 @@
 
   <url>
     <loc>https://docs.typesafe.ai/patterns</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-13T09:28:56.680Z</lastmod>
+  </url>
+
+  <url>
+    <loc>https://docs.typesafe.ai/patterns/collapse-duplicates</loc>
+    <lastmod>2026-12-13T11:42:29.170Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/patterns/companion-noul</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-13T11:42:29.170Z</lastmod>
   </url>
 
   <url>
@@ -318,22 +333,22 @@
 
   <url>
     <loc>https://docs.typesafe.ai/patterns/confidence-routing</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-13T11:02:55.761Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/patterns/fan-out</loc>
-    <lastmod>2026-11-04T22:03:51.917Z</lastmod>
+    <lastmod>2026-12-13T11:42:29.170Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/patterns/noul-screen</loc>
-    <lastmod>2026-11-12T22:44:42.039Z</lastmod>
+    <lastmod>2026-12-13T11:42:29.170Z</lastmod>
   </url>
 
   <url>
     <loc>https://docs.typesafe.ai/patterns/probability-routing</loc>
-    <lastmod>2026-11-04T22:03:51.906Z</lastmod>
+    <lastmod>2026-12-13T11:42:29.170Z</lastmod>
   </url>
 
   <url>

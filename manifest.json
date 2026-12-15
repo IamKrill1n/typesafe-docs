@@ -159,10 +159,10 @@
       "url": "https://docs.typesafe.ai/cookbooks/classification_using_confidence.md",
       "title": "Classification using confidence",
       "description": "Classify SEC annual reports into 75 industry groups with one Choice each, then read the answer's own confidence to decide whether to report that group or the broader division above it.",
-      "raw_sha256": "0b4c09ec852d91e16020881fca4be680c9616560652f9bbec3b9a67a9a215efc",
-      "clean_sha256": "de15204fdb4908e1aaf8869331dc237e540d7e6120d5a34686fdda1bbd6bbf54",
-      "bytes": 33353,
-      "changed_at": "2026-12-13T21:48:19.100Z"
+      "raw_sha256": "8f25d7bffee61d330931193112dff938a71256884a96d3d56eca42a894319cd8",
+      "clean_sha256": "49e5d637eb524751991efa8cce96b82b05f32df20545048522407bf93ccbfd42",
+      "bytes": 33104,
+      "changed_at": "2026-12-15T01:58:13.708Z"
     },
     "cookbooks/classifying_rag_passages.md": {
       "url": "https://docs.typesafe.ai/cookbooks/classifying_rag_passages.md",

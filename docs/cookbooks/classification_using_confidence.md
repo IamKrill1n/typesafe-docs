@@ -57,11 +57,11 @@ flowchart LR
 
 ## Setup
 
-> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
+> [card] [Run in Colab](https://colab.research.google.com/github/typesafe-ai/typesafe-public-examples/blob/pub-20261213-8cbe94/cookbooks/classification_using_confidence/classification_using_confidence.ipynb)
 >
 > Runs as published without an API key.
 
-> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/classification_using_confidence/classification_using_confidence.py)
+> [card] [Python file](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-8cbe94/cookbooks/classification_using_confidence/classification_using_confidence.py)
 >
 > This page as one .py file, to run locally.
 
@@ -119,7 +119,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-8cbe94/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -259,10 +259,7 @@ The whole taxonomy fits in one request: a Choice works reliably up to roughly 24
 and 75 is well inside that.
 
 The answer comes back with `choice`, the winning group; `probabilities`, the weight on each
-of the 75; and `confidence`, which says how concentrated that spread was. The recipe reads
-`confidence` rather than the winner's own probability. A winner at 0.45 with a runner-up at
-0.44, and a winner at 0.45 with the rest of the weight scattered thinly, are different
-situations, and `confidence` is what separates them.
+of the 75; and `confidence`, which says how concentrated that spread was.
 
 ```python
 QUESTION = (

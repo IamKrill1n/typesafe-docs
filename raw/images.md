@@ -66,7 +66,7 @@ This request sends a photo of a found dog as the state, and puts the photo from 
 
 Questions can refer to an image in the state by name or path in backticks, the same way they refer to any other field (see [Reference specific fields](https://docs.typesafe.ai/primitives#reference-specific-fields)). An image that only one question uses goes directly in that question's `instructions` or `criteria`, as the poster photo does above.
 
-Jev 1.13 and Jev 1.14 both accept images. [Box](https://docs.typesafe.ai/primitives/box.md) questions need Jev 1.14.
+Jev 1.16, Jev 1.14, and Jev 1.13 all accept images. [Box](https://docs.typesafe.ai/primitives/box.md) questions require Jev 1.14 or later. Jev 1.16 improves image handling, and images remain an opt-in Danger Zone feature.
 
 ### Asset fields
 

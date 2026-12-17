@@ -1,6 +1,6 @@
 {
   "source": "https://docs.typesafe.ai",
-  "page_count": 162,
+  "page_count": 163,
   "pages": {
     "agent-skill.md": {
       "url": "https://docs.typesafe.ai/agent-skill.md",
@@ -38,6 +38,15 @@
       "bytes": 6402,
       "changed_at": "2026-12-11T23:39:06.582Z"
     },
+    "api/regional-endpoints.md": {
+      "url": "https://docs.typesafe.ai/api/regional-endpoints.md",
+      "title": "Regional endpoints",
+      "description": "Choose automatic routing or restrict API request processing to the United States.",
+      "raw_sha256": "3c23d347c6bb3ac197426d3055abbac0647dbf70ec25ea3a1f8d8721cf59cd64",
+      "clean_sha256": "2ee6aa78f7228d46672bc0aa9e77de5b588fe76cfc121709e9e245538cc2481a",
+      "bytes": 3453,
+      "changed_at": "2026-12-17T13:17:52.338Z"
+    },
     "api/system-one.md": {
       "url": "https://docs.typesafe.ai/api/system-one.md",
       "title": "System One",
@@ -51,10 +60,10 @@
       "url": "https://docs.typesafe.ai/changelog.md",
       "title": "Model changelog",
       "description": "The principal changes in each Jev release.",
-      "raw_sha256": "0ffa016749076b4111322023ba836cce8782d2f0bf34827c603071791b13ff50",
-      "clean_sha256": "26dfc3dca1ce70f27d1cc12ea49d13b4d8a2a049b5d6d0b07f9b64a811b7f9d4",
-      "bytes": 1596,
-      "changed_at": "2026-12-11T23:39:06.580Z"
+      "raw_sha256": "251aa07e8c7f03e4caa5d3338cddb3335d84e526100997d9e0cf983f84f9c938",
+      "clean_sha256": "19ca491b2bb680dcbe821caa85e22376cd08a5afc6ae190bac37f8c2cfb415fb",
+      "bytes": 2588,
+      "changed_at": "2026-12-17T13:17:52.337Z"
     },
     "concepts/how-to-build-with-system-one.md": {
       "url": "https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md",
@@ -492,10 +501,10 @@
       "url": "https://docs.typesafe.ai/images.md",
       "title": "Images",
       "description": "Send images in a System One request: in the state, inside a question's instructions, and as the criteria a question is judged against.",
-      "raw_sha256": "a6383680f5a1d9a0db6305a44816bb78882224d3150fde46e3d56c551f2fa536",
-      "clean_sha256": "1b170cbd5166f5fb4d1cfcdd0e9c2483798c173219d0ecc188aa54027f141d25",
-      "bytes": 21562,
-      "changed_at": "2026-12-11T23:39:06.497Z"
+      "raw_sha256": "5d2290c35249e71e8c9af0425511f9b987a654ceee78fad9a094667147e8bc87",
+      "clean_sha256": "88b041938bd978b08cf35f135e956129098f412fdd1ebc7a2a1fd071f45c7983",
+      "bytes": 21667,
+      "changed_at": "2026-12-17T13:17:52.301Z"
     },
     "integrations.md": {
       "url": "https://docs.typesafe.ai/integrations.md",
@@ -573,10 +582,10 @@
       "url": "https://docs.typesafe.ai/models.md",
       "title": "Models",
       "description": "",
-      "raw_sha256": "a0b71b4d9069c6f2dd54589611b53f1c75378608ea573ecb6bde4ba6700398e5",
-      "clean_sha256": "2107829a20950ec94740b85f827a368c354dab8578b0ee25c5cfa15c23e26582",
-      "bytes": 8618,
-      "changed_at": "2026-12-11T23:39:06.578Z"
+      "raw_sha256": "d9ef842d646804ae0bba38b3f1bbe6e3cbdee14a102a5183ab05e5819a4a6331",
+      "clean_sha256": "b2be95537d58c2b0582c096f399ce906b62ef5e555bca1aafd4009b0c2501f7a",
+      "bytes": 11382,
+      "changed_at": "2026-12-17T13:17:52.336Z"
     },
     "patterns.md": {
       "url": "https://docs.typesafe.ai/patterns.md",
